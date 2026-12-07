@@ -1,6 +1,22 @@
 const languageKey = 'coffe-house-language';
 let currentLanguage = document.documentElement.lang === 'en' ? 'en' : 'ar';
 
+document.documentElement.classList.add('js');
+const revealTargets = document.querySelectorAll('[data-reveal]');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!('IntersectionObserver' in window) || reducedMotion) {
+  revealTargets.forEach((element) => element.classList.add('is-visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -36px 0px', threshold: 0.12 });
+  revealTargets.forEach((element) => revealObserver.observe(element));
+}
+
 function applyLanguage(language) {
   currentLanguage = language === 'en' ? 'en' : 'ar';
   document.documentElement.lang = currentLanguage;
@@ -18,6 +34,9 @@ function applyLanguage(language) {
   });
   document.querySelectorAll('[data-ar-label][data-en-label]').forEach((element) => {
     element.setAttribute('aria-label', element.getAttribute(`data-${currentLanguage}-label`));
+  });
+  document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach((element) => {
+    element.setAttribute('alt', element.getAttribute(`data-${currentLanguage}-alt`));
   });
   document.querySelectorAll('[data-language-toggle]').forEach((button) => {
     button.textContent = currentLanguage === 'ar' ? 'EN' : 'عربي';

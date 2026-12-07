@@ -24,11 +24,55 @@ for (const file of required) {
 }
 
 const index = await readFile(path.join(dist, 'index.html'), 'utf8');
-for (const text of ['CoFFe House', 'حمّل التطبيق', 'المميزات', 'جرّب المعاينة', 'data-en=']) {
+for (const text of ['CoFFe House', 'data-ar="قريبًا" data-en="Coming soon"', 'المميزات', 'معاينة الويب', 'data-en=']) {
   if (!index.includes(text)) throw new Error(`Missing landing copy: ${text}`);
+}
+for (const route of [
+  'href="#features"',
+  'href="#screens"',
+  'href="#platforms"',
+  'href="/demo/"',
+  'href="/download/"',
+  'href="/privacy/"',
+  'href="/changelog/"',
+]) {
+  if (!index.includes(route)) throw new Error(`Missing landing route: ${route}`);
 }
 if (!index.includes('/assets/images/coffe-house-iptv.webp')) {
   throw new Error('Missing new CoFFe House brand art in the landing page.');
+}
+for (const text of ['غير معتمد أو مدعوم من TMDB', 'not endorsed or supported by TMDB']) {
+  if (!index.includes(text)) throw new Error(`Missing landing TMDB attribution: ${text}`);
+}
+const expectedFeatures = [
+  ['مكتبة العناوين', 'Title library', 'أفلام ومسلسلات مرتبة حسب التصنيف.', 'Browse movies and series by category.'],
+  ['الجديد والقادم', 'New and upcoming', 'تابع الإضافات ومواعيد العرض.', 'Keep up with new and upcoming titles.'],
+  ['الأكثر رواجًا', 'Trending', 'اكتشف العناوين التي تحظى بالاهتمام.', 'Explore titles gaining attention.'],
+  ['تذكيرات الإصدار', 'Release reminders', 'احفظ مواعيد عرض الأعمال القادمة.', 'Save release dates for upcoming titles.'],
+  ['تنزيلات داخل التطبيق', 'In-app downloads', 'احفظ المحتوى للمشاهدة لاحقًا.', 'Save content to watch later.'],
+  ['قنوات مباشرة', 'Live TV', 'تابع القنوات التلفزيونية من التطبيق.', 'Watch live television channels in the app.'],
+  ['بحث العناوين', 'Title search', 'ابحث عن الأفلام والمسلسلات.', 'Search across movies and series.'],
+  ['قائمتي', 'My List', 'احفظ عناوينك وتابع تقدم المشاهدة.', 'Save titles and track your watch progress.'],
+  ['على عدة أجهزة', 'Across devices', 'تجربة ملائمة للهاتف والكمبيوتر والتلفزيون.', 'Designed for mobile, desktop, and TV.'],
+  ['إعدادات المشاهدة', 'Playback settings', 'اضبط الترجمة والجودة ونسبة العرض.', 'Adjust subtitles, quality, and aspect ratio.'],
+  ['واجهة واضحة', 'Clear interface', 'تصفح منظم وسهل الاستخدام.', 'Organized browsing, designed to be clear.'],
+];
+const featureCards = [...index.matchAll(/<article class="card feature-card" data-reveal>([\s\S]*?)<\/article>/g)];
+if (featureCards.length !== expectedFeatures.length) {
+  throw new Error(`Expected ${expectedFeatures.length} feature cards, found ${featureCards.length}.`);
+}
+for (const [index, [arTitle, enTitle, arDescription, enDescription]] of expectedFeatures.entries()) {
+  const card = featureCards[index][1];
+  const title = card.match(/<h3 data-ar="([^"]*)" data-en="([^"]*)">/);
+  const description = card.match(/<p data-ar="([^"]*)" data-en="([^"]*)">/);
+  const decodeAttribute = (value) => value.replaceAll('&amp;', '&');
+  if (!title || !description ||
+      decodeAttribute(title[1]) !== arTitle ||
+      decodeAttribute(title[2]) !== enTitle ||
+      decodeAttribute(description[1]) !== arDescription ||
+      decodeAttribute(description[2]) !== enDescription) {
+    throw new Error(`Feature card ${index + 1} has missing or incorrect bilingual copy.`);
+  }
 }
 for (const file of [
   'assets/images/coffe-house-iptv.webp',
@@ -51,13 +95,33 @@ const demo = await readFile(path.join(dist, 'demo/index.html'), 'utf8');
 for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'للعرض فقط', 'TMDB']) {
   if (!demo.includes(text)) throw new Error(`Missing demo requirement: ${text}`);
 }
+for (const text of ['غير معتمد أو مدعوم من TMDB', 'not endorsed or supported by TMDB']) {
+  if (!demo.includes(text)) throw new Error(`Missing TMDB attribution: ${text}`);
+}
 for (const text of ['بيانات تجريبية', 'بيانات محلية فقط', 'ما فيه مشغّل']) {
   if (demo.includes(text)) throw new Error(`Outdated demo copy: ${text}`);
+}
+
+const download = await readFile(path.join(dist, 'download/index.html'), 'utf8');
+for (const text of ['التنزيل قريبًا.', 'Downloads are coming soon.', 'عرض الإصدارات', 'View releases', 'https://github.com/hamandiiii/CoFFe-Stream/releases']) {
+  if (!download.includes(text)) throw new Error(`Missing download status: ${text}`);
+}
+for (const text of ['تنزيل APK', 'Download APK']) {
+  if (download.includes(text)) throw new Error(`Outdated download copy: ${text}`);
 }
 
 const redirects = await readFile(path.join(dist, '_redirects'), 'utf8');
 for (const route of ['/demo /demo/index.html 200', '/demo/ /demo/index.html 200']) {
   if (!redirects.includes(route)) throw new Error(`Missing static route mapping: ${route}`);
+}
+
+const appJs = await readFile(path.join(dist, 'app.js'), 'utf8');
+for (const text of ["[data-language-toggle]", '[data-ar-alt][data-en-alt]', 'IntersectionObserver', 'prefers-reduced-motion']) {
+  if (!appJs.includes(text)) throw new Error(`Missing landing interaction: ${text}`);
+}
+const styles = await readFile(path.join(dist, 'styles.css'), 'utf8');
+for (const text of ['.feature-grid', 'scroll-snap-type', 'prefers-reduced-motion', '.hero-backdrop']) {
+  if (!styles.includes(text)) throw new Error(`Missing landing styling: ${text}`);
 }
 
 const catalogFunction = path.join(root, '..', 'functions', 'api', 'demo-catalog.js');

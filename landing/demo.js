@@ -79,18 +79,16 @@ if (demoRoot) {
     demoRoot.querySelector('[data-view="search"] [data-title-list]').innerHTML = searchItems.map(titleCard).join('');
 
     const loadingText = state.language === 'ar' ? 'جارٍ تحميل العناوين…' : 'Loading titles…';
-    const errorText = state.language === 'ar'
-      ? 'تعذّر تحميل العناوين الآن. تحقّق من إعداد مصدر TMDB.'
-      : 'Titles are unavailable right now. Check the TMDB configuration.';
-    const emptyText = state.language === 'ar' ? 'ما لقينا عناوين بهذا التصنيف.' : 'No titles found for this category.';
+    const errorText = state.language === 'ar' ? 'تعذّر تحميل العناوين.' : 'Titles could not be loaded.';
+    const emptyText = state.language === 'ar' ? 'لا توجد عناوين في هذا التصنيف.' : 'No titles in this category.';
     demoRoot.querySelector('[data-home-message]').textContent = state.loading ? loadingText : state.error ? errorText : homeItems.length ? '' : emptyText;
     demoRoot.querySelector('[data-search-message]').textContent = state.loading ? loadingText : state.error ? errorText : '';
     const empty = demoRoot.querySelector('[data-empty-results]');
     empty.hidden = state.loading || Boolean(state.error) || searchItems.length > 0;
     empty.textContent = emptyText;
     demoRoot.querySelector('[data-results-count]').textContent = state.language === 'ar'
-      ? `${searchItems.length} ${searchItems.length === 1 ? 'عنوان' : 'عناوين'}`
-      : `${searchItems.length} ${searchItems.length === 1 ? 'title' : 'titles'}`;
+      ? `النتائج: ${searchItems.length}`
+      : `Results: ${searchItems.length}`;
   }
 
   function renderFilters() {

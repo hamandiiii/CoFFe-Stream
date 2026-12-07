@@ -3,101 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoFFe House | ليلتك تبدأ من هنا</title>
-  <meta name="description" content="اكتشف وشاهد واحتفظ بالأفلام والمسلسلات اللي تحبها. جرّب واجهة CoFFe House مباشرة من المتصفح.">
+  <title>CoFFe House | أفلام ومسلسلات في مكان واحد</title>
+  <meta name="description" content="تصفّح الأفلام والمسلسلات، وابحث عن عناوين جديدة، ونظّم قائمتك مع CoFFe House.">
   <meta name="theme-color" content="#040814">
   <meta property="og:title" content="CoFFe House">
-  <meta property="og:description" content="قهوة، اختيار حلو، وليلة على مزاجك.">
+  <meta property="og:description" content="تصفّح الأفلام والمسلسلات واكتشف عناوينك القادمة مع CoFFe House.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://coffe-house-stream.pages.dev/assets/applogo/coffe-house-icon.png">
-  <meta property="og:image:alt" content="CoFFe House IPTV — أفلام ومسلسلات وقنوات مباشرة">
+  <meta property="og:image:alt" content="CoFFe House — أفلام ومسلسلات وقنوات مباشرة">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" href="/assets/applogo/coffe-house-icon-192.png">
   <link rel="stylesheet" href="/styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Windows, Web","description":"اكتشف الأفلام والمسلسلات وخطط لليلتك بطريقتك."}</script>
+  <link rel="preload" as="image" href="/assets/images/coffe-house-iptv.webp" fetchpriority="high">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Windows, Web","description":"تصفّح الأفلام والمسلسلات وابحث عن عناوين جديدة."}</script>
 </head>
 <body>
-  <nav class="nav" aria-label="Main navigation">
+  <nav class="nav" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
     <div class="wrap nav-inner">
       <a class="brand" href="/" aria-label="CoFFe House"><img src="/assets/applogo/coffe-house-icon-192.png" alt=""><span>CoFFe House</span></a>
       <div class="nav-links">
         <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
         <a href="#screens" data-ar="من داخل التطبيق" data-en="A quick look">من داخل التطبيق</a>
-        <a href="#platforms" data-ar="التحميل" data-en="Get the app">التحميل</a>
-        <a class="button primary" href="/demo/" data-ar="جرّب المعاينة" data-en="Try the demo">جرّب المعاينة</a>
+        <a href="#platforms" data-ar="التوفر" data-en="Availability">التوفر</a>
+        <a class="button primary" href="/demo/" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</a>
         <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">EN</button>
       </div>
     </div>
   </nav>
 
   <main>
-    <header class="hero">
+    <header class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-poster hero-poster--home"><img src="/assets/screenshots/home.jpeg" width="942" height="2048" alt="" fetchpriority="low"></div>
+        <div class="hero-poster hero-poster--new"><img src="/assets/screenshots/new.jpeg" width="942" height="2048" alt="" fetchpriority="low"></div>
+        <div class="hero-poster hero-poster--downloads"><img src="/assets/screenshots/downloads.jpeg" width="942" height="2048" alt="" fetchpriority="low"></div>
+      </div>
       <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow" data-ar="جهّز قهوتك، والباقي علينا ☕" data-en="Make your coffee. We’ll help with the rest. ☕">جهّز قهوتك، والباقي علينا ☕</div>
-          <h1 data-ar="ليلتك الحلوة تبدأ باختيار حلو." data-en="A good night starts with a good pick.">ليلتك الحلوة تبدأ باختيار حلو.</h1>
-          <p class="lead" data-ar="CoFFe House يجمع لك أفلامك ومسلسلاتك المفضلة في مكان واحد. تصفّح براحتك، احفظ اللي عجبك، وخلك جاهز للحلقة الجاية." data-en="CoFFe House brings your movies and series together. Browse at your pace, save the ones you like, and keep your next watch close.">CoFFe House يجمع لك أفلامك ومسلسلاتك المفضلة في مكان واحد. تصفّح براحتك، احفظ اللي عجبك، وخلك جاهز للحلقة الجاية.</p>
+        <div class="hero-copy" data-reveal>
+          <div class="eyebrow" data-ar="اكتشف CoFFe House" data-en="Discover CoFFe House">اكتشف CoFFe House</div>
+          <h1 data-ar="أفلامك ومسلسلاتك، في مكان واحد." data-en="Movies and series, all in one place.">أفلامك ومسلسلاتك، في مكان واحد.</h1>
+          <p class="lead" data-ar="تصفّح العناوين، وابحث عمّا يناسبك، واحفظ اختياراتك." data-en="Browse titles, find your next pick, and save your choices.">تصفّح العناوين، وابحث عمّا يناسبك، واحفظ اختياراتك.</p>
           <div class="actions">
-            <a class="button primary" href="/download/" data-ar="حمّل التطبيق" data-en="Get the app">حمّل التطبيق</a>
-            <a class="button" href="/demo/" data-ar="تصفّح المعاينة ←" data-en="Explore the demo →">تصفّح المعاينة ←</a>
+            <a class="button primary" href="/download/" data-ar="قريبًا" data-en="Coming soon">قريبًا</a>
+            <a class="button" href="/demo/" data-ar="جرّب المعاينة" data-en="Explore the preview">جرّب المعاينة</a>
           </div>
-          <p class="hero-note" data-ar="معاينة للتصفح · للعرض فقط" data-en="Browsing preview · for display only">معاينة للتصفح · للعرض فقط</p>
+          <p class="hero-note hero-attribution" data-ar="بيانات العناوين والصور في المعاينة من TMDB. CoFFe House غير معتمد أو مدعوم من TMDB." data-en="Preview titles and images are from TMDB. CoFFe House is not endorsed or supported by TMDB.">بيانات العناوين والصور في المعاينة من TMDB. CoFFe House غير معتمد أو مدعوم من TMDB.</p>
         </div>
-        <div class="brand-art"><img src="/assets/images/coffe-house-iptv.webp" alt="هوية CoFFe House الجديدة لمشاهدة الأفلام والمسلسلات والقنوات المباشرة" fetchpriority="high"></div>
+        <div class="brand-art" data-reveal><img src="/assets/images/coffe-house-iptv.webp" width="768" height="768" alt="هوية CoFFe House الجديدة لمشاهدة الأفلام والمسلسلات والقنوات المباشرة" data-ar-alt="هوية CoFFe House الجديدة لمشاهدة الأفلام والمسلسلات والقنوات المباشرة" data-en-alt="The CoFFe House identity for movies, series, and live TV" fetchpriority="high"></div>
       </div>
     </header>
 
-    <section id="features">
+    <section id="features" class="landing-section feature-section">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow" data-ar="كل سهرة ولها جوّها" data-en="Find the mood for tonight">كل سهرة ولها جوّها</div><h2 data-ar="اختيارك صار أسهل." data-en="Your next pick, made easier.">اختيارك صار أسهل.</h2><p data-ar="بدل اللف والدوران، خلّ كل اللي تحبه قريب منك." data-en="Spend less time looking around and more time with the things you love.">بدل اللف والدوران، خلّ كل اللي تحبه قريب منك.</p></div>
-        <div class="grid">
-          <article class="card"><div class="icon">🎬</div><h3 data-ar="اكتشف على مزاجك" data-en="Find your next favorite">اكتشف على مزاجك</h3><p data-ar="أفلام ومسلسلات، جديدها وقديمها، مرتبة عشان تلقى اللي يناسب سهرتك." data-en="Movies and series, old and new, organized to match tonight’s mood.">أفلام ومسلسلات، جديدها وقديمها، مرتبة عشان تلقى اللي يناسب سهرتك.</p></article>
-          <article class="card"><div class="icon">❤️</div><h3 data-ar="خلّ مفضلاتك قريبة" data-en="Keep your favorites close">خلّ مفضلاتك قريبة</h3><p data-ar="احفظ العناوين اللي عجبتك وارجع لها وقت ما تبي." data-en="Save the titles you love and come back whenever you like.">احفظ العناوين اللي عجبتك وارجع لها وقت ما تبي.</p></article>
-          <article class="card"><div class="icon">🔔</div><h3 data-ar="لا يفوتك موعد" data-en="Don’t miss a release">لا يفوتك موعد</h3><p data-ar="ذكّر نفسك بموعد نزول الفيلم أو الحلقة الجاية على الجوال." data-en="Set a reminder for an upcoming movie or episode on your phone.">ذكّر نفسك بموعد نزول الفيلم أو الحلقة الجاية على الجوال.</p></article>
-          <article class="card"><div class="icon">⬇️</div><h3 data-ar="نزّلها لوقتك" data-en="Save it for later">نزّلها لوقتك</h3><p data-ar="تابع تقدم التنزيل، أوقفه وكمّله، وخلك مرتب حتى مع حلقات المسلسلات." data-en="Track downloads, pause and resume, and keep series episodes organized.">تابع تقدم التنزيل، أوقفه وكمّله، وخلك مرتب حتى مع حلقات المسلسلات.</p></article>
-          <article class="card"><div class="icon">📺</div><h3 data-ar="قنوات مباشرة" data-en="Live channels">قنوات مباشرة</h3><p data-ar="تصفّح قنوات الأفلام والمسلسلات وارجع بسرعة لمفضلاتك." data-en="Browse movie and series channels, then jump back to your favorites.">تصفّح قنوات الأفلام والمسلسلات وارجع بسرعة لمفضلاتك.</p></article>
-          <article class="card"><div class="icon">💬</div><h3 data-ar="شاهدها بطريقتك" data-en="Make it yours">شاهدها بطريقتك</h3><p data-ar="ترجمة، جودة، ونسبة عرض تناسب شاشتك — أنت تختار." data-en="Choose subtitles, quality, and a picture size that suits your screen.">ترجمة، جودة، ونسبة عرض تناسب شاشتك — أنت تختار.</p></article>
+        <div class="section-head" data-reveal>
+          <div class="eyebrow" data-ar="المميزات" data-en="Features">المميزات</div>
+          <h2 data-ar="اكتشف العناوين ونظّم قائمتك." data-en="Discover titles and organize your list.">اكتشف العناوين ونظّم قائمتك.</h2>
+          <p data-ar="أدوات واضحة للبحث والمتابعة." data-en="Straightforward tools for browsing and tracking.">أدوات واضحة للبحث والمتابعة.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🎬</div><h3 data-ar="مكتبة العناوين" data-en="Title library">مكتبة العناوين</h3><p data-ar="أفلام ومسلسلات مرتبة حسب التصنيف." data-en="Browse movies and series by category.">أفلام ومسلسلات مرتبة حسب التصنيف.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🆕</div><h3 data-ar="الجديد والقادم" data-en="New and upcoming">الجديد والقادم</h3><p data-ar="تابع الإضافات ومواعيد العرض." data-en="Keep up with new and upcoming titles.">تابع الإضافات ومواعيد العرض.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🔥</div><h3 data-ar="الأكثر رواجًا" data-en="Trending">الأكثر رواجًا</h3><p data-ar="اكتشف العناوين التي تحظى بالاهتمام." data-en="Explore titles gaining attention.">اكتشف العناوين التي تحظى بالاهتمام.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🔔</div><h3 data-ar="تذكيرات الإصدار" data-en="Release reminders">تذكيرات الإصدار</h3><p data-ar="احفظ مواعيد عرض الأعمال القادمة." data-en="Save release dates for upcoming titles.">احفظ مواعيد عرض الأعمال القادمة.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">⬇️</div><h3 data-ar="تنزيلات داخل التطبيق" data-en="In-app downloads">تنزيلات داخل التطبيق</h3><p data-ar="احفظ المحتوى للمشاهدة لاحقًا." data-en="Save content to watch later.">احفظ المحتوى للمشاهدة لاحقًا.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">📺</div><h3 data-ar="قنوات مباشرة" data-en="Live TV">قنوات مباشرة</h3><p data-ar="تابع القنوات التلفزيونية من التطبيق." data-en="Watch live television channels in the app.">تابع القنوات التلفزيونية من التطبيق.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🔍</div><h3 data-ar="بحث العناوين" data-en="Title search">بحث العناوين</h3><p data-ar="ابحث عن الأفلام والمسلسلات." data-en="Search across movies and series.">ابحث عن الأفلام والمسلسلات.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">⭐</div><h3 data-ar="قائمتي" data-en="My List">قائمتي</h3><p data-ar="احفظ عناوينك وتابع تقدم المشاهدة." data-en="Save titles and track your watch progress.">احفظ عناوينك وتابع تقدم المشاهدة.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🌐</div><h3 data-ar="على عدة أجهزة" data-en="Across devices">على عدة أجهزة</h3><p data-ar="تجربة ملائمة للهاتف والكمبيوتر والتلفزيون." data-en="Designed for mobile, desktop, and TV.">تجربة ملائمة للهاتف والكمبيوتر والتلفزيون.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">⚙️</div><h3 data-ar="إعدادات المشاهدة" data-en="Playback settings">إعدادات المشاهدة</h3><p data-ar="اضبط الترجمة والجودة ونسبة العرض." data-en="Adjust subtitles, quality, and aspect ratio.">اضبط الترجمة والجودة ونسبة العرض.</p></article>
+          <article class="card feature-card" data-reveal><div class="feature-icon" aria-hidden="true">🎨</div><h3 data-ar="واجهة واضحة" data-en="Clear interface">واجهة واضحة</h3><p data-ar="تصفح منظم وسهل الاستخدام." data-en="Organized browsing, designed to be clear.">تصفح منظم وسهل الاستخدام.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="screens">
+    <section id="screens" class="landing-section screens-section">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow" data-ar="نظرة من داخل CoFFe House" data-en="A peek inside CoFFe House">نظرة من داخل CoFFe House</div><h2 data-ar="مرتبة، وواضحة، وعلى جوّك." data-en="Simple, clear, and easy to settle into.">مرتبة، وواضحة، وعلى جوّك.</h2></div>
+        <div class="section-head" data-reveal><div class="eyebrow" data-ar="من داخل التطبيق" data-en="Inside the app">من داخل التطبيق</div><h2 data-ar="نظرة على الواجهة." data-en="A look at the interface.">نظرة على الواجهة.</h2></div>
         <div class="shots">
-          <div class="shot"><img loading="lazy" src="/assets/screenshots/home.jpeg" alt="الرئيسية"></div>
-          <div class="shot"><img loading="lazy" src="/assets/screenshots/new.jpeg" alt="الجديد والتذكيرات"></div>
-          <div class="shot"><img loading="lazy" src="/assets/screenshots/downloads.jpeg" alt="التنزيلات"></div>
+          <figure class="shot" data-reveal><div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="/assets/screenshots/home.jpeg" alt="لقطة من الشاشة الرئيسية لتطبيق CoFFe House" data-ar-alt="لقطة من الشاشة الرئيسية لتطبيق CoFFe House" data-en-alt="CoFFe House home screen"></div><figcaption class="shot-caption" data-ar="الرئيسية" data-en="Home">الرئيسية</figcaption></figure>
+          <figure class="shot" data-reveal><div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="/assets/screenshots/new.jpeg" alt="لقطة من صفحة الجديد والتذكيرات في CoFFe House" data-ar-alt="لقطة من صفحة الجديد والتذكيرات في CoFFe House" data-en-alt="CoFFe House new releases and reminders"></div><figcaption class="shot-caption" data-ar="الجديد والتذكيرات" data-en="New and reminders">الجديد والتذكيرات</figcaption></figure>
+          <figure class="shot" data-reveal><div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="/assets/screenshots/downloads.jpeg" alt="لقطة من التنزيلات في CoFFe House" data-ar-alt="لقطة من التنزيلات في CoFFe House" data-en-alt="CoFFe House downloads screen"></div><figcaption class="shot-caption" data-ar="التنزيلات" data-en="Downloads">التنزيلات</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section id="platforms">
+    <section id="platforms" class="landing-section platform-section">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow" data-ar="خذ CoFFe House معك" data-en="Take CoFFe House with you">خذ CoFFe House معك</div><h2 data-ar="على الشاشة اللي تريحك." data-en="On the screen that feels right.">على الشاشة اللي تريحك.</h2></div>
+        <div class="section-head" data-reveal><div class="eyebrow" data-ar="التوفر" data-en="Availability">التوفر</div><h2 data-ar="التطبيق قريبًا." data-en="The app is coming soon.">التطبيق قريبًا.</h2></div>
         <div class="platforms">
-          <article class="card"><h3 data-ar="🤖 أندرويد" data-en="🤖 Android">🤖 أندرويد</h3><p data-ar="نزّل ملف APK من صفحة الإصدارات." data-en="Get the APK from the releases page.">نزّل ملف APK من صفحة الإصدارات.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="عرض الإصدارات" data-en="View releases">عرض الإصدارات</a></article>
-          <article class="card"><h3 data-ar="🍎 iPhone وiPad" data-en="🍎 iPhone & iPad">🍎 iPhone وiPad</h3><p data-ar="ملف iOS يحتاج إعادة توقيع وتثبيت يدوي." data-en="The iOS build needs to be signed and installed manually.">ملف iOS يحتاج إعادة توقيع وتثبيت يدوي.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="تفاصيل التثبيت" data-en="Installation details">تفاصيل التثبيت</a></article>
-          <article class="card"><h3 data-ar="💻 Windows والويب" data-en="💻 Windows & Web">💻 Windows والويب</h3><p data-ar="استخدم نسخة الويب أو حمّل نسخة سطح المكتب عند توفرها." data-en="Use the web version or get the desktop build when available.">استخدم نسخة الويب أو حمّل نسخة سطح المكتب عند توفرها.</p><a class="button" href="/download/" data-ar="اعرف أكثر" data-en="Learn more">اعرف أكثر</a></article>
+          <article class="card platform-card" data-reveal><div class="platform-icon" aria-hidden="true">🤖</div><h3 data-ar="Android" data-en="Android">Android</h3><p data-ar="رابط التنزيل سيُعلن قريبًا." data-en="The download link will be announced soon.">رابط التنزيل سيُعلن قريبًا.</p><a class="button" href="/download/" data-ar="قريبًا" data-en="Coming soon">قريبًا</a></article>
+          <article class="card platform-card" data-reveal><div class="platform-icon" aria-hidden="true">🍎</div><h3 data-ar="iPhone وiPad" data-en="iPhone &amp; iPad">iPhone وiPad</h3><p data-ar="تفاصيل التوفر ستُعلن قريبًا." data-en="Availability details will follow soon.">تفاصيل التوفر ستُعلن قريبًا.</p><a class="button" href="/download/" data-ar="قريبًا" data-en="Coming soon">قريبًا</a></article>
+          <article class="card platform-card" data-reveal><div class="platform-icon" aria-hidden="true">💻</div><h3 data-ar="الويب وسطح المكتب" data-en="Web and desktop">الويب وسطح المكتب</h3><p data-ar="معاينة الويب متاحة؛ تفاصيل نسخة سطح المكتب قريبًا." data-en="The web preview is available; desktop release details are coming soon.">معاينة الويب متاحة؛ تفاصيل نسخة سطح المكتب قريبًا.</p><a class="button" href="/demo/" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</a></article>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="latest" class="landing-section latest-section">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow" data-ar="آخر الأخبار" data-en="The latest">آخر الأخبار</div><h2 data-ar="وش الجديد في CoFFe House؟" data-en="What’s new at CoFFe House?">وش الجديد في CoFFe House؟</h2></div>
-        <div data-releases></div>
+        <div class="section-head" data-reveal><div class="eyebrow" data-ar="الإصدارات" data-en="Releases">الإصدارات</div><h2 data-ar="آخر تحديثات التطبيق." data-en="Latest app updates.">آخر تحديثات التطبيق.</h2></div>
+        <div class="release-list" data-releases data-reveal></div>
       </div>
     </section>
 
-    <section class="faq">
+    <section class="landing-section faq-section">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow" data-ar="أسئلة على السريع" data-en="A few quick answers">أسئلة على السريع</div><h2 data-ar="قبل ما تحمّل." data-en="Before you download.">قبل ما تحمّل.</h2></div>
-        <details><summary data-ar="وش أقدر أسوي في معاينة الموقع؟" data-en="What can I do in the web demo?">وش أقدر أسوي في معاينة الموقع؟</summary><p data-ar="تقدر تتصفح نموذج الرئيسية وتجرب البحث. المعاينة ما تشغّل الفيديو ولا تتصل بمصادر بث." data-en="Browse a sample home screen and try search. The demo doesn’t play video or connect to streaming sources.">تقدر تتصفح نموذج الرئيسية وتجرب البحث. المعاينة ما تشغّل الفيديو ولا تتصل بمصادر بث.</p></details>
-        <details><summary data-ar="هل التذكيرات تعمل على الويب؟" data-en="Do reminders work on the web?">هل التذكيرات تعمل على الويب؟</summary><p data-ar="التذكيرات المحلية متاحة على تطبيق الجوال." data-en="Local release reminders are available in the mobile app.">التذكيرات المحلية متاحة على تطبيق الجوال.</p></details>
-        <details><summary data-ar="كيف أثبّت نسخة iOS؟" data-en="How do I install the iOS build?">كيف أثبّت نسخة iOS؟</summary><p data-ar="ملف IPA غير موقع؛ تحتاج أداة مثل SideStore أو AltStore أو Sideloadly لإعادة توقيعه." data-en="The IPA is unsigned. Use a tool such as SideStore, AltStore, or Sideloadly to sign it.">ملف IPA غير موقع؛ تحتاج أداة مثل SideStore أو AltStore أو Sideloadly لإعادة توقيعه.</p></details>
+        <div class="section-head" data-reveal><div class="eyebrow" data-ar="معلومات" data-en="Information">معلومات</div><h2 data-ar="أسئلة شائعة." data-en="Frequently asked questions.">أسئلة شائعة.</h2></div>
+        <details data-reveal><summary data-ar="ما الذي توفره معاينة الويب؟" data-en="What does the web preview include?">ما الذي توفره معاينة الويب؟</summary><p data-ar="تتيح تصفح نموذج الواجهة والبحث عن العناوين. لا تتضمن تشغيل الفيديو." data-en="Browse a sample interface and search titles. Video playback is not available.">تتيح تصفح نموذج الواجهة والبحث عن العناوين. لا تتضمن تشغيل الفيديو.</p></details>
+        <details data-reveal><summary data-ar="هل تتوفر التذكيرات على الويب؟" data-en="Are reminders available on the web?">هل تتوفر التذكيرات على الويب؟</summary><p data-ar="التذكيرات متاحة في تطبيق الجوال." data-en="Reminders are available in the mobile app.">التذكيرات متاحة في تطبيق الجوال.</p></details>
+        <details data-reveal><summary data-ar="متى تتوفر روابط التثبيت؟" data-en="When will installation links be available?">متى تتوفر روابط التثبيت؟</summary><p data-ar="ستُنشر الروابط مع الإصدارات الرسمية." data-en="Links will be published with the official releases.">ستُنشر الروابط مع الإصدارات الرسمية.</p></details>
       </div>
     </section>
   </main>
