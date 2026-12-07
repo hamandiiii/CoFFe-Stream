@@ -1,0 +1,8 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:drawable="@color/splashscreen_background"/>
+  <item
+    android:drawable="@drawable/coffe_house_splash"
+    android:gravity="center"
+    android:height="320dp"
+    android:width="320dp"/>
+</layer-list>

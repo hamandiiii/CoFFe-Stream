@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "CoFFe House",
+    "slug": "flick",
+    "version": "1.2",
+    "orientation": "default",
+    "icon": "./assets/applogo/ic_launcher.jpeg",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "scheme": "coffehouse",
+    "ios": {
+      "supportsTablet": true,
+      "icon": "./assets/applogo/ic_launcher.jpeg",
+      "bundleIdentifier": "com.coffehouse.app",
+      "infoPlist": {
+        "NSDocumentsFolderUsageDescription": "CoFFe House uses Documents to store and open downloaded videos.",
+        "NSDownloadsFolderUsageDescription": "CoFFe House uses Downloads so you can save and open local files.",
+        "NSDesktopFolderUsageDescription": "CoFFe House uses Desktop so you can open local video files.",
+        "LSSupportsOpeningDocumentsInPlace": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/applogo/ic_launcher_foreground.jpeg",
+        "backgroundImage": "./assets/applogo/ic_launcher_background.png",
+        "monochromeImage": "./assets/applogo/ic_launcher_monochrome.png"
+      },
+      "cleartextTrafficPermitted": true,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "predictiveBackGestureEnabled": true,
+      "package": "com.coffehouse.app",
+      "versionCode": 20308
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "react-native-video",
+        {
+          "enableBackgroundAudio": true,
+          "enableAndroidPictureInPicture": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#D32F2F"
+        }
+      ],
+      "@kesha-antonov/react-native-background-downloader",
+      "expo-screen-orientation",
+      "./plugins/withLeanbackTv",
+      "./plugins/withNotifeeAndroidMaven",
+      "./plugins/withMacCatalyst"
+    ]
+  }
+}

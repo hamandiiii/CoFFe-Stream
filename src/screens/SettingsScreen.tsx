@@ -1,0 +1,258 @@
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  Bug,
+  ChevronRight,
+  Captions,
+  CheckCircle2,
+  Gauge,
+  Info,
+  Globe,
+  Wifi,
+  Heart,
+  Image as ImageIcon,
+  MonitorPlay,
+  Ratio,
+  Palette,
+  Server as ServerIcon,
+  HardDrive,
+} from 'lucide-react-native';
+import { Box } from '@/components/ui/box';
+import { VStack } from '@/components/ui/vstack';
+import { HStack } from '@/components/ui/hstack';
+import { Heading } from '@/components/ui/heading';
+import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
+import { ScrollView } from '@/components/ui/scroll-view';
+import { Focusable } from '@/src/components/Focusable';
+import { useServers } from '@/src/hooks/useServers';
+import { useSubtitleSettings } from '@/src/hooks/useSubtitleSettings';
+import {
+  getQualityLabel,
+  useVideoQuality,
+} from '@/src/hooks/useVideoQuality';
+import {
+  getAspectLabel,
+  useVideoAspect,
+} from '@/src/hooks/useVideoAspect';
+import { getLanguageLabel } from '@/src/constants/languages';
+import { getRegionName, useCatalogRegion } from '@/src/hooks/useCatalogRegion';
+import { useDnsSettings } from '@/src/hooks/useDnsSettings';
+import { useTheme } from '@/src/hooks/useTheme';
+import { isDesktopApp, useDesktopStorage } from '@/src/hooks/useDesktopStorage';
+import { useFinishedMovies } from '@/src/hooks/useFinishedMovies';
+import { usePlayerDebugSettings } from '@/src/hooks/usePlayerDebugSettings';
+import { usePlaybackSettings } from '@/src/hooks/usePlaybackSettings';
+import {
+  getWelcomeLabel,
+  useWelcomeSettings,
+} from '@/src/hooks/useWelcomeSettings';
+import { formatMemoryGb } from '@/src/utils/deviceRecommendations';
+import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
+import type { RootStackParamList } from '@/src/navigation/types';
+
+type Nav = NativeStackNavigationProp<RootStackParamList>;
+
+export const SettingsScreen = () => {
+  const insets = useSafeAreaInsets();
+  const navigation = useNavigation<Nav>();
+  const { activeServer } = useServers();
+  const { entries: finishedMovies } = useFinishedMovies();
+  const { scraperDebugEnabled, setScraperDebugEnabled } =
+    usePlayerDebugSettings();
+  const { forwardBufferSeconds, effectiveForwardBufferSeconds, deviceTotalMemory } =
+    usePlaybackSettings();
+  const { settings: subtitleSettings } = useSubtitleSettings();
+  const { preference: videoQuality } = useVideoQuality();
+  const { aspect: videoAspect } = useVideoAspect();
+  const subtitleLangLabel = getLanguageLabel(subtitleSettings.defaultLanguage);
+  const videoQualityLabel = getQualityLabel(videoQuality);
+  const videoAspectLabel = getAspectLabel(videoAspect);
+  const { region } = useCatalogRegion();
+  const regionName = getRegionName(region);
+  const { preset: dnsPreset } = useDnsSettings();
+  const dnsLabel = dnsPreset === 'system' ? 'System default' : dnsPreset;
+  const { mode: themeMode, palette: themePalette } = useTheme();
+  const themeLabel = `${themeMode} · ${themePalette}`;
+  const desktop = isDesktopApp();
+  const { info: desktopStorage } = useDesktopStorage();
+  const { mode: welcomeMode } = useWelcomeSettings();
+
+  return (
+    <Box className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
+      <Heading size="2xl" bold className="mb-6 mt-4 px-4 text-foreground">
+        Settings
+      </Heading>
+
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+      >
+        <VStack space="sm" className="px-4">
+          <MenuRow
+            icon={ServerIcon}
+            label="Playback server"
+            value={activeServer.name}
+            onPress={() => navigation.navigate('ServerSettings')}
+          />
+          <MenuRow
+            icon={Globe}
+            label="Catalog region"
+            value={regionName}
+            onPress={() => navigation.navigate('RegionSettings')}
+          />
+          <MenuRow
+            icon={Wifi}
+            label="Speed server / DNS"
+            value={dnsLabel}
+            onPress={() => navigation.navigate('DnsSettings')}
+          />
+          <MenuRow
+            icon={Palette}
+            label="Theme"
+            value={themeLabel}
+            onPress={() => navigation.navigate('ThemeSettings')}
+          />
+          {desktop ? (
+            <MenuRow
+              icon={HardDrive}
+              label="Storage location"
+              value={desktopStorage?.dir ?? 'Choose a download folder'}
+              onPress={() => navigation.navigate('StorageSettings')}
+            />
+          ) : null}
+          <MenuRow
+            icon={ImageIcon}
+            label="App intro"
+            value={getWelcomeLabel(welcomeMode)}
+            onPress={() => navigation.navigate('WelcomeSettings')}
+          />
+          <MenuRow
+            icon={MonitorPlay}
+            label="Video quality"
+            value={`Preferred: ${videoQualityLabel}`}
+            onPress={() => navigation.navigate('VideoQualitySettings')}
+          />
+          <MenuRow
+            icon={Ratio}
+            label="Video aspect"
+            value={videoAspectLabel}
+            onPress={() => navigation.navigate('VideoAspectSettings')}
+          />
+          <MenuRow
+            icon={Captions}
+            label="Subtitles"
+            value={`Default: ${subtitleLangLabel}`}
+            onPress={() => navigation.navigate('SubtitleSettings')}
+          />
+          <MenuRow
+            icon={Gauge}
+            label="Buffering"
+            value={`${effectiveForwardBufferSeconds}s${forwardBufferSeconds == null ? ' · Auto' : ''} · ${formatMemoryGb(deviceTotalMemory)} RAM`}
+            onPress={() => navigation.navigate('PlaybackPerformance')}
+          />
+          <MenuRow
+            icon={CheckCircle2}
+            label="Finished movies"
+            value={`${finishedMovies.length} completed`}
+            onPress={() => navigation.navigate('FinishedMovies')}
+          />
+          <MenuRow
+            icon={Info}
+            label="Disclaimer"
+            value="About content sources & third-party servers"
+            onPress={() => navigation.navigate('Disclaimer')}
+          />
+          <MenuRow
+            icon={Heart}
+            label="Credits"
+            value="Attributions for TMDB, Wyzie & more"
+            onPress={() => navigation.navigate('Credits')}
+          />
+          <SwitchRow
+            icon={Bug}
+            label="Debug video player"
+            hint="Show the stream-finder webpage, never time out, and play video directly in it instead of handing off to the built-in player, 3rd party players may have ads"
+            value={scraperDebugEnabled}
+            onToggle={setScraperDebugEnabled}
+          />
+        </VStack>
+      </ScrollView>
+    </Box>
+  );
+};
+
+const MenuRow = ({
+  icon,
+  label,
+  value,
+  onPress,
+}: {
+  icon: typeof ServerIcon;
+  label: string;
+  value?: string;
+  onPress: () => void;
+}) => (
+  <Focusable
+    onPress={onPress}
+    className="rounded-lg"
+    focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
+  >
+    <HStack className="items-center rounded-lg bg-card px-4 py-4">
+      <Icon as={icon} className="text-foreground" />
+      <VStack className="ml-3 flex-1">
+        <Text className="text-foreground">{label}</Text>
+        {value ? (
+          <Text size="xs" className="text-muted-foreground">
+            {value}
+          </Text>
+        ) : null}
+      </VStack>
+      <Icon as={ChevronRight} className="text-muted-foreground" />
+    </HStack>
+  </Focusable>
+);
+
+const SwitchRow = ({
+  icon,
+  label,
+  hint,
+  value,
+  onToggle,
+}: {
+  icon: typeof ServerIcon;
+  label: string;
+  hint?: string;
+  value: boolean;
+  onToggle: (next: boolean) => void;
+}) => (
+  <Focusable
+    onPress={() => onToggle(!value)}
+    className="rounded-lg"
+    focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
+  >
+    <HStack className="items-center rounded-lg bg-card px-4 py-4">
+      <Icon as={icon} className="text-foreground" />
+      <VStack className="ml-3 flex-1">
+        <Text className="text-foreground">{label}</Text>
+        {hint ? (
+          <Text size="xs" className="text-muted-foreground">
+            {hint}
+          </Text>
+        ) : null}
+      </VStack>
+      <Box
+        className={`h-7 w-12 justify-center rounded-full p-0.5 ${
+          value ? 'bg-primary' : 'bg-background'
+        }`}
+      >
+        <Box
+          className={`h-6 w-6 rounded-full bg-foreground ${
+            value ? 'ml-5' : 'ml-0'
+          }`}
+        />
+      </Box>
+    </HStack>
+  </Focusable>
+);

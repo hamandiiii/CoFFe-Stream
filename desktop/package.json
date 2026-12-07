@@ -1,0 +1,81 @@
+{
+  "name": "coffe-house-desktop",
+  "productName": "CoFFe House",
+  "version": "1.2.0",
+  "private": true,
+  "description": "CoFFe House for Windows",
+  "author": "CoFFe House",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check:web": "node check-web-bundle.js",
+    "predist": "npm run check:web",
+    "dist": "electron-builder --win --x64",
+    "predist:msi": "npm run check:web",
+    "dist:msi": "electron-builder --win msi --x64",
+    "predist:nsis": "npm run check:web",
+    "dist:nsis": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^25.1.8",
+    "ffmpeg-static": "^5.3.0"
+  },
+  "build": {
+    "appId": "com.coffehouse.app.desktop",
+    "productName": "CoFFe House",
+    "copyright": "CoFFe House",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "media-relay.js",
+      "preload.js",
+      "scraper-bridge.js",
+      "package.json",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist-web",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "node_modules/ffmpeg-static/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "msi"
+      ],
+      "icon": "build/icon.png",
+      "executableName": "CoFFe House stream",
+      "artifactName": "CoFFeHouse-Setup-${version}.${ext}"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CoFFe House"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CoFFe House"
+    }
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}

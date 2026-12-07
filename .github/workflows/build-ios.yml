@@ -1,0 +1,102 @@
+name: iOS-ipa-build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    name: 🎉 iOS Build
+    runs-on: macos-latest
+    steps:
+      - name: Checkout 1.0 Release
+        uses: actions/checkout@v4
+        with:
+          repository: 'sheeshcake/Flickv4'
+          ref: '1.0'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Configure Xcode Node Environment & TMDB Keys
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          echo "export NODE_BINARY=$(which node)" > ios/.xcode.env.local
+
+          cat <<EOF > .env
+          EXPO_PUBLIC_TMDB_API_KEY=${TMDB_API_KEY}
+          EXPO_PUBLIC_TMDB_BASE_URL=https://api.themoviedb.org/3
+          EXPO_PUBLIC_TMDB_IMAGE_BASE_URL=https://image.tmdb.org/t/p/w500
+          EXPO_PUBLIC_WYZIE_BASE_URL=https://sub.wyzie.io
+          EXPO_PUBLIC_WYZIE_API_KEY=
+          EXPO_PUBLIC_SAMPLE_VIDEO_URL=https://media.w3.org/2010/05/sintel/trailer.mp4
+          TMDB_API_KEY=${TMDB_API_KEY}
+          APP_VERSION=1.0
+          ANDROID_VERSION_CODE=20301
+          EOF
+
+
+      - name: Install Node Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Fix MMKV and Install CocoaPods
+        run: |
+          cd ios
+          rm -f Podfile.lock
+          if ! grep -q "pod 'MMKV', '2.3.0'" Podfile; then
+            sed -i '' '/target '\''Flick'\'' do/a\
+              pod '\''MMKV'\'', '\''2.3.0'\''\
+              pod '\''MMKVCore'\'', '\''2.3.0'\''
+            ' Podfile
+          fi
+          pod install --repo-update
+
+      - name: Build Xcode Archive
+        run: |
+          cd ios
+          xcodebuild -workspace Flick.xcworkspace \
+            -scheme Flick \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Flick.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEBUG_INFORMATION_FORMAT=dwarf \
+            SWIFT_ENABLE_EXPLICIT_MODULES=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            archive
+
+      - name: Package IPA
+        run: |
+          cd ios
+          rm -rf Payload coffehouse.ipa
+          mkdir -p Payload
+          cp -r build/Flick.xcarchive/Products/Applications/*.app Payload/
+          zip -qq -r -9 coffehouse.ipa Payload
+
+      - name: Upload artifact (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: coffehouse-ipa-${{ github.run_number }}
+          path: ios/coffehouse.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: ios/coffehouse.ipa
+          tag: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'ios-latest' }}
+          overwrite: true
+          body: "iOS build from ${{ github.sha }} (${{ github.ref_name }})"
