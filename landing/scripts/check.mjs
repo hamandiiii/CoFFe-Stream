@@ -29,8 +29,11 @@ for (const text of ['CoFFe House', 'حمّل التطبيق', 'المميزات'
 }
 
 const demo = await readFile(path.join(dist, 'demo/index.html'), 'utf8');
-for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'ما فيه مشغّل']) {
+for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'للعرض فقط', 'TMDB']) {
   if (!demo.includes(text)) throw new Error(`Missing demo requirement: ${text}`);
+}
+for (const text of ['بيانات تجريبية', 'بيانات محلية فقط', 'ما فيه مشغّل']) {
+  if (demo.includes(text)) throw new Error(`Outdated demo copy: ${text}`);
 }
 
 const redirects = await readFile(path.join(dist, '_redirects'), 'utf8');
@@ -38,4 +41,11 @@ for (const route of ['/demo /demo/index.html 200', '/demo/ /demo/index.html 200'
   if (!redirects.includes(route)) throw new Error(`Missing static route mapping: ${route}`);
 }
 
-console.log(`Landing check passed: ${required.length} required files and bilingual demo markup.`);
+const catalogFunction = path.join(root, '..', 'functions', 'api', 'demo-catalog.js');
+await access(catalogFunction);
+const catalogSource = await readFile(catalogFunction, 'utf8');
+for (const text of ['TMDB_API_KEY', '/trending/all/week', '/search/multi']) {
+  if (!catalogSource.includes(text)) throw new Error(`Missing TMDB catalog behavior: ${text}`);
+}
+
+console.log(`Landing check passed: ${required.length} required files, TMDB catalog function, and demo markup.`);
