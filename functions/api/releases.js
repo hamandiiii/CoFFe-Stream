@@ -1,5 +1,5 @@
 export async function onRequestGet(context) {
-  const token = context.env?.GITHUB_TOKEN;
+  const token = context.env?.GITHUB_TOKEN || context.env?.github_token;
   if (!token) {
     return Response.json({ error: 'GITHUB_TOKEN is not configured' }, { status: 503 });
   }
