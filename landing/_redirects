@@ -1,2 +1,10 @@
 /landing / 301
+/download /download/index.html 200
+/download/ /download/index.html 200
+/privacy /privacy/index.html 200
+/privacy/ /privacy/index.html 200
+/changelog /changelog/index.html 200
+/changelog/ /changelog/index.html 200
+/demo /demo/index.html 200
+/demo/ /demo/index.html 200
 /* /index.html 200

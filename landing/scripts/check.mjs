@@ -33,4 +33,9 @@ for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input
   if (!demo.includes(text)) throw new Error(`Missing demo requirement: ${text}`);
 }
 
+const redirects = await readFile(path.join(dist, '_redirects'), 'utf8');
+for (const route of ['/demo /demo/index.html 200', '/demo/ /demo/index.html 200']) {
+  if (!redirects.includes(route)) throw new Error(`Missing static route mapping: ${route}`);
+}
+
 console.log(`Landing check passed: ${required.length} required files and bilingual demo markup.`);
