@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -25,16 +25,28 @@ import { DownloadResolverHost } from '@/src/components/DownloadResolverHost';
 import { lockPortrait } from '@/src/utils/orientation';
 import { bootstrapDownloadPermissions } from '@/src/utils/downloadPermissions';
 import { bootstrapReleaseReminders } from '@/src/services/ReleaseReminderService';
+import { UpdateModal } from '@/src/components/UpdateModal';
+import {
+  installUpdate,
+  registerUpdateChecks,
+  skipUpdate,
+  type UpdateCandidate,
+} from '@/src/services/update';
 import '@/global.css';
 
 // Inner component so it can read the theme context provided above.
 function AppInner() {
   const { mode, palette } = useTheme();
   const gluestackMode = mode === 'system' ? 'system' : mode;
+  const [updateRelease, setUpdateRelease] = useState<UpdateCandidate | null>(null);
   useEffect(() => {
     lockPortrait();
     void bootstrapDownloadPermissions();
     void bootstrapReleaseReminders();
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      void navigator.serviceWorker.register('/sw.js');
+    }
+    return registerUpdateChecks(setUpdateRelease);
   }, []);
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -58,6 +70,17 @@ function AppInner() {
                                         <StatusBar style="light" />
                                         <AppNavigator />
                                         <DownloadResolverHost />
+                                        <UpdateModal
+                                          release={updateRelease}
+                                          onSkip={(release) => {
+                                            setUpdateRelease(null);
+                                            void skipUpdate(release.version);
+                                          }}
+                                          onUpdate={(release) => {
+                                            setUpdateRelease(null);
+                                            void installUpdate(release);
+                                          }}
+                                        />
                                       </WelcomeSettingsProvider>
                                     </DownloadsProvider>
                                   </ContinueWatchingProvider>
