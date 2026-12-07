@@ -11,9 +11,10 @@ await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, 'download'), { recursive: true });
 await mkdir(path.join(out, 'privacy'), { recursive: true });
 await mkdir(path.join(out, 'changelog'), { recursive: true });
+await mkdir(path.join(out, 'demo'), { recursive: true });
 await mkdir(path.join(out, 'assets'), { recursive: true });
 
-for (const file of ['index.html', 'download/index.html', 'privacy/index.html', 'changelog/index.html', 'styles.css', 'app.js', '_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest']) {
+for (const file of ['index.html', 'download/index.html', 'privacy/index.html', 'changelog/index.html', 'demo/index.html', 'styles.css', 'app.js', 'demo.js', '_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest']) {
   const source = path.join(root, file);
   if (existsSync(source)) {
     const target = path.join(out, file);
@@ -25,7 +26,7 @@ for (const file of ['index.html', 'download/index.html', 'privacy/index.html', '
 await cp(path.join(repo, 'docs', 'screenshots'), path.join(out, 'assets', 'screenshots'), { recursive: true });
 await cp(path.join(repo, 'assets', 'applogo'), path.join(out, 'assets', 'applogo'), { recursive: true });
 
-const htmlFiles = ['index.html', 'download/index.html', 'privacy/index.html', 'changelog/index.html'];
+const htmlFiles = ['index.html', 'download/index.html', 'privacy/index.html', 'changelog/index.html', 'demo/index.html'];
 for (const file of htmlFiles) {
   const target = path.join(out, file);
   const html = await readFile(target, 'utf8');

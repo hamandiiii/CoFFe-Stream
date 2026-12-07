@@ -6,15 +6,16 @@
   <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/applogo/ic_launcher.jpeg"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <nav class="nav"><div class="wrap nav-inner"><a class="brand" href="/"><img src="/assets/applogo/ic_launcher.jpeg" alt=""><span>CoFFe House</span></a><a class="button" href="/">الرئيسية</a></div></nav>
+  <nav class="nav"><div class="wrap nav-inner"><a class="brand" href="/"><img src="/assets/applogo/ic_launcher.jpeg" alt=""><span>CoFFe House</span></a><div class="nav-links"><a class="button" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a><button class="language-toggle" type="button" data-language-toggle>EN</button></div></div></nav>
   <main class="page"><div class="wrap"><div class="prose">
-    <div class="eyebrow">تحميل التطبيق</div><h1>اختر منصتك.</h1>
+    <div class="eyebrow" data-ar="تحميل التطبيق" data-en="Get the app">تحميل التطبيق</div><h1 data-ar="اختر منصتك." data-en="Choose your platform.">اختر منصتك.</h1>
     <div class="platforms">
-      <article class="card"><h2>Android</h2><p>حمّل أحدث APK ثم فعّل التثبيت من مصدر موثوق عند الطلب.</p><a class="button primary" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener">تنزيل APK</a></article>
-      <article class="card"><h2>iOS</h2><p>حمّل IPA_UNSIGNED، ثم استخدم SideStore أو AltStore أو Sideloadly لإعادة التوقيع.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener">فتح iOS Release</a></article>
-      <article class="card"><h2>Windows / Web</h2><p>استخدم نسخة الويب عبر الرابط أو انتظر/حمّل المثبّت من GitHub Releases عند توفره.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener">إصدارات GitHub</a></article>
+      <article class="card"><h2>🤖 Android</h2><p data-ar="نزّل أحدث ملف APK من صفحة الإصدارات. قد يطلب جهازك تأكيد التثبيت من هذا المصدر." data-en="Download the latest APK from the releases page. Your device may ask you to allow installation from this source.">نزّل أحدث ملف APK من صفحة الإصدارات. قد يطلب جهازك تأكيد التثبيت من هذا المصدر.</p><a class="button primary" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="تنزيل APK" data-en="Download APK">تنزيل APK</a></article>
+      <article class="card"><h2>🍎 iOS</h2><p data-ar="ملف IPA غير موقع؛ استخدم SideStore أو AltStore أو Sideloadly لإعادة توقيعه وتثبيته." data-en="The IPA is unsigned. Use SideStore, AltStore, or Sideloadly to sign and install it.">ملف IPA غير موقع؛ استخدم SideStore أو AltStore أو Sideloadly لإعادة توقيعه وتثبيته.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="عرض إصدارات iOS" data-en="View iOS releases">عرض إصدارات iOS</a></article>
+      <article class="card"><h2>💻 Windows / Web</h2><p data-ar="استخدم نسخة الويب الآن، أو تحقّق من GitHub Releases لنسخة سطح المكتب عند توفرها." data-en="Use the web version now, or check GitHub Releases for a desktop build when available.">استخدم نسخة الويب الآن، أو تحقّق من GitHub Releases لنسخة سطح المكتب عند توفرها.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="عرض إصدارات GitHub" data-en="View GitHub releases">عرض إصدارات GitHub</a></article>
     </div>
   </div></div></main>
-  <footer><div class="wrap footer-inner"><div>© 2026 CoFFe House</div><div><a href="/privacy/">الخصوصية</a> · <a href="/changelog/">التغييرات</a></div></div></footer>
+  <footer><div class="wrap footer-inner"><div>© 2026 CoFFe House</div><div><a href="/privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a> · <a href="/changelog/" data-ar="التغييرات" data-en="Changelog">التغييرات</a></div></div></footer>
+  <script src="/app.js" defer></script>
 </body>
 </html>

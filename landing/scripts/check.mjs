@@ -9,8 +9,10 @@ const required = [
   'download/index.html',
   'privacy/index.html',
   'changelog/index.html',
+  'demo/index.html',
   'styles.css',
   'app.js',
+  'demo.js',
   '_headers',
   '_redirects',
   'robots.txt',
@@ -22,8 +24,13 @@ for (const file of required) {
 }
 
 const index = await readFile(path.join(dist, 'index.html'), 'utf8');
-for (const text of ['CoFFe House', 'تحميل التطبيق', 'المميزات', 'المنصات']) {
+for (const text of ['CoFFe House', 'حمّل التطبيق', 'المميزات', 'جرّب المعاينة', 'data-en=']) {
   if (!index.includes(text)) throw new Error(`Missing landing copy: ${text}`);
 }
 
-console.log(`Landing check passed: ${required.length} required files.`);
+const demo = await readFile(path.join(dist, 'demo/index.html'), 'utf8');
+for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'ما فيه مشغّل']) {
+  if (!demo.includes(text)) throw new Error(`Missing demo requirement: ${text}`);
+}
+
+console.log(`Landing check passed: ${required.length} required files and bilingual demo markup.`);

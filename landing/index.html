@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoFFe House | أفلامك ومقاعدك الدافئة</title>
-  <meta name="description" content="تصفح الأفلام والمسلسلات، احفظ مفضلتك، وشاهد على جوالك أو تلفازك أو حاسوبك مع CoFFe House.">
+  <title>CoFFe House | ليلتك تبدأ من هنا</title>
+  <meta name="description" content="اكتشف وشاهد واحتفظ بالأفلام والمسلسلات اللي تحبها. جرّب واجهة CoFFe House مباشرة من المتصفح.">
   <meta property="og:title" content="CoFFe House">
-  <meta property="og:description" content="أفلامك. مسلسلاتك. ركنك الدافئ.">
+  <meta property="og:description" content="قهوة، اختيار حلو، وليلة على مزاجك.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://coffe-house-stream.pages.dev/assets/screenshots/home.jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/assets/applogo/ic_launcher.jpeg">
   <link rel="stylesheet" href="/styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Windows, Web","description":"تصفح وشاهد الأفلام والمسلسلات، وتنظم تنزيلاتك ومفضلاتك."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Windows, Web","description":"اكتشف الأفلام والمسلسلات وخطط لليلتك بطريقتك."}</script>
 </head>
 <body>
-  <nav class="nav" aria-label="التنقل الرئيسي">
+  <nav class="nav" aria-label="Main navigation">
     <div class="wrap nav-inner">
-      <a class="brand" href="/" aria-label="الرئيسية"><img src="/assets/applogo/ic_launcher.jpeg" alt=""><span>CoFFe House</span></a>
+      <a class="brand" href="/" aria-label="CoFFe House"><img src="/assets/applogo/ic_launcher.jpeg" alt=""><span>CoFFe House</span></a>
       <div class="nav-links">
-        <a href="#features">المميزات</a>
-        <a href="#screens">اللقطات</a>
-        <a href="#platforms">التحميل</a>
-        <a class="button primary" href="/download/">تحميل التطبيق</a>
+        <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+        <a href="#screens" data-ar="من داخل التطبيق" data-en="A quick look">من داخل التطبيق</a>
+        <a href="#platforms" data-ar="التحميل" data-en="Get the app">التحميل</a>
+        <a class="button primary" href="/demo/" data-ar="جرّب المعاينة" data-en="Try the demo">جرّب المعاينة</a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">EN</button>
       </div>
     </div>
   </nav>
@@ -32,13 +33,14 @@
     <header class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">أفلامك. مسلسلاتك. ركنك الدافئ.</div>
-          <h1>شاهد اللي تحبه بطريقتك.</h1>
-          <p class="lead">تعرف على CoFFe House: تجربة مشاهدة هادئة وسريعة، مع مفضلاتك، تنبيهات الإصدارات، التنزيلات، وقنوات التلفاز المباشر.</p>
+          <div class="eyebrow" data-ar="جهّز قهوتك، والباقي علينا ☕" data-en="Make your coffee. We’ll help with the rest. ☕">جهّز قهوتك، والباقي علينا ☕</div>
+          <h1 data-ar="ليلتك الحلوة تبدأ باختيار حلو." data-en="A good night starts with a good pick.">ليلتك الحلوة تبدأ باختيار حلو.</h1>
+          <p class="lead" data-ar="CoFFe House يجمع لك أفلامك ومسلسلاتك المفضلة في مكان واحد. تصفّح براحتك، احفظ اللي عجبك، وخلك جاهز للحلقة الجاية." data-en="CoFFe House brings your movies and series together. Browse at your pace, save the ones you like, and keep your next watch close.">CoFFe House يجمع لك أفلامك ومسلسلاتك المفضلة في مكان واحد. تصفّح براحتك، احفظ اللي عجبك، وخلك جاهز للحلقة الجاية.</p>
           <div class="actions">
-            <a class="button primary" href="/download/">تحميل التطبيق</a>
-            <a class="button" href="#screens">شاهد الواجهة</a>
+            <a class="button primary" href="/download/" data-ar="حمّل التطبيق" data-en="Get the app">حمّل التطبيق</a>
+            <a class="button" href="/demo/" data-ar="تصفّح المعاينة ←" data-en="Explore the demo →">تصفّح المعاينة ←</a>
           </div>
+          <p class="hero-note" data-ar="المعاينة للتصفح والبحث فقط — ما فيها تشغيل فيديو." data-en="The preview is for browsing and search only — video playback is disabled.">المعاينة للتصفح والبحث فقط — ما فيها تشغيل فيديو.</p>
         </div>
         <div class="phone"><img src="/assets/screenshots/home.jpeg" alt="واجهة CoFFe House الرئيسية"></div>
       </div>
@@ -46,24 +48,24 @@
 
     <section id="features">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">المميزات</div><h2>كل شيء قريب ويكون على مزاجك.</h2><p>واجهة صافية، تفاصيل واضحة، وتجربة متينة على الجوال والحاسب والتلفاز والويب.</p></div>
+        <div class="section-head"><div class="eyebrow" data-ar="كل سهرة ولها جوّها" data-en="Find the mood for tonight">كل سهرة ولها جوّها</div><h2 data-ar="اختيارك صار أسهل." data-en="Your next pick, made easier.">اختيارك صار أسهل.</h2><p data-ar="بدل اللف والدوران، خلّ كل اللي تحبه قريب منك." data-en="Spend less time looking around and more time with the things you love.">بدل اللف والدوران، خلّ كل اللي تحبه قريب منك.</p></div>
         <div class="grid">
-          <article class="card"><div class="icon">🎬</div><h3>اكتشاف سريع</h3><p>صفحة رئيسية حية، Recently Added، قريبًا، Top 10، والأكثر مشاهدة.</p></article>
-          <article class="card"><div class="icon">⬇️</div><h3>تنزيلات مرتبة</h3><p>تنزيل مباشر أو من البث، تقدّم حقيقي، إيقاف ومتابعة وحلقات مجمعة.</p></article>
-          <article class="card"><div class="icon">🔔</div><h3>تذكيرات الإصدارات</h3><p>تابع عنوانك المنتظر واحصل على تذكير محلي يوم نزوله على الجوال.</p></article>
-          <article class="card"><div class="icon">📺</div><h3>قنوات Live TV</h3><p>قنوات أفلام ومسلسلات عربية وإنجليزية، دليل، مفضلة وآخر مشاهدة.</p></article>
-          <article class="card"><div class="icon">🌍</div><h3>مناطق الخليج</h3><p>تجربة محتوى وترجمات تدعم مناطق السعودية والإمارات والخليج.</p></article>
-          <article class="card"><div class="icon">⚙️</div><h3>ضبط المشغّل</h3><p>ترجمة، جودة، نسبة عرض، ثيمات، RTL، سرعة تشغيل وPicture-in-Picture.</p></article>
+          <article class="card"><div class="icon">🎬</div><h3 data-ar="اكتشف على مزاجك" data-en="Find your next favorite">اكتشف على مزاجك</h3><p data-ar="أفلام ومسلسلات، جديدها وقديمها، مرتبة عشان تلقى اللي يناسب سهرتك." data-en="Movies and series, old and new, organized to match tonight’s mood.">أفلام ومسلسلات، جديدها وقديمها، مرتبة عشان تلقى اللي يناسب سهرتك.</p></article>
+          <article class="card"><div class="icon">❤️</div><h3 data-ar="خلّ مفضلاتك قريبة" data-en="Keep your favorites close">خلّ مفضلاتك قريبة</h3><p data-ar="احفظ العناوين اللي عجبتك وارجع لها وقت ما تبي." data-en="Save the titles you love and come back whenever you like.">احفظ العناوين اللي عجبتك وارجع لها وقت ما تبي.</p></article>
+          <article class="card"><div class="icon">🔔</div><h3 data-ar="لا يفوتك موعد" data-en="Don’t miss a release">لا يفوتك موعد</h3><p data-ar="ذكّر نفسك بموعد نزول الفيلم أو الحلقة الجاية على الجوال." data-en="Set a reminder for an upcoming movie or episode on your phone.">ذكّر نفسك بموعد نزول الفيلم أو الحلقة الجاية على الجوال.</p></article>
+          <article class="card"><div class="icon">⬇️</div><h3 data-ar="نزّلها لوقتك" data-en="Save it for later">نزّلها لوقتك</h3><p data-ar="تابع تقدم التنزيل، أوقفه وكمّله، وخلك مرتب حتى مع حلقات المسلسلات." data-en="Track downloads, pause and resume, and keep series episodes organized.">تابع تقدم التنزيل، أوقفه وكمّله، وخلك مرتب حتى مع حلقات المسلسلات.</p></article>
+          <article class="card"><div class="icon">📺</div><h3 data-ar="قنوات مباشرة" data-en="Live channels">قنوات مباشرة</h3><p data-ar="تصفّح قنوات الأفلام والمسلسلات وارجع بسرعة لمفضلاتك." data-en="Browse movie and series channels, then jump back to your favorites.">تصفّح قنوات الأفلام والمسلسلات وارجع بسرعة لمفضلاتك.</p></article>
+          <article class="card"><div class="icon">💬</div><h3 data-ar="شاهدها بطريقتك" data-en="Make it yours">شاهدها بطريقتك</h3><p data-ar="ترجمة، جودة، ونسبة عرض تناسب شاشتك — أنت تختار." data-en="Choose subtitles, quality, and a picture size that suits your screen.">ترجمة، جودة، ونسبة عرض تناسب شاشتك — أنت تختار.</p></article>
         </div>
       </div>
     </section>
 
     <section id="screens">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">لقطات الشاشة</div><h2>دافئة وبسيطة من النظرة الأولى.</h2></div>
+        <div class="section-head"><div class="eyebrow" data-ar="نظرة من داخل CoFFe House" data-en="A peek inside CoFFe House">نظرة من داخل CoFFe House</div><h2 data-ar="مرتبة، وواضحة، وعلى جوّك." data-en="Simple, clear, and easy to settle into.">مرتبة، وواضحة، وعلى جوّك.</h2></div>
         <div class="shots">
           <div class="shot"><img loading="lazy" src="/assets/screenshots/home.jpeg" alt="الرئيسية"></div>
-          <div class="shot"><img loading="lazy" src="/assets/screenshots/new.jpeg" alt="قسم الجديد"></div>
+          <div class="shot"><img loading="lazy" src="/assets/screenshots/new.jpeg" alt="الجديد والتذكيرات"></div>
           <div class="shot"><img loading="lazy" src="/assets/screenshots/downloads.jpeg" alt="التنزيلات"></div>
         </div>
       </div>
@@ -71,34 +73,33 @@
 
     <section id="platforms">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">المنصات</div><h2>اختر كيف تشاهد.</h2></div>
+        <div class="section-head"><div class="eyebrow" data-ar="خذ CoFFe House معك" data-en="Take CoFFe House with you">خذ CoFFe House معك</div><h2 data-ar="على الشاشة اللي تريحك." data-en="On the screen that feels right.">على الشاشة اللي تريحك.</h2></div>
         <div class="platforms">
-          <article class="card"><h3>Android</h3><p>حمّل ملف APK من آخر إصدار GitHub.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener">تحميل Android</a></article>
-          <article class="card"><h3>iPhone / iPad</h3><p>حمّل IPA_UNSIGNED وركّب عبر الأداة المفضلة لديك.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener">تحميل iOS</a></article>
-          <article class="card"><h3>Windows / Web</h3><p>شاهد من المتصفح أو افتح نسخة سطح المكتب.</p><a class="button" href="/download/">تعليمات المنصات</a></article>
+          <article class="card"><h3 data-ar="🤖 أندرويد" data-en="🤖 Android">🤖 أندرويد</h3><p data-ar="نزّل ملف APK من صفحة الإصدارات." data-en="Get the APK from the releases page.">نزّل ملف APK من صفحة الإصدارات.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="عرض الإصدارات" data-en="View releases">عرض الإصدارات</a></article>
+          <article class="card"><h3 data-ar="🍎 iPhone وiPad" data-en="🍎 iPhone & iPad">🍎 iPhone وiPad</h3><p data-ar="ملف iOS يحتاج إعادة توقيع وتثبيت يدوي." data-en="The iOS build needs to be signed and installed manually.">ملف iOS يحتاج إعادة توقيع وتثبيت يدوي.</p><a class="button" href="https://github.com/hamandiiii/CoFFe-Stream/releases" target="_blank" rel="noopener" data-ar="تفاصيل التثبيت" data-en="Installation details">تفاصيل التثبيت</a></article>
+          <article class="card"><h3 data-ar="💻 Windows والويب" data-en="💻 Windows & Web">💻 Windows والويب</h3><p data-ar="استخدم نسخة الويب أو حمّل نسخة سطح المكتب عند توفرها." data-en="Use the web version or get the desktop build when available.">استخدم نسخة الويب أو حمّل نسخة سطح المكتب عند توفرها.</p><a class="button" href="/download/" data-ar="اعرف أكثر" data-en="Learn more">اعرف أكثر</a></article>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">آخر الإصدارات</div><h2>ما الجديد.</h2></div>
+        <div class="section-head"><div class="eyebrow" data-ar="آخر الأخبار" data-en="The latest">آخر الأخبار</div><h2 data-ar="وش الجديد في CoFFe House؟" data-en="What’s new at CoFFe House?">وش الجديد في CoFFe House؟</h2></div>
         <div data-releases></div>
       </div>
     </section>
 
     <section class="faq">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">الأسئلة الشائعة</div><h2>قبل ما تبدأ.</h2></div>
-        <details><summary>هل التطبيق متاح لكل المنصات؟</summary><p>يتوفر إصدار Android وإصدار iOS غير موقع ونسخة ويب؛ ونسخة Electron متاحة على Windows.</p></details>
-        <details><summary>هل تنزيل iOS يحتاج حساب مطور؟</summary><p>IPA المرفق unsigned ويتطلب SideStore أو AltStore أو Sideloadly لإعادة التوقيع المحلية.</p></details>
-        <details><summary>هل التذكيرات تعمل على الويب؟</summary><p>التذكيرات المحلية متاحة حاليًا على تطبيق الجوال، أما الويب والكمبيوتر فيعرضان تنبيهًا بترتيبها.</p></details>
-        <details><summary>أين يتم حفظ التنزيلات؟</summary><p>على الهاتف حسب مجلد التطبيق، وعلى Windows يمكنك اختيار مسار التخزين من إعدادات التخزين.</p></details>
+        <div class="section-head"><div class="eyebrow" data-ar="أسئلة على السريع" data-en="A few quick answers">أسئلة على السريع</div><h2 data-ar="قبل ما تحمّل." data-en="Before you download.">قبل ما تحمّل.</h2></div>
+        <details><summary data-ar="وش أقدر أسوي في معاينة الموقع؟" data-en="What can I do in the web demo?">وش أقدر أسوي في معاينة الموقع؟</summary><p data-ar="تقدر تتصفح نموذج الرئيسية وتجرب البحث. المعاينة ما تشغّل الفيديو ولا تتصل بمصادر بث." data-en="Browse a sample home screen and try search. The demo doesn’t play video or connect to streaming sources.">تقدر تتصفح نموذج الرئيسية وتجرب البحث. المعاينة ما تشغّل الفيديو ولا تتصل بمصادر بث.</p></details>
+        <details><summary data-ar="هل التذكيرات تعمل على الويب؟" data-en="Do reminders work on the web?">هل التذكيرات تعمل على الويب؟</summary><p data-ar="التذكيرات المحلية متاحة على تطبيق الجوال." data-en="Local release reminders are available in the mobile app.">التذكيرات المحلية متاحة على تطبيق الجوال.</p></details>
+        <details><summary data-ar="كيف أثبّت نسخة iOS؟" data-en="How do I install the iOS build?">كيف أثبّت نسخة iOS؟</summary><p data-ar="ملف IPA غير موقع؛ تحتاج أداة مثل SideStore أو AltStore أو Sideloadly لإعادة توقيعه." data-en="The IPA is unsigned. Use a tool such as SideStore, AltStore, or Sideloadly to sign it.">ملف IPA غير موقع؛ تحتاج أداة مثل SideStore أو AltStore أو Sideloadly لإعادة توقيعه.</p></details>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap footer-inner"><div>© 2026 CoFFe House</div><div><a href="/privacy/">الخصوصية</a> · <a href="/changelog/">التغييرات</a> · <a href="https://github.com/hamandiiii/CoFFe-Stream" target="_blank" rel="noopener">GitHub</a></div></div></footer>
+  <footer><div class="wrap footer-inner"><div>© 2026 CoFFe House</div><div><a href="/privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a> · <a href="/changelog/" data-ar="التغييرات" data-en="Changelog">التغييرات</a> · <a href="https://github.com/hamandiiii/CoFFe-Stream" target="_blank" rel="noopener">GitHub</a></div></div></footer>
   <script src="/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جرّب CoFFe House | معاينة الويب</title>
+  <meta name="description" content="تصفّح معاينة تجريبية لواجهة CoFFe House الرئيسية والبحث، من دون تشغيل فيديو.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/applogo/ic_launcher.jpeg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="demo-page">
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img src="/assets/applogo/ic_launcher.jpeg" alt=""><span>CoFFe House</span></a>
+      <div class="nav-links">
+        <a class="button" href="/" data-ar="العودة للموقع" data-en="Back to site">العودة للموقع</a>
+        <button class="language-toggle" type="button" data-language-toggle>EN</button>
+      </div>
+    </div>
+  </nav>
+  <main class="demo-shell wrap" data-demo>
+    <header class="demo-heading">
+      <div><div class="eyebrow" data-ar="معاينة تفاعلية" data-en="Interactive preview">معاينة تفاعلية</div><h1 data-ar="خلّنا نختار سهرتك." data-en="Let’s find your next watch.">خلّنا نختار سهرتك.</h1></div>
+      <p data-ar="جرّب الرئيسية والبحث. هذه بيانات تجريبية؛ ما فيه مشغّل أو بث فيديو هنا." data-en="Explore Home and Search with sample titles. This demo has no video player or streaming.">جرّب الرئيسية والبحث. هذه بيانات تجريبية؛ ما فيه مشغّل أو بث فيديو هنا.</p>
+    </header>
+    <div class="demo-device">
+      <div class="demo-topbar">
+        <a class="demo-logo" href="/" aria-label="CoFFe House"><span class="demo-logo-mark">C</span><span>CoFFe House</span></a>
+        <span class="demo-status" data-ar="معاينة فقط · بدون تشغيل" data-en="Preview only · no playback">معاينة فقط · بدون تشغيل</span>
+      </div>
+      <div class="demo-content">
+        <section class="demo-view is-active" data-view="home" aria-labelledby="demo-home-title">
+          <div class="demo-welcome">
+            <div><span class="demo-kicker" data-ar="مساء الخير، وش جوّك؟" data-en="Good evening. What’s the mood?">مساء الخير، وش جوّك؟</span><h2 id="demo-home-title" data-ar="ليلة أفلام؟ 🍿" data-en="Movie night? 🍿">ليلة أفلام؟ 🍿</h2><p data-ar="تصفّح عيّنة من الواجهة واكتشف عنوانك الجاي." data-en="Take a look around and find a title for tonight.">تصفّح عيّنة من الواجهة واكتشف عنوانك الجاي.</p></div>
+            <span class="demo-coffee" aria-hidden="true">☕</span>
+          </div>
+          <div class="demo-section-head"><div><h3 data-ar="اختيارات لك" data-en="Picked for you">اختيارات لك</h3><span data-ar="عناوين تجريبية للمعاينة" data-en="Sample titles for this preview">عناوين تجريبية للمعاينة</span></div><button class="demo-text-button" type="button" data-open-search data-ar="ابحث عن شيء ←" data-en="Search titles →">ابحث عن شيء ←</button></div>
+          <div class="demo-cards" data-title-list></div>
+        </section>
+        <section class="demo-view" data-view="search" aria-labelledby="demo-search-title" hidden>
+          <div class="demo-search-heading"><div class="eyebrow" data-ar="اكتشف" data-en="Discover">اكتشف</div><h2 id="demo-search-title" data-ar="وش ودّك تشوف؟" data-en="What are you in the mood for?">وش ودّك تشوف؟</h2></div>
+          <label class="demo-searchbox"><span aria-hidden="true">⌕</span><input type="search" data-search-input data-ar-placeholder="ابحث عن فيلم أو مسلسل..." data-en-placeholder="Search movies or series..." data-ar-label="ابحث في العناوين التجريبية" data-en-label="Search sample titles" placeholder="ابحث عن فيلم أو مسلسل..." aria-label="ابحث في العناوين التجريبية"><button type="button" data-clear-search data-ar-label="مسح البحث" data-en-label="Clear search" aria-label="مسح البحث">×</button></label>
+          <div class="demo-filters" role="group" data-ar-label="تصفية حسب النوع" data-en-label="Filter by genre" aria-label="تصفية حسب النوع" data-filters></div>
+          <div class="demo-results-label" data-results-count aria-live="polite"></div>
+          <div class="demo-cards" data-title-list></div>
+          <div class="demo-empty" data-empty-results hidden></div>
+        </section>
+        <nav class="demo-tabs" data-ar-label="التنقل في المعاينة" data-en-label="Demo navigation" aria-label="التنقل في المعاينة">
+          <button type="button" class="is-selected" data-nav="home"><span>⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+          <button type="button" data-nav="search"><span>⌕</span><span data-ar="بحث" data-en="Search">بحث</span></button>
+        </nav>
+      </div>
+    </div>
+    <p class="demo-disclaimer" data-ar="هذه معاينة تصميمية ببيانات محلية فقط. لن يتم تشغيل فيديو أو تحميل محتوى." data-en="This is a visual demo using local sample data only. It will not play video or load content.">هذه معاينة تصميمية ببيانات محلية فقط. لن يتم تشغيل فيديو أو تحميل محتوى.</p>
+  </main>
+  <dialog class="demo-dialog" data-detail-dialog>
+    <button class="demo-dialog-close" type="button" data-close-detail data-ar-label="إغلاق التفاصيل" data-en-label="Close details" aria-label="إغلاق التفاصيل">×</button>
+    <div class="demo-detail-art" data-detail-art></div>
+    <div class="demo-detail-copy"><span class="demo-kicker" data-detail-meta></span><h2 data-detail-title></h2><p data-detail-description></p><button class="button primary demo-play-disabled" type="button" disabled><span aria-hidden="true">▶</span><span data-ar="المشاهدة غير متاحة في المعاينة" data-en="Playback isn’t available in the demo">المشاهدة غير متاحة في المعاينة</span></button></div>
+  </dialog>
+  <script src="/app.js" defer></script>
+  <script src="/demo.js" defer></script>
+</body>
+</html>
