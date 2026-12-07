@@ -43,8 +43,25 @@ if (!index.includes('/assets/images/coffe-house-iptv.webp')) {
 for (const text of ['CoFFe House']) {
   if (!index.includes(text)) throw new Error(`Missing landing brand: ${text}`);
 }
+for (const text of ['أفلامك ومسلسلاتك، في مكان واحد.', 'Movies and series, all in one place.']) {
+  if (index.includes(text)) throw new Error(`Outdated landing headline: ${text}`);
+}
+for (const text of [
+  'Every story.',
+  'One quest.',
+  'Movies, series and live TV in one free app. Download offline, watch with subtitles and pick up where you left off.',
+  '100% free',
+  'No account needed',
+  'Phones, Windows &amp; TV',
+  'class="hero-highlights"',
+]) {
+  if (!index.includes(text)) throw new Error(`Missing hero promotional copy: ${text}`);
+}
 for (const text of ['بيانات العناوين والصور في المعاينة من TMDB', 'Preview titles and images are from TMDB', 'تفاصيل نسخة سطح المكتب قريبًا', 'desktop release details are coming soon']) {
   if (index.includes(text)) throw new Error(`Outdated landing copy: ${text}`);
+}
+for (const text of ['هل أحتاج إلى إنشاء حساب لاستخدام التطبيق؟', 'Do I need an account to use the app?', 'لا، لا يتطلب التطبيق إنشاء حساب.', 'No, the app does not require an account.']) {
+  if (!index.includes(text)) throw new Error(`Missing account FAQ: ${text}`);
 }
 for (const text of ['instagram.com/3vyz', 'snapchat.com/add/hamandiiii', 'social-link--instagram', 'social-link--snapchat', '<svg viewBox="0 0 24 24" aria-hidden="true">']) {
   if (!index.includes(text)) throw new Error(`Missing social link: ${text}`);
@@ -105,6 +122,32 @@ for (const text of ['بيانات العناوين والصور مقدمة من 
 }
 for (const text of ['بيانات تجريبية', 'بيانات محلية فقط', 'ما فيه مشغّل']) {
   if (demo.includes(text)) throw new Error(`Outdated demo copy: ${text}`);
+}
+
+const privacy = await readFile(path.join(dist, 'privacy/index.html'), 'utf8');
+for (const text of [
+  'data-ar="سياسة الخصوصية" data-en="Privacy Policy"',
+  'يحفظ التطبيق تفضيلاتك، مثل المفضلة وتقدم المشاهدة والتنزيلات والإعدادات، على جهازك.',
+  'The app stores preferences such as favorites, watch progress, downloads, and settings on your device.',
+  'الحساب والبيانات',
+  'لا يتطلب التطبيق إنشاء حساب. تُحفظ تفضيلاتك، مثل المفضلة وتقدم المشاهدة، على جهازك.',
+  'Accounts and data',
+  'The app does not require an account. Your preferences, such as favorites and watch progress, are stored on your device.',
+  'تحديث سياسة الخصوصية',
+  'إذا تغيّرت سياسة الخصوصية، سننشر النسخة المحدّثة في هذه الصفحة.',
+  'Privacy policy updates',
+  'If this privacy policy changes, we will publish the updated version on this page.',
+]) {
+  if (!privacy.includes(text)) throw new Error(`Missing privacy policy copy: ${text}`);
+}
+for (const text of ['سياسة خصوصية واضحة ومختصرة', 'A clear, short privacy note', 'قد يحفظ التطبيق', 'The app may store']) {
+  if (privacy.includes(text)) throw new Error(`Outdated privacy policy copy: ${text}`);
+}
+for (const text of ['قد يتصل التطبيق بخدمات خارجية', 'The app may contact third-party services', 'قد تتحقق الصفحة والتطبيق من GitHub Releases', 'The page and app may check GitHub Releases']) {
+  if (privacy.includes(text)) throw new Error(`Outdated privacy policy copy: ${text}`);
+}
+for (const text of ['قد يسجل مزود الاستضافة بيانات تقنية أساسية لطلبات الموقع', 'The hosting provider may log basic technical information about site requests']) {
+  if (privacy.includes(text)) throw new Error(`Outdated hosting disclosure: ${text}`);
 }
 
 const download = await readFile(path.join(dist, 'download/index.html'), 'utf8');

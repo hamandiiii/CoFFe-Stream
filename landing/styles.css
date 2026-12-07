@@ -104,6 +104,9 @@ img { max-width: 100%; display: block; }
 .eyebrow { color: var(--coffee-bright); font-size: .88rem; font-weight: 800; letter-spacing: .12em; }
 h1, h2, h3 { line-height: 1.12; margin: 0 0 16px; }
 h1 { max-width: 760px; font-size: clamp(3.2rem, 7.2vw, 6.4rem); letter-spacing: -.045em; line-height: 1.04; text-shadow: 0 4px 34px rgba(0, 0, 0, .36); }
+.hero-title { margin-bottom: 20px; }
+.hero-title span { display: block; }
+.hero-title span + span { color: var(--coffee-bright); }
 h2 { font-size: clamp(2rem, 4.5vw, 3.35rem); letter-spacing: -.025em; }
 .lead { max-width: 620px; color: #d3dbeb; font-size: clamp(1.05rem, 2vw, 1.28rem); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -138,6 +141,10 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.35rem); letter-spacing: -.025em; }
 .hero-note::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--coffee-bright); box-shadow: 0 0 14px rgba(54, 191, 255, .7); }
 .hero-attribution { max-width: min(460px, 100%); align-items: flex-start; border-radius: 14px; line-height: 1.65; }
 .hero-attribution::before { flex: 0 0 7px; margin-top: .55em; }
+.hero-highlights { display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 1.5vw, 18px); width: fit-content; max-width: 100%; margin: 14px 0 0; padding: 9px 13px; overflow: hidden; border: 1px solid rgba(121, 177, 235, .2); border-radius: 99px; color: #d3dbeb; background: rgba(7, 12, 26, .62); font-size: .82rem; font-weight: 700; list-style: none; white-space: nowrap; }
+.hero-highlights li { display: inline-flex; align-items: center; gap: 7px; }
+.hero-highlights li::before { color: var(--coffee-bright); content: "✦"; font-size: .72em; }
+.hero-highlights li + li::before { margin-inline-start: 2px; }
 section { padding: 76px 0; }
 .landing-section { position: relative; padding: clamp(76px, 9vw, 116px) 0; }
 .section-head { max-width: 760px; margin-bottom: 36px; }
@@ -315,10 +322,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--coffee-bright);
   .nav-links .button { min-height: 42px; padding: 8px 12px; font-size: .86rem; }
   .hero { min-height: max(640px, calc(100svh - 64px)); padding: 64px 0 72px; }
   h1 { font-size: clamp(2.8rem, 12.5vw, 4.2rem); }
+  .hero-title { font-size: clamp(2.5rem, 11vw, 3.3rem); }
   .lead { font-size: 1.03rem; }
   .actions { gap: 9px; }
   .actions .button { flex: 1 1 auto; padding-inline: 13px; }
   .brand-art { width: min(320px, 86vw); border-radius: 20px; }
+  .hero-highlights { gap: 5px; padding: 8px; font-size: .58rem; }
+  .hero-highlights li { gap: 4px; }
   .feature-grid, .platforms { grid-template-columns: minmax(0, 1fr); }
   .feature-card { min-height: auto; padding: 22px; }
   .platform-card { min-height: 225px; }
