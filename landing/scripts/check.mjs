@@ -32,7 +32,6 @@ for (const route of [
   'href="#screens"',
   'href="#platforms"',
   'href="/demo/"',
-  'href="/download/"',
   'href="/privacy/"',
   'href="/changelog/"',
 ]) {
@@ -41,8 +40,14 @@ for (const route of [
 if (!index.includes('/assets/images/coffe-house-iptv.webp')) {
   throw new Error('Missing new CoFFe House brand art in the landing page.');
 }
-for (const text of ['غير معتمد أو مدعوم من TMDB', 'not endorsed or supported by TMDB']) {
-  if (!index.includes(text)) throw new Error(`Missing landing TMDB attribution: ${text}`);
+for (const text of ['CoFFe House']) {
+  if (!index.includes(text)) throw new Error(`Missing landing brand: ${text}`);
+}
+for (const text of ['بيانات العناوين والصور في المعاينة من TMDB', 'Preview titles and images are from TMDB', 'تفاصيل نسخة سطح المكتب قريبًا', 'desktop release details are coming soon']) {
+  if (index.includes(text)) throw new Error(`Outdated landing copy: ${text}`);
+}
+for (const text of ['instagram.com/3vyz', 'snapchat.com/add/hamandiiii', 'social-link--instagram', 'social-link--snapchat', '<svg viewBox="0 0 24 24" aria-hidden="true">']) {
+  if (!index.includes(text)) throw new Error(`Missing social link: ${text}`);
 }
 const expectedFeatures = [
   ['مكتبة العناوين', 'Title library', 'أفلام ومسلسلات مرتبة حسب التصنيف.', 'Browse movies and series by category.'],
@@ -92,18 +97,18 @@ if (!manifest.icons.some((icon) => icon.purpose === 'maskable')) {
 }
 
 const demo = await readFile(path.join(dist, 'demo/index.html'), 'utf8');
-for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'للعرض فقط', 'TMDB']) {
+for (const text of ['data-view="home"', 'data-view="search"', 'data-search-input', 'للعرض فقط']) {
   if (!demo.includes(text)) throw new Error(`Missing demo requirement: ${text}`);
 }
-for (const text of ['غير معتمد أو مدعوم من TMDB', 'not endorsed or supported by TMDB']) {
-  if (!demo.includes(text)) throw new Error(`Missing TMDB attribution: ${text}`);
+for (const text of ['بيانات العناوين والصور مقدمة من TMDB', 'Movie and TV titles and images are provided by TMDB', 'هذا المنتج غير معتمد أو مدعوم من TMDB', 'This product is not endorsed or supported by TMDB']) {
+  if (demo.includes(text)) throw new Error(`Outdated demo attribution: ${text}`);
 }
 for (const text of ['بيانات تجريبية', 'بيانات محلية فقط', 'ما فيه مشغّل']) {
   if (demo.includes(text)) throw new Error(`Outdated demo copy: ${text}`);
 }
 
 const download = await readFile(path.join(dist, 'download/index.html'), 'utf8');
-for (const text of ['التنزيل قريبًا.', 'Downloads are coming soon.', 'عرض الإصدارات', 'View releases', 'https://github.com/hamandiiii/CoFFe-Stream/releases']) {
+for (const text of ['التنزيل قريبًا.', 'Downloads are coming soon.', 'العودة إلى الرئيسية', 'Back to home', 'href="/"']) {
   if (!download.includes(text)) throw new Error(`Missing download status: ${text}`);
 }
 for (const text of ['تنزيل APK', 'Download APK']) {
@@ -120,7 +125,7 @@ for (const text of ["[data-language-toggle]", '[data-ar-alt][data-en-alt]', 'Int
   if (!appJs.includes(text)) throw new Error(`Missing landing interaction: ${text}`);
 }
 const styles = await readFile(path.join(dist, 'styles.css'), 'utf8');
-for (const text of ['.feature-grid', 'scroll-snap-type', 'prefers-reduced-motion', '.hero-backdrop']) {
+for (const text of ['.feature-grid', 'scroll-snap-type', 'prefers-reduced-motion', '.hero-backdrop', 'body:not(.demo-page) main { flex: 1 0 auto; }', 'calc(100vh - 72px)', 'width: min(480px, 100%)', 'height: auto; object-fit: contain', 'width: min(320px, 86vw)']) {
   if (!styles.includes(text)) throw new Error(`Missing landing styling: ${text}`);
 }
 
