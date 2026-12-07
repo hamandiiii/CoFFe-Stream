@@ -4,13 +4,14 @@
     "slug": "flick",
     "version": "1.2",
     "orientation": "default",
-    "icon": "./assets/applogo/ic_launcher.jpeg",
+    "icon": "./assets/applogo/coffe-house-icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#000000",
+    "backgroundColor": "#040814",
+    "primaryColor": "#F1263C",
     "scheme": "coffehouse",
     "ios": {
       "supportsTablet": true,
-      "icon": "./assets/applogo/ic_launcher.jpeg",
+      "icon": "./assets/applogo/coffe-house-icon.png",
       "bundleIdentifier": "com.coffehouse.app",
       "infoPlist": {
         "NSDocumentsFolderUsageDescription": "CoFFe House uses Documents to store and open downloaded videos.",
@@ -21,8 +22,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#000000",
-        "foregroundImage": "./assets/applogo/ic_launcher_foreground.jpeg",
+        "backgroundColor": "#040814",
+        "foregroundImage": "./assets/applogo/ic_launcher_adaptive.png",
         "backgroundImage": "./assets/applogo/ic_launcher_background.png",
         "monochromeImage": "./assets/applogo/ic_launcher_monochrome.png"
       },
@@ -51,7 +52,7 @@
       [
         "expo-notifications",
         {
-          "color": "#D32F2F"
+          "color": "#F1263C"
         }
       ],
       "@kesha-antonov/react-native-background-downloader",

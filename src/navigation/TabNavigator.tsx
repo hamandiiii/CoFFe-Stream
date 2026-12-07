@@ -59,7 +59,7 @@ export const TabNavigator = () => {
       tabBar={(props) => <GlassTabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#D32F2F',
+        tabBarActiveTintColor: '#F1263C',
         tabBarInactiveTintColor: '#8c8c8c',
         tabBarStyle: {
           backgroundColor: 'transparent',

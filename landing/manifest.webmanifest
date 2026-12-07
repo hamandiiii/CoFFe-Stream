@@ -3,7 +3,26 @@
   "short_name": "CoFFe",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#b23a24",
-  "icons": []
+  "background_color": "#040814",
+  "theme_color": "#F1263C",
+  "icons": [
+    {
+      "src": "/assets/applogo/coffe-house-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/applogo/coffe-house-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/applogo/coffe-house-maskable.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

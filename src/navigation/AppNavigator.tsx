@@ -46,11 +46,11 @@ const navTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    background: '#0C0907',
-    card: '#0C0907',
-    primary: '#D32F2F',
+    background: '#040814',
+    card: '#040814',
+    primary: '#F1263C',
     text: '#FFFFFF',
-    border: '#3C2E24',
+    border: '#27334A',
   },
 };
 

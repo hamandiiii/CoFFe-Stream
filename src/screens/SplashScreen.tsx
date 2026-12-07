@@ -35,7 +35,7 @@ const TAGLINE_START_MS = 1580;
 
 const WORDMARK = 'CoFFe House';
 const WORDMARK_BREAK = WORDMARK.indexOf(' ');
-const ACCENT = '#D32F2F';
+const ACCENT = '#F1263C';
 
 /**
  * A Nightflix-style cold-start intro: the app icon lands, the CoFFe House
@@ -228,7 +228,7 @@ export const SplashScreen = ({ navigation }: RootStackScreenProps<'Splash'>) => 
   return (
     <Animated.View style={[styles.root, exitStyle]} pointerEvents="none">
       <LinearGradient
-        colors={['#160606', '#090303', '#000000', '#120404']}
+        colors={['#16050A', '#080B19', '#000000', '#04111B']}
         locations={[0, 0.34, 0.7, 1]}
         start={{ x: 0.18, y: 0 }}
         end={{ x: 0.82, y: 1 }}
@@ -267,7 +267,7 @@ export const SplashScreen = ({ navigation }: RootStackScreenProps<'Splash'>) => 
             <Image
               accessible
               accessibilityLabel="CoFFe House"
-              source={require('../../assets/applogo/ic_launcher.jpeg')}
+              source={require('../../assets/applogo/coffe-house-icon.png')}
               style={{
                 width: logoSize,
                 height: logoSize,
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(211,47,47,0.5)',
     backgroundColor: 'rgba(255,255,255,0.025)',
-    shadowColor: '#D32F2F',
+    shadowColor: '#F1263C',
     shadowOpacity: 0.35,
     shadowRadius: 28,
     shadowOffset: { width: 0, height: 8 },

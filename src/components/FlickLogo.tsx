@@ -14,7 +14,7 @@ export const FlickLogo = ({ width, height }: FlickLogoProps) =>
       viewBox="0 0 240 64"
       accessibilityLabel="CoFFe House"
     >
-      <SvgText x="0" y="46" fill="#D32F2F" fontSize="40" fontWeight="700">
+      <SvgText x="0" y="46" fill="#F1263C" fontSize="40" fontWeight="700">
         CoFFe
       </SvgText>
       <SvgText x="118" y="46" fill="#FFFFFF" fontSize="40" fontWeight="700">
@@ -24,7 +24,7 @@ export const FlickLogo = ({ width, height }: FlickLogoProps) =>
   ) : (
     <Image
       size="full"
-      source={require('../../assets/applogo/ic_launcher.jpeg')}
+      source={require('../../assets/applogo/coffe-house-icon.png')}
       resizeMode="contain"
       accessibilityLabel="CoFFe House"
     />

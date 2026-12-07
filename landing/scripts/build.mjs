@@ -25,6 +25,11 @@ for (const file of ['index.html', 'download/index.html', 'privacy/index.html', '
 
 await cp(path.join(repo, 'docs', 'screenshots'), path.join(out, 'assets', 'screenshots'), { recursive: true });
 await cp(path.join(repo, 'assets', 'applogo'), path.join(out, 'assets', 'applogo'), { recursive: true });
+await mkdir(path.join(out, 'assets', 'images'), { recursive: true });
+await copyFile(
+  path.join(repo, 'assets', 'images', 'coffe-house-iptv.webp'),
+  path.join(out, 'assets', 'images', 'coffe-house-iptv.webp'),
+);
 
 const htmlFiles = ['index.html', 'download/index.html', 'privacy/index.html', 'changelog/index.html', 'demo/index.html'];
 for (const file of htmlFiles) {

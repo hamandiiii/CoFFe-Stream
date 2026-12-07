@@ -80,7 +80,7 @@ function mergeCatalog(englishItems, arabicItems) {
 }
 
 export async function onRequestGet({ request, env }) {
-  const apiKey = env?.TMDB_API_KEY || env?.tmdb_api_key;
+  const apiKey = env?.TMDB_API_KEY || env?.tmdb_api_key || env?.TMDB || env?.tmdb;
   if (!apiKey) {
     return Response.json(
       { error: 'TMDB_API_KEY is not configured' },
