@@ -68,6 +68,8 @@
   },
   "scripts": {
     "start": "expo start",
+    "build:landing": "npm run build --prefix landing",
+    "check:landing": "npm run build --prefix landing && npm run check --prefix landing",
     "android": "expo run:android",
     "android:apk": "expo run:android --variant release",
     "ios:ipa": "bash scripts/build-ios-ipa.sh",

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coffe-house-stream.pages.dev/sitemap.xml

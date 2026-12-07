@@ -1,0 +1,29 @@
+import { readFile, access } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const required = [
+  'index.html',
+  'download/index.html',
+  'privacy/index.html',
+  'changelog/index.html',
+  'styles.css',
+  'app.js',
+  '_headers',
+  '_redirects',
+  'robots.txt',
+  'sitemap.xml',
+];
+
+for (const file of required) {
+  await access(path.join(dist, file));
+}
+
+const index = await readFile(path.join(dist, 'index.html'), 'utf8');
+for (const text of ['CoFFe House', 'تحميل التطبيق', 'المميزات', 'المنصات']) {
+  if (!index.includes(text)) throw new Error(`Missing landing copy: ${text}`);
+}
+
+console.log(`Landing check passed: ${required.length} required files.`);
