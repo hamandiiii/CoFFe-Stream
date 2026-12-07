@@ -1,7 +1,7 @@
 const releasesRoot = document.querySelector('[data-releases]');
 
 if (releasesRoot) {
-  fetch('https://api.github.com/repos/hamandiiii/CoFFe-Stream/releases?per_page=3', {
+  fetch('/api/releases', {
     headers: { Accept: 'application/vnd.github+json' },
   })
     .then((response) => response.ok ? response.json() : [])
