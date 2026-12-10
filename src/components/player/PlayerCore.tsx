@@ -24,6 +24,7 @@ import { Center } from '@/components/ui/center';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { PlayerControls } from '@/src/components/player/PlayerControls';
+import { PlayerGestureLayer } from '@/src/components/player/PlayerGestureLayer';
 import { PlayerEpisodeDrawer } from '@/src/components/player/PlayerEpisodeDrawer';
 import {
   PlayerSettingsDrawer,
@@ -73,7 +74,7 @@ import { writeNativeVttCache } from '@/src/utils/nativeSubtitleCache';
 import { WyzieService } from '@/src/services/WyzieService';
 import type { LocalDownloadedSubtitle } from '@/src/services/DownloadService';
 import type { Episode, MediaItem } from '@/src/types';
-import { isTV } from '@/src/utils/tv';
+import { isTV, isTVLayout } from '@/src/utils/tv';
 
 interface PlayerCoreProps {
   source: ReactVideoSource;
@@ -1026,23 +1027,28 @@ export const PlayerCore = ({
     show();
   }, [show]);
 
-  const seekBy = useCallback(
+  const seekToPosition = useCallback(
     (seconds: number) => {
-      const next = Math.max(0, currentTimeRef.current + seconds);
+      const next = Math.min(
+        duration > 0 ? duration : Number.POSITIVE_INFINITY,
+        Math.max(0, seconds),
+      );
       videoRef.current?.seek(next);
+      currentTimeRef.current = next;
+      setCurrentTime(next);
       show();
     },
-    [show],
+    [duration, show],
+  );
+
+  const seekBy = useCallback(
+    (seconds: number) => seekToPosition(currentTimeRef.current + seconds),
+    [seekToPosition],
   );
 
   const seekToFraction = useCallback(
-    (value: number) => {
-      if (duration > 0) {
-        const next = value * duration;
-        videoRef.current?.seek(next);
-      }
-    },
-    [duration],
+    (value: number) => seekToPosition(value * duration),
+    [duration, seekToPosition],
   );
 
   // On Android TV, `TVEventHandler`'s raw remote-event feed and the native
@@ -1260,11 +1266,18 @@ export const PlayerCore = ({
             onEnterPip={pipSupported ? enterPip : undefined}
           />
         ) : overlayOpen ? null : (
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={show}
-            focusable
-            hasTVPreferredFocus
+          <PlayerGestureLayer
+            enabled={!isTVLayout}
+            volume={volume}
+            brightness={brightness}
+            currentTime={currentTime}
+            duration={duration}
+            onVolumeChange={setVolume}
+            onBrightnessChange={
+              brightness != null ? handleBrightnessChange : undefined
+            }
+            onSeekTo={seekToPosition}
+            onTap={show}
           />
         ))}
 

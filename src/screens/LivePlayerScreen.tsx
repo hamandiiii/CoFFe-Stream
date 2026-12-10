@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackHandler,
   Platform,
-  Pressable,
   StatusBar,
   StyleSheet,
   useWindowDimensions,
@@ -18,9 +17,11 @@ import { Icon } from '@/components/ui/icon';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { PlayerControls } from '@/src/components/player/PlayerControls';
+import { PlayerGestureLayer } from '@/src/components/player/PlayerGestureLayer';
 import { LivePlayerChannelDrawer } from '@/src/components/player/LivePlayerChannelDrawer';
 import { useControlsVisibility } from '@/src/components/player/useControlsVisibility';
 import { useTVRemote } from '@/src/components/player/useTVRemote';
+import { useDevicePlaybackLevels } from '@/src/hooks/useDevicePlaybackLevels';
 import {
   DaddyLiveService,
   friendlyLiveTvError,
@@ -28,7 +29,8 @@ import {
   type LiveStream,
 } from '@/src/services/DaddyLiveService';
 import { forceLandscape, restoreOrientation } from '@/src/utils/orientation';
-import { isTV } from '@/src/utils/tv';
+import { isTV, isTVLayout, TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
+import { Focusable } from '@/src/components/Focusable';
 import type { RootStackScreenProps } from '@/src/navigation/types';
 
 export const LivePlayerScreen = ({
@@ -46,9 +48,16 @@ export const LivePlayerScreen = ({
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [volume, setVolume] = useState(1);
   const [channelsOpen, setChannelsOpen] = useState(false);
   const [resolvingId, setResolvingId] = useState<string | null>(null);
+  const streamRequestRef = useRef(0);
+  const {
+    volume,
+    setVolume,
+    brightness,
+    onBrightnessChange,
+    videoVolume,
+  } = useDevicePlaybackLevels();
 
   const overlayOpen = channelsOpen;
   const { visible, show, toggle } = useControlsVisibility(!paused, overlayOpen);
@@ -67,32 +76,42 @@ export const LivePlayerScreen = ({
   }, []);
 
   const loadStream = useCallback(async (next: LiveChannel) => {
+    const requestId = ++streamRequestRef.current;
     setLoading(true);
     setError(null);
     setStream(null);
+    setChannel(next);
     setResolvingId(next.id);
     try {
       const resolved = await DaddyLiveService.getStream(next.id);
-      setChannel(next);
+      if (streamRequestRef.current !== requestId) return;
       setStream(resolved);
       void DaddyLiveService.pushRecent(next.id);
     } catch (e) {
-      setError(friendlyLiveTvError(e));
+      if (streamRequestRef.current === requestId) {
+        setError(friendlyLiveTvError(e));
+      }
     } finally {
-      setLoading(false);
-      setResolvingId(null);
+      if (streamRequestRef.current === requestId) {
+        setLoading(false);
+        setResolvingId(null);
+      }
     }
   }, []);
 
   useEffect(() => {
     if (initialStream?.url) {
+      streamRequestRef.current += 1;
       setChannel(initialChannel);
       setStream(initialStream);
       setLoading(false);
       void DaddyLiveService.pushRecent(initialChannel.id);
-      return;
+    } else {
+      void loadStream(initialChannel);
     }
-    void loadStream(initialChannel);
+    return () => {
+      streamRequestRef.current += 1;
+    };
   }, [initialChannel, initialStream, loadStream]);
 
   const source = useMemo<ReactVideoSource | null>(() => {
@@ -151,12 +170,13 @@ export const LivePlayerScreen = ({
           resizeMode="contain"
           pointerEvents="none"
           paused={paused}
-          volume={volume}
+          volume={videoVolume}
           playInBackground={false}
           ignoreSilentSwitch="ignore"
-          onError={() =>
-            setError('This channel failed to play. Try another one.')
-          }
+          onError={() => {
+            setStream(null);
+            setError('This channel failed to play. Try another one.');
+          }}
         />
       ) : null}
 
@@ -178,10 +198,21 @@ export const LivePlayerScreen = ({
           <Text size="sm" className="mt-2 text-center text-muted-foreground">
             {error}
           </Text>
+          <Focusable
+            onPress={() => void loadStream(channel)}
+            className="mt-5 rounded-full bg-primary px-5 py-3"
+            focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
+            accessibilityRole="button"
+            accessibilityLabel="Retry channel"
+          >
+            <Text size="sm" bold className="text-primary-foreground">
+              Try again
+            </Text>
+          </Focusable>
         </Center>
       ) : null}
 
-      {visible && !loading ? (
+      {visible && !loading && !error ? (
         <PlayerControls
           title={channel.name}
           subtitle={channel.nowPlaying}
@@ -202,28 +233,40 @@ export const LivePlayerScreen = ({
           }
           volume={volume}
           onVolumeChange={setVolume}
+          brightness={brightness}
+          onBrightnessChange={
+            brightness != null ? onBrightnessChange : undefined
+          }
         />
       ) : null}
 
-      {!visible && !overlayOpen && !loading ? (
-        <Pressable
-          style={StyleSheet.absoluteFill}
-          onPress={show}
-          focusable
-          hasTVPreferredFocus
+      {!visible && !overlayOpen && !loading && !error ? (
+        <PlayerGestureLayer
+          enabled={!isTVLayout}
+          isLive
+          volume={volume}
+          brightness={brightness}
+          currentTime={0}
+          duration={0}
+          onVolumeChange={setVolume}
+          onBrightnessChange={
+            brightness != null ? onBrightnessChange : undefined
+          }
+          onTap={show}
         />
       ) : null}
 
       {error && !loading ? (
-        <Pressable
+        <Focusable
           onPress={handleBack}
           accessibilityRole="button"
           accessibilityLabel="Back"
           hitSlop={16}
-          style={{ position: 'absolute', top: 24, left: 16, zIndex: 10 }}
+          className="absolute left-4 top-6 z-10 rounded-full bg-background/40 p-2"
+          focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
         >
           <Icon as={ArrowLeft} size="xl" className="text-foreground" />
-        </Pressable>
+        </Focusable>
       ) : null}
 
       <LivePlayerChannelDrawer

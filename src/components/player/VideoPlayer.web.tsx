@@ -180,12 +180,18 @@ const HlsVideo = forwardRef<VideoRef, ReactVideoProps>((props, ref) => {
   const propsRef = useRef(props);
   propsRef.current = props;
 
+  const sourceObject =
+    typeof props.source === 'object' && props.source !== null
+      ? props.source
+      : null;
   const originalUri =
-    typeof props.source?.uri === 'string' ? props.source.uri : '';
-  const headers = props.source?.headers as Record<string, string> | undefined;
+    typeof sourceObject?.uri === 'string' ? sourceObject.uri : '';
+  const headers = sourceObject?.headers as
+    | Record<string, string>
+    | undefined;
   const headersRef = useRef(headers);
   headersRef.current = headers;
-  const originalHls = isHlsUri(originalUri, props.source?.type);
+  const originalHls = isHlsUri(originalUri, sourceObject?.type);
 
   const effective = override;
   const uri = effective?.uri ?? originalUri;

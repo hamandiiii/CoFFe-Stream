@@ -219,6 +219,7 @@ export const PlayerControls = ({
       <VStack space="sm" className="px-10 pb-1">
         <ProgressBar
           progress={progress}
+          duration={duration}
           buffered={buffered}
           onScrub={onScrub}
           onScrubEnd={onScrubEnd}

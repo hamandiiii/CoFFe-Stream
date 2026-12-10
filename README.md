@@ -30,6 +30,7 @@ CoFFe House is a warm, simple way to discover movies and series, keep favorites 
 - Release-day notifications on mobile.
 - Arabic and English live TV channels with guide, favorites, and history.
 - Subtitles, playback quality, aspect ratio, themes, RTL, PiP, and resume support.
+- Touch-player swipe controls for volume, brightness (Android/iOS), and seeking, with a timestamp preview while scrubbing. TV remotes keep D-pad controls.
 - Windows desktop playback with compatibility recovery and selectable storage.
 
 ## Screenshots

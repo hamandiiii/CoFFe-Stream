@@ -6,9 +6,12 @@ import {
   View,
 } from 'react-native';
 import { Box } from '@/components/ui/box';
+import { Text } from '@/components/ui/text';
+import { formatTime } from '@/src/components/player/useTVRemote';
 
 interface ProgressBarProps {
   progress: number; // 0..1
+  duration: number;
   /** Buffered fraction 0..1 shown behind the played fill. */
   buffered?: number;
   onScrub: (value: number) => void;
@@ -21,6 +24,7 @@ interface ProgressBarProps {
  */
 export const ProgressBar = ({
   progress,
+  duration,
   buffered = 0,
   onScrub,
   onScrubEnd,
@@ -105,6 +109,10 @@ export const ProgressBar = ({
 
   const value = dragging ? dragValue : clamp(progress);
   const bufferedValue = clamp(buffered);
+  const previewLeft = Math.min(
+    Math.max(0, value * width - 36),
+    Math.max(0, width - 72),
+  );
 
   return (
     <View
@@ -115,6 +123,17 @@ export const ProgressBar = ({
       style={{ paddingVertical: 16 }}
       collapsable={false}
     >
+      {dragging && duration > 0 ? (
+        <Box
+          pointerEvents="none"
+          className="absolute -top-3 z-10 rounded-md bg-card px-2 py-1"
+          style={{ left: previewLeft }}
+        >
+          <Text size="xs" className="text-foreground">
+            {formatTime(value * duration)}
+          </Text>
+        </Box>
+      ) : null}
       <Box className="h-1 w-full rounded-full bg-muted-foreground/40">
         {/* Netflix-style layering: base track (above) -> buffered -> played -> knob. */}
         <Box
