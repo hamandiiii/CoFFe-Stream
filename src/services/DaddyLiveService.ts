@@ -8,8 +8,10 @@ const log = (...args: unknown[]) => console.log(TAG, ...args);
 const CATALOG_CACHE_KEY = 'flick.liveTv.catalog';
 const FAVORITES_KEY = 'flick.liveTv.favorites';
 const RECENTS_KEY = 'flick.liveTv.recents';
+const HIDDEN_CHANNELS_KEY = 'flick.liveTv.hiddenChannels';
 const CATALOG_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_RECENTS = 20;
+let hiddenChannelWriteQueue: Promise<void> = Promise.resolve();
 
 const BROWSER_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36';
@@ -474,7 +476,7 @@ const parseM3uPlaylist = (text: string, category: string): LiveChannel[] => {
     }
     if (line.startsWith('#')) continue;
     if (!pendingName) continue;
-    // Drop news channels from the free M3U sources.
+    // Keep the Live TV guide focused on entertainment rather than news.
     if (isNewsChannel(pendingName)) continue;
     try {
       const href = new URL(line).href;
@@ -506,7 +508,7 @@ const fetchM3uChannels = async (): Promise<LiveChannel[]> => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
     try {
-      log('GET', source.url);
+      log('GET M3U source');
       const res = await fetch(source.url, { signal: controller.signal });
       if (!res.ok) {
         throw new Error(`Live TV playlist request failed (${res.status}).`);
@@ -514,7 +516,7 @@ const fetchM3uChannels = async (): Promise<LiveChannel[]> => {
       const text = await res.text();
       results.push(...parseM3uPlaylist(text, source.category));
     } catch (e) {
-      log('M3U fetch failed', source.url, e);
+      log('M3U fetch failed', e instanceof Error ? e.name : 'unknown error');
     } finally {
       clearTimeout(timeout);
     }
@@ -710,6 +712,40 @@ const pushRecent = async (channelId: string): Promise<string[]> => {
   return next;
 };
 
+const getHiddenChannelIds = async (): Promise<string[]> => {
+  const raw = await AsyncStorage.getItem(HIDDEN_CHANNELS_KEY);
+  if (!raw) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('Saved hidden-channel settings are unreadable.');
+  }
+  if (!Array.isArray(parsed)) {
+    throw new Error('Saved hidden-channel settings have an invalid format.');
+  }
+  return [...new Set(parsed.filter((id): id is string => typeof id === 'string' && id.length > 0))];
+};
+
+const setChannelVisibility = (
+  channelId: string,
+  visible: boolean,
+): Promise<string[]> => {
+  let next: string[] = [];
+  const write = hiddenChannelWriteQueue.then(async () => {
+    const hidden = new Set(await getHiddenChannelIds());
+    if (visible) hidden.delete(channelId);
+    else hidden.add(channelId);
+    next = [...hidden];
+    await AsyncStorage.setItem(HIDDEN_CHANNELS_KEY, JSON.stringify(next));
+  });
+  hiddenChannelWriteQueue = write.then(
+    () => undefined,
+    () => undefined,
+  );
+  return write.then(() => next);
+};
+
 export const formatEventTime = (event: LiveEpgEvent): string => {
   if (event.startsAt) {
     const local = new Date(event.startsAt);
@@ -730,5 +766,7 @@ export const DaddyLiveService = {
   toggleFavorite,
   getRecents,
   pushRecent,
+  getHiddenChannelIds,
+  setChannelVisibility,
   readCachedCatalog,
 };

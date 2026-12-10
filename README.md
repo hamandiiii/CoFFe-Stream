@@ -28,7 +28,7 @@ CoFFe House is a warm, simple way to discover movies and series, keep favorites 
 - Recently Added, Coming Soon, Top 10, and personalized watch rows.
 - Direct or streamed downloads with progress, pause, resume, and episode grouping.
 - Release-day notifications on mobile.
-- Arabic and English live TV channels with guide, favorites, and history.
+- Live TV guide, favorites, and history with alphabetized channels and per-channel hide/restore controls.
 - Subtitles, playback quality, aspect ratio, themes, RTL, PiP, and resume support.
 - Touch-player swipe controls for volume, brightness (Android/iOS), and seeking, with a timestamp preview while scrubbing. TV remotes keep D-pad controls.
 - Windows desktop playback with compatibility recovery and selectable storage.
@@ -56,20 +56,33 @@ Create `.env` from `.env.example` and provide the required TMDB and optional ser
 
 ## Build
 
+Windows Android builds require Android Studio/Android SDK and JDK 17, with `JAVA_HOME` pointing to the installed JDK.
+
 ```powershell
+npm ci
+npm ci --prefix desktop
 npx expo export --platform web --output-dir dist-web --clear
-npm run android:apk
+Push-Location android
+.\gradlew.bat assembleRelease
+Pop-Location
 npm run ios:ipa
 npm run build:landing
 ```
 
-Windows Electron build:
+Windows desktop installer (run after exporting the web bundle):
 
 ```powershell
-cd desktop
-npm ci
-npm run dist:msi
+npm run dist:nsis --prefix desktop
 ```
+
+The Android APK is written to `android\app\build\outputs\apk\release\app-release.apk`. The Windows installer is written to `desktop\release\CoFFeHouse-Setup-1.2.0.exe`.
+
+## Installation
+
+- **Windows:** Run the `CoFFeHouse-Setup-*.exe` installer and follow its prompts.
+- **Android:** Copy the release APK to the device, allow your browser or file manager to install unknown apps if prompted, then open the APK and confirm installation.
+
+The Android release build currently uses the project's debug signing configuration. Configure a private release keystore before publishing through an app store.
 
 ## Links
 

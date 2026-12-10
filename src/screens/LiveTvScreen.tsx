@@ -1,9 +1,16 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Search as SearchIcon, Star, Tv, X } from 'lucide-react-native';
+import {
+  Eye,
+  EyeOff,
+  Search as SearchIcon,
+  Star,
+  Tv,
+  X,
+} from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { VStack } from '@/components/ui/vstack';
@@ -30,7 +37,7 @@ import type { RootStackParamList } from '@/src/navigation/types';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 type Mode = 'channels' | 'schedule';
-type Scope = 'all' | 'favorites' | 'recent';
+type Scope = 'all' | 'favorites' | 'recent' | 'hidden';
 
 const Chip = ({
   label,
@@ -74,6 +81,7 @@ export const LiveTvScreen = () => {
   const [days, setDays] = useState<LiveEpgDay[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [hiddenIds, setHiddenIds] = useState<Set<string>>(new Set());
   const [recents, setRecents] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -83,16 +91,18 @@ export const LiveTvScreen = () => {
   const load = useCallback(async (refresh = false) => {
     try {
       setError(null);
-      const [catalog, favIds, recentIds] = await Promise.all([
+      const [catalog, favIds, recentIds, hiddenChannelIds] = await Promise.all([
         DaddyLiveService.getCatalog({ refresh }),
         DaddyLiveService.getFavorites(),
         DaddyLiveService.getRecents(),
+        DaddyLiveService.getHiddenChannelIds(),
       ]);
       setChannels(catalog.channels);
       setDays(catalog.epg.days);
       setCategories(catalog.categories);
       setFavorites(new Set(favIds));
       setRecents(recentIds);
+      setHiddenIds(new Set(hiddenChannelIds));
     } catch (e) {
       setError(friendlyLiveTvError(e));
     } finally {
@@ -101,13 +111,22 @@ export const LiveTvScreen = () => {
     }
   }, []);
 
-  useEffect(() => {
-    void load(false);
-  }, [load]);
+  useFocusEffect(
+    useCallback(() => {
+      void load(false);
+    }, [load]),
+  );
+
+  const alphabetizedChannels = useMemo(
+    () => [...channels].sort((a, b) => a.name.localeCompare(b.name)),
+    [channels],
+  );
 
   const filteredChannels = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return channels.filter((channel) => {
+    return alphabetizedChannels.filter((channel) => {
+      const hidden = hiddenIds.has(channel.id);
+      if (scope === 'hidden' ? !hidden : hidden) return false;
       if (scope === 'favorites' && !favorites.has(channel.id)) return false;
       if (scope === 'recent' && !recents.includes(channel.id)) return false;
       if (category && !channel.categories.includes(category)) return false;
@@ -122,7 +141,7 @@ export const LiveTvScreen = () => {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [channels, scope, favorites, recents, category, query]);
+  }, [alphabetizedChannels, hiddenIds, scope, favorites, recents, category, query]);
 
   const orderedChannels = useMemo(() => {
     if (scope !== 'recent') return filteredChannels;
@@ -132,6 +151,16 @@ export const LiveTvScreen = () => {
       .filter((c): c is LiveChannel => c != null);
   }, [filteredChannels, recents, scope]);
 
+  const visibleChannels = useMemo(
+    () => channels.filter((channel) => !hiddenIds.has(channel.id)),
+    [channels, hiddenIds],
+  );
+
+  const hiddenChannelCount = useMemo(
+    () => channels.filter((channel) => hiddenIds.has(channel.id)).length,
+    [channels, hiddenIds],
+  );
+
   const scheduleDay = days[dayIndex] ?? days[0];
   const scheduleSections = useMemo(() => {
     if (!scheduleDay) return [];
@@ -140,18 +169,26 @@ export const LiveTvScreen = () => {
       .filter((section) => !category || section.name === category)
       .map((section) => ({
         ...section,
-        events: section.events.filter((event) => {
-          if (!q) return true;
-          const hay = `${event.title} ${event.channels.map((c) => c.name).join(' ')}`.toLowerCase();
-          return hay.includes(q);
-        }),
+        events: section.events
+          .map((event) => ({
+            ...event,
+            channels: event.channels.filter(
+              (channel) => !hiddenIds.has(channel.id),
+            ),
+          }))
+          .filter((event) => {
+            if (!event.channels.length) return false;
+            if (!q) return true;
+            const hay = `${event.title} ${event.channels.map((c) => c.name).join(' ')}`.toLowerCase();
+            return hay.includes(q);
+          }),
       }))
       .filter((section) => section.events.length > 0);
-  }, [scheduleDay, category, query]);
+  }, [scheduleDay, category, query, hiddenIds]);
 
   const playChannel = useCallback(
     async (channel: LiveChannel) => {
-      if (resolvingId) return;
+      if (resolvingId || hiddenIds.has(channel.id)) return;
       setResolvingId(channel.id);
       setError(null);
       try {
@@ -160,7 +197,7 @@ export const LiveTvScreen = () => {
         setRecents(recentIds);
         navigation.navigate('LivePlayer', {
           channel,
-          channels,
+          channels: visibleChannels,
           stream,
         });
       } catch (e) {
@@ -169,7 +206,7 @@ export const LiveTvScreen = () => {
         setResolvingId(null);
       }
     },
-    [channels, navigation, resolvingId],
+    [hiddenIds, navigation, resolvingId, visibleChannels],
   );
 
   const openChannel = useCallback(
@@ -184,13 +221,29 @@ export const LiveTvScreen = () => {
     setFavorites(new Set(next));
   }, []);
 
+  const onToggleVisibility = useCallback(
+    async (channelId: string, visible: boolean) => {
+      try {
+        const next = await DaddyLiveService.setChannelVisibility(
+          channelId,
+          visible,
+        );
+        setHiddenIds(new Set(next));
+      } catch (e) {
+        setError(friendlyLiveTvError(e));
+      }
+    },
+    [],
+  );
+
   const renderChannel = useCallback(
     ({ item }: { item: LiveChannel }) => {
       const resolving = item.id === resolvingId;
       const starred = favorites.has(item.id);
+      const hidden = hiddenIds.has(item.id);
       return (
         <Focusable
-          onPress={() => openChannel(item)}
+          onPress={hidden ? undefined : () => openChannel(item)}
           className="mb-2 rounded-xl bg-card px-4 py-3"
           focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
         >
@@ -208,11 +261,37 @@ export const LiveTvScreen = () => {
                   Next: {item.nextUp}
                 </Text>
               ) : null}
+              {item.categories.length > 0 ? (
+                <Text size="xs" className="text-muted-foreground" numberOfLines={1}>
+                  {item.categories.join(' · ')}
+                </Text>
+              ) : null}
             </VStack>
             <HStack space="sm" className="items-center">
               {resolving ? <Spinner size="small" color="#D32F2F" /> : null}
               <Focusable
+                onPress={() => void onToggleVisibility(item.id, hidden)}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  hidden ? `Show ${item.name}` : `Hide ${item.name}`
+                }
+                className="rounded-full p-2"
+                focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
+              >
+                <Icon
+                  as={hidden ? Eye : EyeOff}
+                  size="md"
+                  className={hidden ? 'text-primary' : 'text-muted-foreground'}
+                />
+              </Focusable>
+              <Focusable
                 onPress={() => void onToggleFavorite(item.id)}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  starred
+                    ? `Remove ${item.name} from favorites`
+                    : `Add ${item.name} to favorites`
+                }
                 className="rounded-full p-2"
                 focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
               >
@@ -227,7 +306,14 @@ export const LiveTvScreen = () => {
         </Focusable>
       );
     },
-    [favorites, onToggleFavorite, openChannel, resolvingId],
+    [
+      favorites,
+      hiddenIds,
+      onToggleFavorite,
+      onToggleVisibility,
+      openChannel,
+      resolvingId,
+    ],
   );
 
   if (loading) {
@@ -319,27 +405,48 @@ export const LiveTvScreen = () => {
           </Input>
         </Box>
         {mode === 'channels' ? (
-          <HStack space="sm" className="mt-3">
-            <Chip
-              label="All"
-              active={scope === 'all'}
-              onPress={() => setScope('all')}
-            />
-            <Chip
-              label="Favorites"
-              active={scope === 'favorites'}
-              onPress={() => setScope('favorites')}
-            />
-            <Chip
-              label="Recent"
-              active={scope === 'recent'}
-              onPress={() => setScope('recent')}
-            />
-          </HStack>
+          <Box className="mt-3">
+            <Text size="xs" className="mb-2 text-muted-foreground">
+              Show
+            </Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ gap: 8, flexDirection: 'row' }}
+            >
+              <Chip
+                label="All"
+                active={scope === 'all'}
+                onPress={() => setScope('all')}
+              />
+              <Chip
+                label="Favorites"
+                active={scope === 'favorites'}
+                onPress={() => setScope('favorites')}
+              />
+              <Chip
+                label="Recent"
+                active={scope === 'recent'}
+                onPress={() => setScope('recent')}
+              />
+              <Chip
+                label={`Hidden${hiddenChannelCount ? ` (${hiddenChannelCount})` : ''}`}
+                active={scope === 'hidden'}
+                onPress={() => setScope('hidden')}
+              />
+            </ScrollView>
+          </Box>
         ) : null}
       </Box>
 
       <Box className="mb-3">
+        <Text
+          size="xs"
+          className="mb-2 text-muted-foreground"
+          style={{ paddingHorizontal: padding }}
+        >
+          Categories
+        </Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -441,11 +548,17 @@ export const LiveTvScreen = () => {
             <EmptyState
               icon={Tv}
               title={
-                hasActiveFilters ? 'No channels match' : 'No channels available'
+                hasActiveFilters
+                  ? scope === 'hidden'
+                    ? 'No hidden channels'
+                    : 'No channels match'
+                  : 'No channels available'
               }
               description={
                 hasActiveFilters
-                  ? 'Try a different search term, or reset the filters to see every channel.'
+                  ? scope === 'hidden'
+                    ? 'Channels you hide appear here. Select the eye icon on a channel to show it again.'
+                    : 'Try a different search term, or reset the filters to see every channel.'
                   : 'The channel list came back empty. Check your connection and try again.'
               }
               actionLabel={hasActiveFilters ? 'Reset filters' : 'Try again'}
