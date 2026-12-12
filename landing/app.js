@@ -24,7 +24,7 @@ function applyLanguage(language) {
   try {
     localStorage.setItem(languageKey, currentLanguage);
   } catch (error) {
-    console.warn('Could not save language preference:', error);
+    // ignore storage errors
   }
   document.querySelectorAll('[data-ar][data-en]').forEach((element) => {
     element.textContent = element.getAttribute(`data-${currentLanguage}`);
@@ -54,34 +54,34 @@ try {
   const savedLanguage = localStorage.getItem(languageKey);
   if (savedLanguage === 'ar' || savedLanguage === 'en') currentLanguage = savedLanguage;
 } catch (error) {
-  console.warn('Could not read language preference:', error);
+  // ignore storage errors
 }
+
 const releasesRoot = document.querySelector('[data-releases]');
 let releases = null;
 
 function renderReleases() {
   if (!releasesRoot) return;
   if (releases === null) {
-    releasesRoot.innerHTML = `<div class="release"><small>${currentLanguage === 'ar' ? 'آخر الإصدارات' : 'Latest releases'}</small><h3>${currentLanguage === 'ar' ? 'جارٍ تحميل الإصدارات…' : 'Loading releases…'}</h3></div>`;
+    releasesRoot.innerHTML = `<div class="release"><small>${currentLanguage === 'ar' ? 'آخر الإصدارات' : 'Latest releases'}</small><h3>${currentLanguage === 'ar' ? 'جارٍ تحميل التحديثات...' : 'Loading updates...'}</h3><p>${currentLanguage === 'ar' ? 'لحظات بسيطة.' : 'Just a moment.'}</p></div>`;
     return;
   }
   if (releases.length === 0) {
-    releasesRoot.innerHTML = `<div class="release"><small>${currentLanguage === 'ar' ? 'آخر الإصدارات' : 'Latest releases'}</small><h3>${currentLanguage === 'ar' ? 'ستظهر الإصدارات المنشورة هنا قريبًا' : 'Published releases will appear here soon.'}</h3></div>`;
+    releasesRoot.innerHTML = `<div class="release"><small>${currentLanguage === 'ar' ? 'الإصدارات' : 'Releases'}</small><h3>${currentLanguage === 'ar' ? 'قريبًا' : 'Coming soon'}</h3><p>${currentLanguage === 'ar' ? 'سيتم نشر الإصدارات الرسمية هنا قريبًا.' : 'Official releases will appear here soon.'}</p></div>`;
     return;
   }
   releasesRoot.innerHTML = releases.map((release) => `
     <div class="release">
       <small>${escapeHtml(release.tag_name || release.name || (currentLanguage === 'ar' ? 'إصدار' : 'Release'))}</small>
       <h3>${escapeHtml(release.name || (currentLanguage === 'ar' ? 'إصدار جديد' : 'New release'))}</h3>
-      <p>${escapeHtml((release.body || '').split('\n').slice(0, 3).join(' · ').slice(0, 220))}</p>
-      <a class="button" href="${escapeAttribute(release.html_url)}" target="_blank" rel="noopener">${currentLanguage === 'ar' ? 'عرض الإصدار' : 'View release'}</a>
+      <p>${escapeHtml((release.body || '').split('\n').filter(Boolean).slice(0, 2).join(' · ').slice(0, 180) || (currentLanguage === 'ar' ? 'تفاصيل الإصدار ستتوفر قريبًا.' : 'Release details will be available soon.'))}</p>
     </div>
   `).join('');
 }
 
 if (releasesRoot) {
   renderReleases();
-  fetch('/api/releases', { headers: { Accept: 'application/vnd.github+json' } })
+  fetch('./api/releases', { headers: { Accept: 'application/vnd.github+json' } })
     .then((response) => {
       if (!response.ok) throw new Error(`Release request failed: ${response.status}`);
       return response.json();
@@ -90,21 +90,16 @@ if (releasesRoot) {
       releases = Array.isArray(data) ? data : [];
       renderReleases();
     })
-    .catch((error) => {
-      console.error('Could not load releases:', error);
+    .catch(() => {
       releases = [];
-      releasesRoot.innerHTML = `<div class="release"><small>GitHub Releases</small><h3>${currentLanguage === 'ar' ? 'تعذر تحميل الإصدارات مؤقتًا' : 'Releases could not be loaded right now.'}</h3></div>`;
+      releasesRoot.innerHTML = `<div class="release"><small>${currentLanguage === 'ar' ? 'الإصدارات' : 'Releases'}</small><h3>${currentLanguage === 'ar' ? 'قريبًا' : 'Coming soon'}</h3><p>${currentLanguage === 'ar' ? 'سيتم نشر الإصدارات الرسمية هنا قريبًا.' : 'Official releases will appear here soon.'}</p></div>`;
     });
 }
 
 function escapeHtml(value) {
   const node = document.createElement('div');
-  node.textContent = value;
+  node.textContent = value == null ? '' : String(value);
   return node.innerHTML;
-}
-
-function escapeAttribute(value) {
-  return escapeHtml(value).replaceAll('"', '&quot;');
 }
 
 applyLanguage(currentLanguage);
