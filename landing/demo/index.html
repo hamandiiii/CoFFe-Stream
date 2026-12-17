@@ -3,63 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoFFe House | معاينة الويب</title>
-  <meta name="description" content="تصفّح عناوين الأفلام والمسلسلات وابحث عنها في معاينة CoFFe House.">
+  <title>معاينة الويب | CoFFe House</title>
+  <meta name="description" content="معاينة ويب لتجربة تصفح CoFFe House واستكشاف العناوين.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0d10">
   <link rel="icon" type="image/png" href="/assets/applogo/coffe-house-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="demo-page">
-  <nav class="nav">
+  <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header" data-header>
     <div class="wrap nav-inner">
-      <a class="brand" href="/"><img src="/assets/applogo/coffe-house-icon-192.png" alt=""><span>CoFFe House</span></a>
-      <div class="nav-links">
-        <a class="button" href="/" data-ar="العودة للموقع" data-en="Back to site">العودة للموقع</a>
-        <button class="language-toggle" type="button" data-language-toggle>EN</button>
+      <a class="brand" href="/" aria-label="CoFFe House">
+        <img src="/assets/applogo/coffe-house-icon-192.png" alt="" width="40" height="40">
+        <span class="brand-wordmark">CoFFe <span>House</span></span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة" data-ar-label="فتح القائمة" data-en-label="Open menu"><span></span><span></span><span></span></button>
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
+        <a class="nav-link" href="/#features" data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="/#platforms" data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <div class="nav-actions">
+          <button class="lang-toggle" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary btn-sm" href="/" data-ar="العودة للموقع" data-en="Back to site">العودة للموقع</a>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-panel" id="mobile-nav" data-mobile-panel>
+      <div class="wrap mobile-panel-inner">
+        <a class="nav-link" href="/#features" data-mobile-link data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="/#platforms" data-mobile-link data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <div class="mobile-actions">
+          <button class="btn btn-secondary" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary" href="/" data-ar="العودة للموقع" data-en="Back to site">العودة للموقع</a>
+        </div>
       </div>
     </div>
-  </nav>
-  <main class="demo-shell wrap" data-demo>
-    <header class="demo-heading">
-      <div><div class="eyebrow" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</div><h1 data-ar="تصفّح وابحث عن العناوين." data-en="Browse and search titles.">تصفّح وابحث عن العناوين.</h1></div>
-      <p data-ar="استكشف العناوين الرائجة واستخدم البحث." data-en="Explore trending titles and search the catalog.">استكشف العناوين الرائجة واستخدم البحث.</p>
-    </header>
-    <div class="demo-device">
-      <div class="demo-topbar">
-        <a class="demo-logo" href="/" aria-label="CoFFe House"><img class="demo-logo-mark" src="/assets/applogo/coffe-house-icon-192.png" alt=""><span>CoFFe House</span></a>
-        <span class="demo-status" data-ar="للعرض فقط" data-en="Preview only">للعرض فقط</span>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap demo-shell" data-demo>
+      <div class="demo-heading" data-reveal>
+        <div>
+          <p class="eyebrow" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</p>
+          <h1 data-ar="تصفح واكتشف العناوين." data-en="Browse and discover titles.">تصفح واكتشف العناوين.</h1>
+        </div>
+        <p data-ar="معاينة خفيفة لاستكشاف واجهة CoFFe House والبحث عن الأفلام والمسلسلات." data-en="A lightweight preview to explore the CoFFe House interface and search movies and series.">معاينة خفيفة لاستكشاف واجهة CoFFe House والبحث عن الأفلام والمسلسلات.</p>
       </div>
-      <div class="demo-content">
-        <section class="demo-view is-active" data-view="home" aria-labelledby="demo-home-title">
-          <div class="demo-welcome">
-            <div><span class="demo-kicker" data-ar="العناوين الرائجة" data-en="Trending titles">العناوين الرائجة</span><h2 id="demo-home-title" data-ar="اقتراحات اليوم" data-en="Featured today">اقتراحات اليوم</h2><p data-ar="أفلام ومسلسلات تستحق الاكتشاف." data-en="Movies and series to explore.">أفلام ومسلسلات تستحق الاكتشاف.</p></div>
-            <span class="demo-coffee" aria-hidden="true">☕</span>
-          </div>
-          <div class="demo-section-head"><div><h3 data-ar="رائجة الآن" data-en="Trending now">رائجة الآن</h3><span data-ar="أفلام ومسلسلات" data-en="Movies and series">أفلام ومسلسلات</span></div><button class="demo-text-button" type="button" data-open-search data-ar="بحث العناوين ←" data-en="Search titles →">بحث العناوين ←</button></div>
-          <div class="demo-cards" data-title-list></div>
-          <p class="demo-message" data-home-message aria-live="polite"></p>
-        </section>
-        <section class="demo-view" data-view="search" aria-labelledby="demo-search-title" hidden>
-          <div class="demo-search-heading"><div class="eyebrow" data-ar="البحث" data-en="Search">البحث</div><h2 id="demo-search-title" data-ar="ابحث عن عنوان." data-en="Find a title.">ابحث عن عنوان.</h2></div>
-          <label class="demo-searchbox"><span aria-hidden="true">⌕</span><input type="search" data-search-input data-ar-placeholder="فيلم أو مسلسل..." data-en-placeholder="Movie or series..." data-ar-label="ابحث عن أفلام ومسلسلات" data-en-label="Search movies and series" placeholder="فيلم أو مسلسل..." aria-label="ابحث عن أفلام ومسلسلات"><button type="button" data-clear-search data-ar-label="مسح البحث" data-en-label="Clear search" aria-label="مسح البحث">×</button></label>
-          <div class="demo-filters" role="group" data-ar-label="تصفية حسب نوع المحتوى" data-en-label="Filter by content type" aria-label="تصفية حسب نوع المحتوى" data-filters></div>
-          <div class="demo-results-label" data-results-count aria-live="polite"></div>
-          <div class="demo-cards" data-title-list></div>
-          <div class="demo-empty" data-empty-results hidden></div>
-          <p class="demo-message" data-search-message aria-live="polite"></p>
-        </section>
-        <nav class="demo-tabs" data-ar-label="التنقل في المعاينة" data-en-label="Demo navigation" aria-label="التنقل في المعاينة">
-          <button type="button" class="is-selected" data-nav="home"><span>⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
-          <button type="button" data-nav="search"><span>⌕</span><span data-ar="بحث" data-en="Search">بحث</span></button>
-        </nav>
+
+      <div class="demo-device" data-reveal>
+        <div class="demo-topbar">
+          <a class="demo-logo" href="/" aria-label="CoFFe House">
+            <img class="demo-logo-mark" src="/assets/applogo/coffe-house-icon-192.png" alt="" width="30" height="30">
+            <span>CoFFe House</span>
+          </a>
+          <span class="demo-status" data-ar="معاينة فقط" data-en="Preview only">معاينة فقط</span>
+        </div>
+
+        <div class="demo-content">
+          <section class="demo-view is-active" data-view="home" aria-labelledby="demo-home-title">
+            <div class="demo-welcome">
+              <div>
+                <span class="demo-kicker" data-ar="اكتشف الآن" data-en="Discover now">اكتشف الآن</span>
+                <h2 id="demo-home-title" data-ar="مختارات رائجة" data-en="Trending picks">مختارات رائجة</h2>
+                <p data-ar="عناوين رائجة لاستكشاف تجربة CoFFe House." data-en="Trending titles to explore the CoFFe House experience.">عناوين رائجة لاستكشاف تجربة CoFFe House.</p>
+              </div>
+            </div>
+            <div class="demo-section-head">
+              <div>
+                <h3 data-ar="رائج هذا الأسبوع" data-en="Trending this week">رائج هذا الأسبوع</h3>
+                <span data-ar="أفلام ومسلسلات" data-en="Movies and series">أفلام ومسلسلات</span>
+              </div>
+              <button class="demo-text-button" type="button" data-open-search data-ar="ابحث عن عنوان ←" data-en="Search titles →">ابحث عن عنوان ←</button>
+            </div>
+            <div class="demo-cards" data-title-list></div>
+            <p class="demo-message" data-home-message aria-live="polite"></p>
+          </section>
+
+          <section class="demo-view" data-view="search" aria-labelledby="demo-search-title" hidden>
+            <div class="demo-search-heading">
+              <p class="eyebrow" data-ar="بحث" data-en="Search">بحث</p>
+              <h2 id="demo-search-title" data-ar="ابحث عن فيلم أو مسلسل." data-en="Find a movie or series.">ابحث عن فيلم أو مسلسل.</h2>
+            </div>
+            <label class="demo-searchbox">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" data-search-input data-ar-placeholder="ابحث عن عنوان..." data-en-placeholder="Search for a title..." data-ar-label="ابحث عن الأفلام والمسلسلات" data-en-label="Search movies and series" placeholder="ابحث عن عنوان..." aria-label="ابحث عن الأفلام والمسلسلات">
+              <button type="button" data-clear-search data-ar-label="مسح البحث" data-en-label="Clear search" aria-label="مسح البحث">×</button>
+            </label>
+            <div class="demo-filters" role="group" data-ar-label="تصفية حسب النوع" data-en-label="Filter by content type" aria-label="تصفية حسب النوع" data-filters></div>
+            <div class="demo-results-label" data-results-count aria-live="polite"></div>
+            <div class="demo-cards" data-title-list></div>
+            <div class="demo-empty" data-empty-results hidden></div>
+            <p class="demo-message" data-search-message aria-live="polite"></p>
+          </section>
+
+          <nav class="demo-tabs" data-ar-label="تنقل المعاينة" data-en-label="Demo navigation" aria-label="تنقل المعاينة">
+            <button type="button" class="is-selected" data-nav="home"><span aria-hidden="true">⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+            <button type="button" data-nav="search"><span aria-hidden="true">⌕</span><span data-ar="بحث" data-en="Search">بحث</span></button>
+          </nav>
+        </div>
       </div>
     </div>
   </main>
+
   <dialog class="demo-dialog" data-detail-dialog>
     <button class="demo-dialog-close" type="button" data-close-detail data-ar-label="إغلاق التفاصيل" data-en-label="Close details" aria-label="إغلاق التفاصيل">×</button>
     <div class="demo-detail-art" data-detail-art></div>
-    <div class="demo-detail-copy"><span class="demo-kicker" data-detail-meta></span><h2 data-detail-title></h2><p data-detail-description></p><a class="button demo-detail-source" href="#" target="_blank" rel="noopener" data-ar="عرض التفاصيل على TMDB" data-en="View details on TMDB">عرض التفاصيل على TMDB</a></div>
+    <div class="demo-detail-copy">
+      <span class="demo-kicker" data-detail-meta></span>
+      <h2 data-detail-title></h2>
+      <p data-detail-description></p>
+      <a class="btn btn-primary demo-detail-source" href="#" target="_blank" rel="noopener noreferrer" data-ar="عرض على TMDB" data-en="View on TMDB">عرض على TMDB</a>
+    </div>
   </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <span>© 2026 CoFFe House</span>
+          <span aria-hidden="true">·</span>
+          <span><span data-ar="صنع بواسطة" data-en="Powered by">صنع بواسطة</span> Hamad <span class="heart" aria-label="love">❤</span></span>
+        </div>
+        <div class="socials">
+          <a class="social-link" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+          <a class="social-link" href="/privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+        </div>
+      </div>
+    </div>
+  </footer>
   <script src="/app.js" defer></script>
   <script src="/demo.js" defer></script>
 </body>

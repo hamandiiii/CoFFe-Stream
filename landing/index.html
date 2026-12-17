@@ -3,296 +3,375 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CoFFe House | مشاهدة أفلام ومسلسلات وبث مباشر</title>
-  <meta name="description" content="CoFFe House تطبيق لمشاهدة الأفلام والمسلسلات والبث المباشر بواجهة عصرية — على الهاتف والكمبيوتر والتلفاز.">
-  <meta name="theme-color" content="#0c0907">
-  <meta property="og:title" content="CoFFe House">
-  <meta property="og:description" content="أفلام، مسلسلات، وبث مباشر في تطبيق واحد بواجهة فاخرة وتجربة مشاهدة سلسة.">
+  <title>CoFFe House | أفلام ومسلسلات وبث مباشر</title>
+  <meta name="description" content="CoFFe House منصة ترفيهية لمشاهدة الأفلام والمسلسلات والبث المباشر بواجهة سينمائية عصرية على الهاتف والويب وسطح المكتب والتلفاز.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://coffe-house-stream.pages.dev/">
+  <meta property="og:site_name" content="CoFFe House">
+  <meta property="og:title" content="CoFFe House | Premium Entertainment Platform">
+  <meta property="og:description" content="Movies, series, and live TV in one premium cinematic app experience.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://coffe-house-stream.pages.dev/assets/applogo/coffe-house-icon.png">
+  <meta property="og:url" content="https://coffe-house-stream.pages.dev/">
+  <meta property="og:image" content="https://coffe-house-stream.pages.dev/assets/images/coffe-house-hero.jpg">
   <meta property="og:image:alt" content="CoFFe House">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CoFFe House">
+  <meta name="twitter:description" content="Movies, series, and live TV in one premium cinematic app experience.">
+  <meta name="twitter:image" content="https://coffe-house-stream.pages.dev/assets/images/coffe-house-hero.jpg">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./assets/applogo/coffe-house-icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Windows, Web","description":"تطبيق لمشاهدة الأفلام والمسلسلات والبث المباشر."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CoFFe House","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, Web, Windows, Android TV","description":"A premium entertainment platform for movies, series, and live TV.","url":"https://coffe-house-stream.pages.dev/"}</script>
 </head>
 <body>
-  <nav class="nav" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
+  <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
     <div class="wrap nav-inner">
       <a class="brand" href="./" aria-label="CoFFe House">
-        <img src="./assets/applogo/coffe-house-icon-192.png" alt="">
-        <span>CoFFe <span class="brand-mark">House</span></span>
+        <img src="./assets/applogo/coffe-house-icon-192.png" alt="" width="40" height="40">
+        <span class="brand-wordmark">CoFFe <span>House</span></span>
       </a>
-      <div class="nav-links">
-        <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
-        <a href="#screens" data-ar="داخل التطبيق" data-en="Inside the app">داخل التطبيق</a>
-        <a href="#platforms" data-ar="المنصات" data-en="Platforms">المنصات</a>
-        <a class="button primary small" href="./demo/" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</a>
-        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">EN</button>
+
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة" data-ar-label="فتح القائمة" data-en-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
+        <a class="nav-link" href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="#showcase" data-ar="معاينة التطبيق" data-en="App Preview">معاينة التطبيق</a>
+        <a class="nav-link" href="#platforms" data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <a class="nav-link" href="#updates" data-ar="التحديثات" data-en="Updates">التحديثات</a>
+        <div class="nav-actions">
+          <button class="lang-toggle" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary btn-sm" href="./demo/" data-ar="جرّب المعاينة" data-en="Explore Preview">جرّب المعاينة</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="mobile-panel" id="mobile-nav" data-mobile-panel>
+      <div class="wrap mobile-panel-inner">
+        <a class="nav-link" href="#features" data-mobile-link data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="#showcase" data-mobile-link data-ar="معاينة التطبيق" data-en="App Preview">معاينة التطبيق</a>
+        <a class="nav-link" href="#platforms" data-mobile-link data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <a class="nav-link" href="#updates" data-mobile-link data-ar="التحديثات" data-en="Updates">التحديثات</a>
+        <a class="nav-link" href="#faq" data-mobile-link data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+        <div class="mobile-actions">
+          <button class="btn btn-secondary" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary" href="./demo/" data-ar="جرّب المعاينة" data-en="Explore Preview">جرّب المعاينة</a>
+        </div>
       </div>
     </div>
-  </nav>
-
-  <main>
-    <header class="hero" id="top">
+  </header>  <main id="main">
+    <section class="hero" aria-label="المقدمة" data-ar-label="المقدمة" data-en-label="Hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="./assets/images/coffe-house-hero.jpg" alt="" width="960" height="960" fetchpriority="high" decoding="async">
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-copy" data-reveal>
-          <div class="eyebrow" data-ar="تجربة مشاهدة فاخرة" data-en="A premium watching experience">تجربة مشاهدة فاخرة</div>
+          <p class="eyebrow" data-ar="منصة ترفيه سينمائية" data-en="A cinematic entertainment platform">منصة ترفيه سينمائية</p>
           <h1 class="hero-title">
-            <span data-ar="كل قصة." data-en="Every story.">كل قصة.</span>
-            <span class="accent" data-ar="بمكان واحد." data-en="One place.">بمكان واحد.</span>
+            <span data-ar="مشاهدة تليق" data-en="Watching,">مشاهدة تليق</span>
+            <span class="line-accent" data-ar="بكل لحظة." data-en="redefined.">بكل لحظة.</span>
           </h1>
-          <p class="lead" data-ar="أفلام، مسلسلات، وبث مباشر في تطبيق واحد بواجهة عصرية وهادئة. تابع جديد الإصدارات، حمّل للمشاهدة لاحقًا، وأكمل من حيث توقفت — على هاتفك أو كمبيوترك أو تلفازك." data-en="Movies, series, and live TV in one beautifully crafted app. Discover new releases, download for later, and pick up where you left off — on your phone, desktop, or TV.">أفلام، مسلسلات، وبث مباشر في تطبيق واحد بواجهة عصرية وهادئة. تابع جديد الإصدارات، حمّل للمشاهدة لاحقًا، وأكمل من حيث توقفت — على هاتفك أو كمبيوترك أو تلفازك.</p>
-          <div class="actions">
-            <a class="button primary" href="./" data-ar="قريبًا" data-en="Coming soon">قريبًا</a>
-            <a class="button" href="./demo/" data-ar="جرّب معاينة الويب" data-en="Try web preview">جرّب معاينة الويب</a>
+          <p class="hero-lead" data-ar="CoFFe House يجمع الأفلام والمسلسلات والبث المباشر في تجربة واحدة أنيقة، سريعة، ومصممة لتمنحك متعة مشاهدة بلا ضجيج — على الهاتف، الويب، سطح المكتب، والتلفاز." data-en="CoFFe House brings movies, series, and live TV together in one elegant, fast experience — crafted for immersive watching across phone, web, desktop, and TV.">CoFFe House يجمع الأفلام والمسلسلات والبث المباشر في تجربة واحدة أنيقة، سريعة، ومصممة لتمنحك متعة مشاهدة بلا ضجيج — على الهاتف، الويب، سطح المكتب، والتلفاز.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./demo/" data-ar="استكشف معاينة الويب" data-en="Explore Web Preview">استكشف معاينة الويب</a>
+            <a class="btn btn-secondary" href="#features" data-ar="اكتشف المميزات" data-en="Discover Features">اكتشف المميزات</a>
           </div>
-          <ul class="hero-highlights" aria-label="مميزات سريعة" data-ar-label="مميزات سريعة" data-en-label="Quick highlights">
-            <li data-ar="مجاني بالكامل" data-en="Completely free">مجاني بالكامل</li>
-            <li data-ar="بدون حساب" data-en="No account needed">بدون حساب</li>
-            <li data-ar="هاتف وكمبيوتر وتلفاز" data-en="Phone, desktop & TV">هاتف وكمبيوتر وتلفاز</li>
+          <ul class="hero-meta" aria-label="أبرز النقاط" data-ar-label="أبرز النقاط" data-en-label="Highlights">
+            <li data-ar="أفلام ومسلسلات وبث مباشر" data-en="Movies, series &amp; live TV">أفلام ومسلسلات وبث مباشر</li>
+            <li data-ar="واجهة داكنة سينمائية" data-en="Cinematic dark interface">واجهة داكنة سينمائية</li>
+            <li data-ar="تجربة متعددة المنصات" data-en="Multi-platform experience">تجربة متعددة المنصات</li>
           </ul>
-          <p class="hero-note" data-ar="CoFFe House — واجهة جديدة بتجربة مشاهدة أهدأ وأفخم." data-en="CoFFe House — a refreshed interface for a calmer, premium watch.">CoFFe House — واجهة جديدة بتجربة مشاهدة أهدأ وأفخم.</p>
+          <p class="hero-note" data-ar="CoFFe House — واجهة وهوية جديدة بتجربة مشاهدة أهدأ وأفخم." data-en="CoFFe House — a refreshed identity for a calmer, premium watch.">CoFFe House — واجهة وهوية جديدة بتجربة مشاهدة أهدأ وأفخم.</p>
         </div>
 
         <div class="hero-visual" data-reveal>
-          <div class="hero-visual-glow" aria-hidden="true"></div>
-          <div class="floating-badge badge-top"><span class="dot" aria-hidden="true"></span><span data-ar="واجهة جديدة" data-en="New design">واجهة جديدة</span></div>
-          <figure class="hero-art">
-            <img src="./assets/images/coffe-house-hero.jpg" width="960" height="960" alt="CoFFe House" data-ar-alt="CoFFe House — تجربة مشاهدة أنيقة" data-en-alt="CoFFe House — an elegant watching experience" fetchpriority="high" decoding="async">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="float-tag tag-top"><span class="dot" aria-hidden="true"></span><span data-ar="الهوية الجديدة" data-en="New identity">الهوية الجديدة</span></div>
+          <figure class="hero-frame">
+            <img src="./assets/images/coffe-house-hero.jpg" width="960" height="960" alt="معاينة من تطبيق CoFFe House" data-ar-alt="معاينة من تطبيق CoFFe House" data-en-alt="CoFFe House app preview" loading="eager" decoding="async">
           </figure>
-          <div class="floating-badge badge-bottom"><span data-ar="🎬 أفلام + مسلسلات + Live" data-en="🎬 Movies + Series + Live">🎬 أفلام + مسلسلات + Live</span></div>
+          <div class="float-tag tag-bottom"><span class="dot dot-blue" aria-hidden="true"></span><span data-ar="سينمائي • سريع • واضح" data-en="Cinematic • Fast • Clean">سينمائي • سريع • واضح</span></div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <section id="features" class="landing-section">
+    <section id="features" class="section section-divider" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="eyebrow" data-ar="المميزات" data-en="Features">المميزات</div>
-          <h2 data-ar="كل ما تحتاجه لتجربة مشاهدة مرتبة." data-en="Everything you need, beautifully organized.">كل ما تحتاجه لتجربة مشاهدة مرتبة.</h2>
-          <p data-ar="واجهة مصممة بعناية تجمع بين البساطة والفخامة — من الاكتشاف حتى المشاهدة." data-en="A carefully crafted interface that balances simplicity and elegance — from discovery to playback.">واجهة مصممة بعناية تجمع بين البساطة والفخامة — من الاكتشاف حتى المشاهدة.</p>
+          <p class="eyebrow" data-ar="المميزات" data-en="Features">المميزات</p>
+          <h2 id="features-title" data-ar="كل ما تحتاجه لتجربة ترفيه متكاملة." data-en="Everything you need for a complete entertainment experience.">كل ما تحتاجه لتجربة ترفيه متكاملة.</h2>
+          <p data-ar="مزايا مصممة بعناية لتجعل الاكتشاف والمشاهدة والمتابعة أسهل وأكثر متعة." data-en="Thoughtfully built features that make discovering, watching, and keeping up effortless.">مزايا مصممة بعناية لتجعل الاكتشاف والمشاهدة والمتابعة أسهل وأكثر متعة.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">✦</div>
-            <h3 data-ar="واجهة جديدة بالكامل" data-en="Fresh new interface">واجهة جديدة بالكامل</h3>
-            <p data-ar="تصميم داكن فاخر بألوان دافئة وتفاصيل أنيقة متناسقة على كل الشاشات." data-en="A premium dark design with warm tones and refined details across every screen.">تصميم داكن فاخر بألوان دافئة وتفاصيل أنيقة متناسقة على كل الشاشات.</p>
+        <div class="features-grid">
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="m9 8 5 3-5 3z"/></svg></div>
+            <h3 data-ar="أفلام ومسلسلات" data-en="Movies &amp; TV Shows">أفلام ومسلسلات</h3>
+            <p data-ar="تصفح مكتبة واسعة من الأفلام والمسلسلات بتنظيم واضح وتجربة اكتشاف سريعة." data-en="Browse a wide library of movies and series with clear organization and fast discovery.">تصفح مكتبة واسعة من الأفلام والمسلسلات بتنظيم واضح وتجربة اكتشاف سريعة.</p>
           </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">▦</div>
-            <h3 data-ar="3 أنماط تصفح" data-en="3 browse styles">3 أنماط تصفح</h3>
-            <p data-ar="اختر طريقة العرض المناسبة لك: سينمائي، جدار بوسترات، أو قائمة مضغوطة — ويحفظ اختيارك." data-en="Pick your view: Cinematic, Wall mosaic, or Compact list — your choice is saved.">اختر طريقة العرض المناسبة لك: سينمائي، جدار بوسترات، أو قائمة مضغوطة — ويحفظ اختيارك.</p>
-          </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">▶</div>
-            <h3 data-ar="مشغل متطور" data-en="Advanced player">مشغل متطور</h3>
-            <p data-ar="قفل الشاشة، تقدم/رجوع بالضغط المزدوج، سرعة 2x بالضغط المطوّل، وتحكم بالسحب للصوت والسطوع." data-en="Screen lock, double-tap seek, long-press 2x speed, and swipe controls for volume and brightness.">قفل الشاشة، تقدم/رجوع بالضغط المزدوج، سرعة 2x بالضغط المطوّل، وتحكم بالسحب للصوت والسطوع.</p>
-          </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">↓</div>
-            <h3 data-ar="تحميل ومشاهدة لاحقًا" data-en="Download & watch later">تحميل ومشاهدة لاحقًا</h3>
-            <p data-ar="حمّل المحتوى وتابع التقدم مع إيقاف واستئناف وتجميع الحلقات بشكل مرتب." data-en="Save content and track progress with pause, resume, and neatly grouped episodes.">حمّل المحتوى وتابع التقدم مع إيقاف واستئناف وتجميع الحلقات بشكل مرتب.</p>
-          </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">◉</div>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 8.5c1.5 1 2.5 2.2 2.5 3.5S9.5 14.5 8 15.5M16 8.5c-1.5 1-2.5 2.2-2.5 3.5s1 2.5 2.5 3.5M3.8 12h16.4"/></svg></div>
             <h3 data-ar="بث مباشر" data-en="Live TV">بث مباشر</h3>
-            <p data-ar="قنوات مباشرة مع دليل برامج ومفضلة وسجل مشاهدة وتنظيم سهل." data-en="Live channels with a guide, favorites, history, and easy organization.">قنوات مباشرة مع دليل برامج ومفضلة وسجل مشاهدة وتنظيم سهل.</p>
+            <p data-ar="شاهد القنوات المباشرة مع تجربة تصفح مرتبة تناسب المحتوى اللحظي." data-en="Watch live channels with a clean browsing experience built for real-time content.">شاهد القنوات المباشرة مع تجربة تصفح مرتبة تناسب المحتوى اللحظي.</p>
           </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">☰</div>
-            <h3 data-ar="قائمتي ومتابعة المشاهدة" data-en="My List & Continue watching">قائمتي ومتابعة المشاهدة</h3>
-            <p data-ar="احفظ ما تريد مشاهدته وأكمل من حيث توقفت بسهولة." data-en="Save what you want to watch and pick up right where you left off.">احفظ ما تريد مشاهدته وأكمل من حيث توقفت بسهولة.</p>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4V7Z"/><path d="m17 10 3-2v8l-3-2"/><path d="M8 11.5v3M10 10v6M6 10v6"/></svg></div>
+            <h3 data-ar="مشغل فيديو متقدم" data-en="Advanced Video Player">مشغل فيديو متقدم</h3>
+            <p data-ar="تحكم مريح بالمشاهدة مع إعدادات تشغيل ذكية وتجربة مشاهدة سلسة." data-en="Comfortable playback controls with smart settings and a smooth viewing experience.">تحكم مريح بالمشاهدة مع إعدادات تشغيل ذكية وتجربة مشاهدة سلسة.</p>
           </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">🔔</div>
-            <h3 data-ar="تذكيرات الإصدارات" data-en="Release reminders">تذكيرات الإصدارات</h3>
-            <p data-ar="احفظ مواعيد الإصدارات القادمة وخلّ التطبيق يذكّرك." data-en="Save upcoming release dates and let the app remind you.">احفظ مواعيد الإصدارات القادمة وخلّ التطبيق يذكّرك.</p>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></div>
+            <h3 data-ar="تنزيل للمشاهدة دون اتصال" data-en="Offline Downloads">تنزيل للمشاهدة دون اتصال</h3>
+            <p data-ar="حمّل المحتوى وشاهده لاحقًا مع إدارة تنزيلات واضحة وسهلة." data-en="Download content and watch later with clear, easy download management.">حمّل المحتوى وشاهده لاحقًا مع إدارة تنزيلات واضحة وسهلة.</p>
           </article>
-          <article class="card feature-card" data-reveal>
-            <div class="feature-icon" aria-hidden="true">⌘</div>
-            <h3 data-ar="يعمل على كل أجهزتك" data-en="Works across your devices">يعمل على كل أجهزتك</h3>
-            <p data-ar="مصمم للهاتف، والكمبيوتر، والتلفاز مع دعم تحكم الريموت (D-pad)." data-en="Designed for phone, desktop, and TV with remote (D-pad) support.">مصمم للهاتف، والكمبيوتر، والتلفاز مع دعم تحكم الريموت (D-pad).</p>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h11a2 2 0 0 1 2 2v13l-4-2.5L10 20l-4-2.5L2 20V7a2 2 0 0 1 2-2Z"/><path d="M7 9h7M7 13h5"/></svg></div>
+            <h3 data-ar="قائمتي ومتابعة المشاهدة" data-en="Watchlist &amp; Continue Watching">قائمتي ومتابعة المشاهدة</h3>
+            <p data-ar="احفظ ما تريد مشاهدته وأكمل من حيث توقفت دون أن تضيع تقدمك." data-en="Save what you want to watch and pick up right where you left off.">احفظ ما تريد مشاهدته وأكمل من حيث توقفت دون أن تضيع تقدمك.</p>
+          </article>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5a4 4 0 0 0-4 4v2.5L6.5 14v1h11v-1L16 11.5V9a4 4 0 0 0-4-4Z"/><path d="M9.5 17a2.7 2.7 0 0 0 5 0"/><path d="M12 2v1.5"/></svg></div>
+            <h3 data-ar="تذكيرات الإصدارات" data-en="Release Reminders">تذكيرات الإصدارات</h3>
+            <p data-ar="تابع المواعيد القادمة وفعّل التذكير حتى لا يفوتك أي إصدار جديد." data-en="Track upcoming dates and set reminders so you never miss a new release.">تابع المواعيد القادمة وفعّل التذكير حتى لا يفوتك أي إصدار جديد.</p>
+          </article>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
+            <h3 data-ar="أنماط تصفح متعددة" data-en="Multiple Browsing Layouts">أنماط تصفح متعددة</h3>
+            <p data-ar="اختر طريقة العرض التي تناسبك بين أنماط تصفح مختلفة داخل التطبيق." data-en="Choose the browsing style that fits you with multiple in-app layouts.">اختر طريقة العرض التي تناسبك بين أنماط تصفح مختلفة داخل التطبيق.</p>
+          </article>
+
+          <article class="surface feature-card" data-reveal>
+            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="2.5"/><path d="M8 20h8"/><path d="M10 10h4v2h-4z"/></svg></div>
+            <h3 data-ar="دعم Android TV والريموت" data-en="Android TV &amp; Remote Navigation">دعم Android TV والريموت</h3>
+            <p data-ar="مصمم ليعمل بسلاسة على الشاشات الكبيرة مع تنقل مريح بالريموت (D-pad)." data-en="Designed for the big screen with smooth remote (D-pad) navigation.">مصمم ليعمل بسلاسة على الشاشات الكبيرة مع تنقل مريح بالريموت (D-pad).</p>
           </article>
         </div>
       </div>
     </section>
-
-    <section class="landing-section" style="padding-top: 0;">
+    <section id="showcase" class="section" aria-labelledby="showcase-title">
       <div class="wrap">
-        <div class="showcase-grid">
-          <div class="card showcase-main" data-reveal>
-            <div>
-              <span class="kicker" data-ar="تجربة المشاهدة" data-en="Watching experience">تجربة المشاهدة</span>
-              <h3 data-ar="مصمم ليكون هادئًا، سريعًا، وواضحًا." data-en="Built to feel calm, fast, and clear.">مصمم ليكون هادئًا، سريعًا، وواضحًا.</h3>
-              <p data-ar="من الشاشة الرئيسية حتى المشغل — كل التفاصيل صُممت لتخلي الوصول للمحتوى أسهل والمتعة أعلى، بدون تعقيد." data-en="From the home screen to the player — every detail is designed to make content easier to reach and more enjoyable, without clutter.">من الشاشة الرئيسية حتى المشغل — كل التفاصيل صُممت لتخلي الوصول للمحتوى أسهل والمتعة أعلى، بدون تعقيد.</p>
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-ar="معاينة التطبيق" data-en="App Preview">معاينة التطبيق</p>
+          <h2 id="showcase-title" data-ar="واجهة حقيقية. تجربة مصممة بعناية." data-en="Real interface. Carefully crafted experience.">واجهة حقيقية. تجربة مصممة بعناية.</h2>
+          <p data-ar="لقطات حقيقية من تطبيق CoFFe House تعرض الهوية الجديدة والتنظيم الواضح للمحتوى." data-en="Real screenshots from the CoFFe House app showing the refreshed identity and clean content organization.">لقطات حقيقية من تطبيق CoFFe House تعرض الهوية الجديدة والتنظيم الواضح للمحتوى.</p>
+        </div>
+
+        <div class="showcase-layout">
+          <div class="surface showcase-copy" data-reveal>
+            <span class="kicker" data-ar="داخل التطبيق" data-en="Inside the app">داخل التطبيق</span>
+            <h3 data-ar="من الاكتشاف إلى المشاهدة، كل شيء في مكانه." data-en="From discovery to playback, everything in its place.">من الاكتشاف إلى المشاهدة، كل شيء في مكانه.</h3>
+            <p data-ar="صممنا CoFFe House ليكون هادئًا بصريًا وسريعًا في الاستخدام — بحيث تصل لما تريد مشاهدته بدون تشتيت." data-en="CoFFe House is designed to feel visually calm and fast to use — so you reach what you want to watch without distraction.">صممنا CoFFe House ليكون هادئًا بصريًا وسريعًا في الاستخدام — بحيث تصل لما تريد مشاهدته بدون تشتيت.</p>
+            <ul class="check-list">
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-9"/></svg></span><span data-ar="الرئيسية: اكتشاف محتوى مرتب وأقسام واضحة." data-en="Home: organized discovery with clear sections.">الرئيسية: اكتشاف محتوى مرتب وأقسام واضحة.</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-9"/></svg></span><span data-ar="الأفلام والمسلسلات والتفاصيل: تصفح سريع ووصول مباشر." data-en="Movies, series &amp; details: fast browsing and direct access.">الأفلام والمسلسلات والتفاصيل: تصفح سريع ووصول مباشر.</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-9"/></svg></span><span data-ar="البث المباشر والمشغل: تجربة مشاهدة مريحة وعملية." data-en="Live TV & player: a comfortable, practical watching experience.">البث المباشر والمشغل: تجربة مشاهدة مريحة وعملية.</span></li>
+              <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-9"/></svg></span><span data-ar="التنزيلات والإعدادات: تحكم واضح بما يناسبك." data-en="Downloads & settings: clear control that fits you.">التنزيلات والإعدادات: تحكم واضح بما يناسبك.</span></li>
+            </ul>
+          </div>
+
+          <div class="surface showcase-visual" data-reveal>
+            <div class="shots-grid">
+              <figure class="shot-card">
+                <div class="shot-frame">
+                  <img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/home.jpeg" alt="الشاشة الرئيسية في تطبيق CoFFe House" data-ar-alt="الشاشة الرئيسية في تطبيق CoFFe House" data-en-alt="CoFFe House home screen">
+                </div>
+                <figcaption class="shot-caption" data-ar="الشاشة الرئيسية" data-en="Home screen">الشاشة الرئيسية</figcaption>
+              </figure>
+              <figure class="shot-card">
+                <div class="shot-frame">
+                  <img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/new.jpeg" alt="صفحة الجديد في تطبيق CoFFe House" data-ar-alt="صفحة الجديد في تطبيق CoFFe House" data-en-alt="New & trending in CoFFe House">
+                </div>
+                <figcaption class="shot-caption" data-ar="الجديد والاكتشاف" data-en="New & discover">الجديد والاكتشاف</figcaption>
+              </figure>
+              <figure class="shot-card">
+                <div class="shot-frame">
+                  <img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/downloads.jpeg" alt="صفحة التنزيلات في تطبيق CoFFe House" data-ar-alt="صفحة التنزيلات في تطبيق CoFFe House" data-en-alt="Downloads in CoFFe House">
+                </div>
+                <figcaption class="shot-caption" data-ar="التنزيلات" data-en="Downloads">التنزيلات</figcaption>
+              </figure>
             </div>
-            <div class="pill-list">
-              <span class="pill" data-ar="ترجمات" data-en="Subtitles">ترجمات</span>
-              <span class="pill" data-ar="جودة تشغيل" data-en="Playback quality">جودة تشغيل</span>
-              <span class="pill" data-ar="صورة داخل صورة" data-en="Picture-in-Picture">صورة داخل صورة</span>
-              <span class="pill" data-ar="استئناف المشاهدة" data-en="Resume watching">استئناف المشاهدة</span>
-              <span class="pill" data-ar="الوضع الداكن/الفاتح" data-en="Dark/Light mode">الوضع الداكن/الفاتح</span>
+            <p class="shot-note" data-ar="اللقطات المعروضة حقيقية من التطبيق الحالي. قد تختلف بعض التفاصيل حسب الإصدار والجهاز." data-en="Screens shown are real captures from the current app. Some details may vary by version and device.">اللقطات المعروضة حقيقية من التطبيق الحالي. قد تختلف بعض التفاصيل حسب الإصدار والجهاز.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="section section-divider" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow" data-ar="المنصات" data-en="Platforms">المنصات</p>
+          <h2 id="platforms-title" data-ar="تجربة CoFFe House عبر أجهزتك." data-en="CoFFe House across your devices.">تجربة CoFFe House عبر أجهزتك.</h2>
+          <p data-ar="نبني تجربة متناسقة على المنصات المختلفة. معاينة الويب متاحة الآن، وباقي الإصدارات الرسمية سيتم الإعلان عنها عند جاهزيتها." data-en="We're building a consistent experience across platforms. The web preview is available now, and official releases will be announced when ready.">نبني تجربة متناسقة على المنصات المختلفة. معاينة الويب متاحة الآن، وباقي الإصدارات الرسمية سيتم الإعلان عنها عند جاهزيتها.</p>
+        </div>
+
+        <div class="platforms-grid">
+          <article class="surface platform-card" data-reveal>
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M10 18h4"/></svg></div>
+            <span class="status-pill soon"><span class="pill-dot" aria-hidden="true"></span><span data-ar="قريبًا" data-en="Coming soon">قريبًا</span></span>
+            <h3>Android</h3>
+            <p data-ar="تطبيق Android لتجربة مشاهدة كاملة على الهاتف والأجهزة اللوحية." data-en="An Android app for a full watching experience on phones and tablets.">تطبيق Android لتجربة مشاهدة كاملة على الهاتف والأجهزة اللوحية.</p>
+          </article>
+
+          <article class="surface platform-card" data-reveal>
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8c1 0 1.9.5 2.5 1.2.6.8.9 1.8.8 2.8-.9.1-1.9-.3-2.6-1-.7-.7-1.1-1.7-.9-2.7l.2-.3Z"/><path d="M8.3 7.2c-1.5 0-3.1 1.3-3.1 4.1 0 3.1 1.8 7 3.9 7 .8 0 1.4-.5 2.3-.5.9 0 1.4.5 2.3.5 2.2 0 3.6-3.8 3.6-3.9-2.1-1-2.4-3.8-.3-5.1-.8-1.1-2-1.8-3.3-1.8-.9 0-1.6.5-2.4.5-.8 0-1.6-.8-3-.8Z"/></svg></div>
+            <span class="status-pill soon"><span class="pill-dot" aria-hidden="true"></span><span data-ar="قريبًا" data-en="Coming soon">قريبًا</span></span>
+            <h3 data-ar="iPhone و iPad" data-en="iPhone &amp; iPad">iPhone و iPad</h3>
+            <p data-ar="نسخة iOS قيد التجهيز بنفس هوية وتجربة CoFFe House." data-en="An iOS version in preparation with the same CoFFe House identity and experience.">نسخة iOS قيد التجهيز بنفس هوية وتجربة CoFFe House.</p>
+          </article>
+
+          <article class="surface platform-card" data-reveal>
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 4 5.3 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.3-4-8.5s1.5-6.1 4-8.5Z"/></svg></div>
+            <span class="status-pill live"><span class="pill-dot" aria-hidden="true"></span><span data-ar="متاح الآن" data-en="Available now">متاح الآن</span></span>
+            <h3 data-ar="الويب" data-en="Web">الويب</h3>
+            <p data-ar="استكشف واجهة CoFFe House مباشرة من المتصفح عبر معاينة الويب." data-en="Explore the CoFFe House interface directly in your browser with the web preview.">استكشف واجهة CoFFe House مباشرة من المتصفح عبر معاينة الويب.</p>
+          </article>
+
+          <article class="surface platform-card" data-reveal>
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg></div>
+            <span class="status-pill soon"><span class="pill-dot" aria-hidden="true"></span><span data-ar="قريبًا" data-en="Coming soon">قريبًا</span></span>
+            <h3 data-ar="سطح المكتب" data-en="Desktop">سطح المكتب</h3>
+            <p data-ar="تجربة سطح مكتب مريحة للمشاهدة على الشاشات الأكبر." data-en="A comfortable desktop experience for watching on larger screens.">تجربة سطح مكتب مريحة للمشاهدة على الشاشات الأكبر.</p>
+          </article>
+
+          <article class="surface platform-card" data-reveal>
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="2.5"/><path d="M8 20h8"/><path d="m10 9 4 2.5-4 2.5z"/></svg></div>
+            <span class="status-pill soon"><span class="pill-dot" aria-hidden="true"></span><span data-ar="قريبًا" data-en="Coming soon">قريبًا</span></span>
+            <h3>Android TV</h3>
+            <p data-ar="واجهة مناسبة للتلفاز مع دعم التنقل بالريموت لتجربة مشاهدة مريحة." data-en="A TV-friendly interface with remote navigation for a comfortable viewing experience.">واجهة مناسبة للتلفاز مع دعم التنقل بالريموت لتجربة مشاهدة مريحة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="updates" class="section section-divider" aria-labelledby="updates-title">
+      <div class="wrap">
+        <div class="updates-wrap">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" data-ar="التحديثات" data-en="Updates">التحديثات</p>
+            <h2 id="updates-title" data-ar="آخر مستجدات CoFFe House." data-en="Latest from CoFFe House.">آخر مستجدات CoFFe House.</h2>
+            <p data-ar="تابع الإصدارات والتحسينات الجديدة. يتم جلب آخر الملاحظات تلقائيًا عند توفرها." data-en="Follow releases and improvements. Latest notes are loaded automatically when available.">تابع الإصدارات والتحسينات الجديدة. يتم جلب آخر الملاحظات تلقائيًا عند توفرها.</p>
+            <div style="margin-top:22px;">
+              <a class="btn btn-secondary" href="./changelog/" data-ar="عرض سجل التحديثات" data-en="View changelog">عرض سجل التحديثات</a>
             </div>
           </div>
-          <div class="card showcase-side" data-reveal>
-            <div class="mini-feature">
-              <span class="kicker" data-ar="اكتشف" data-en="Discover">اكتشف</span>
-              <h4 data-ar="جديد، رائج، وقادم قريبًا" data-en="New, trending, and coming soon">جديد، رائج، وقادم قريبًا</h4>
-              <p data-ar="أقسام مرتبة تساعدك تلاقي شيء يستحق المشاهدة بسرعة." data-en="Organized sections that help you find something worth watching fast.">أقسام مرتبة تساعدك تلاقي شيء يستحق المشاهدة بسرعة.</p>
-            </div>
-            <div class="mini-feature">
-              <span class="kicker" data-ar="تصفح" data-en="Browse">تصفح</span>
-              <h4 data-ar="أسلوبك في التصفح" data-en="Browse your way">أسلوبك في التصفح</h4>
-              <p data-ar="بدّل بين العرض السينمائي أو الجدار أو القائمة المضغوطة حسب ذوقك." data-en="Switch between cinematic rows, a poster wall, or a compact list.">بدّل بين العرض السينمائي أو الجدار أو القائمة المضغوطة حسب ذوقك.</p>
-            </div>
-            <div class="mini-feature">
-              <span class="kicker" data-ar="شغّل" data-en="Play">شغّل</span>
-              <h4 data-ar="تحكم مريح أثناء المشاهدة" data-en="Comfortable playback control">تحكم مريح أثناء المشاهدة</h4>
-              <p data-ar="إيماءات ذكية وزر قفل وتسريع مؤقت لتجربة مشاهدة بدون إزعاج." data-en="Smart gestures, a lock button, and temporary speed boost for distraction-free watching.">إيماءات ذكية وزر قفل وتسريع مؤقت لتجربة مشاهدة بدون إزعاج.</p>
-            </div>
+          <div class="release-list" data-releases data-reveal aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-divider" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="faq-layout">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</p>
+            <h2 id="faq-title" data-ar="إجابات سريعة وواضحة." data-en="Quick, clear answers.">إجابات سريعة وواضحة.</h2>
+            <p data-ar="أهم ما قد تحتاج معرفته عن CoFFe House والمعاينة الحالية." data-en="What you need to know about CoFFe House and the current preview.">أهم ما قد تحتاج معرفته عن CoFFe House والمعاينة الحالية.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" data-reveal>
+              <summary data-ar="هل CoFFe House مجاني؟" data-en="Is CoFFe House free?">هل CoFFe House مجاني؟</summary>
+              <p data-ar="نعم، تجربة CoFFe House مجانية ولا تتطلب إنشاء حساب." data-en="Yes, the CoFFe House experience is free and does not require an account.">نعم، تجربة CoFFe House مجانية ولا تتطلب إنشاء حساب.</p>
+            </details>
+            <details class="faq-item" data-reveal>
+              <summary data-ar="ما الذي تتضمنه معاينة الويب؟" data-en="What does the web preview include?">ما الذي تتضمنه معاينة الويب؟</summary>
+              <p data-ar="معاينة الويب تتيح لك استكشاف واجهة CoFFe House وتصفح المحتوى التجريبي. بعض ميزات التطبيق الكاملة تتوفر ضمن إصدارات التطبيق." data-en="The web preview lets you explore the CoFFe House interface and browse sample content. Some full app features are available in app releases.">معاينة الويب تتيح لك استكشاف واجهة CoFFe House وتصفح المحتوى التجريبي. بعض ميزات التطبيق الكاملة تتوفر ضمن إصدارات التطبيق.</p>
+            </details>
+            <details class="faq-item" data-reveal>
+              <summary data-ar="هل أحتاج إلى حساب؟" data-en="Do I need an account?">هل أحتاج إلى حساب؟</summary>
+              <p data-ar="لا. لا يتطلب التطبيق إنشاء حساب. تفضيلاتك مثل المفضلة وتقدم المشاهدة تُحفظ على جهازك." data-en="No. The app does not require an account. Your preferences, such as favorites and watch progress, are stored on your device.">لا. لا يتطلب التطبيق إنشاء حساب. تفضيلاتك مثل المفضلة وتقدم المشاهدة تُحفظ على جهازك.</p>
+            </details>
+            <details class="faq-item" data-reveal>
+              <summary data-ar="ما المنصات المدعومة؟" data-en="Which platforms are supported?">ما المنصات المدعومة؟</summary>
+              <p data-ar="معاينة الويب متاحة الآن. يتم العمل على إصدارات Android وiPhone/iPad وسطح المكتب وAndroid TV، وسيتم الإعلان عنها رسميًا عند جاهزيتها." data-en="The web preview is available now. Android, iPhone/iPad, desktop, and Android TV releases are in progress and will be announced officially when ready.">معاينة الويب متاحة الآن. يتم العمل على إصدارات Android وiPhone/iPad وسطح المكتب وAndroid TV، وسيتم الإعلان عنها رسميًا عند جاهزيتها.</p>
+            </details>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="screens" class="landing-section screens-section">
-      <div class="wrap">
-        <div class="section-head center" data-reveal>
-          <div class="eyebrow" data-ar="داخل التطبيق" data-en="Inside the app">داخل التطبيق</div>
-          <h2 data-ar="نظرة على الواجهة." data-en="A look at the interface.">نظرة على الواجهة.</h2>
-          <p data-ar="شاشات حقيقية من التطبيق بتصميمه الجديد." data-en="Real screens from the app in its refreshed design.">شاشات حقيقية من التطبيق بتصميمه الجديد.</p>
-        </div>
-        <div class="shots">
-          <figure class="shot" data-reveal>
-            <div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/home.jpeg" alt="الشاشة الرئيسية في CoFFe House" data-ar-alt="الشاشة الرئيسية في CoFFe House" data-en-alt="CoFFe House home screen"></div>
-            <figcaption class="shot-caption" data-ar="الرئيسية" data-en="Home">الرئيسية</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/new.jpeg" alt="الجديد والتذكيرات في CoFFe House" data-ar-alt="الجديد والتذكيرات في CoFFe House" data-en-alt="New releases and reminders in CoFFe House"></div>
-            <figcaption class="shot-caption" data-ar="الجديد والتذكيرات" data-en="New & reminders">الجديد والتذكيرات</figcaption>
-          </figure>
-          <figure class="shot" data-reveal>
-            <div class="shot-frame"><img loading="lazy" decoding="async" width="942" height="2048" src="./assets/screenshots/downloads.jpeg" alt="التنزيلات في CoFFe House" data-ar-alt="التنزيلات في CoFFe House" data-en-alt="Downloads in CoFFe House"></div>
-            <figcaption class="shot-caption" data-ar="التنزيلات" data-en="Downloads">التنزيلات</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="platforms" class="landing-section">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow" data-ar="المنصات" data-en="Platforms">المنصات</div>
-          <h2 data-ar="متاح قريبًا على منصاتك المفضلة." data-en="Coming soon to your favorite platforms.">متاح قريبًا على منصاتك المفضلة.</h2>
-          <p data-ar="نعمل على تجهيز الإصدارات الرسمية. معاينة الويب متاحة الآن." data-en="We're preparing the official releases. The web preview is available now.">نعمل على تجهيز الإصدارات الرسمية. معاينة الويب متاحة الآن.</p>
-        </div>
-        <div class="platforms">
-          <article class="card platform-card" data-reveal>
-            <div class="platform-icon" aria-hidden="true">📱</div>
-            <span class="platform-status soon" data-ar="قريبًا" data-en="Coming soon">قريبًا</span>
-            <h3 data-ar="Android" data-en="Android">Android</h3>
-            <p data-ar="تطبيق أندرويد بتجربة كاملة للهواتف والأجهزة اللوحية." data-en="A full Android experience for phones and tablets.">تطبيق أندرويد بتجربة كاملة للهواتف والأجهزة اللوحية.</p>
-            <a class="button" href="./" data-ar="قريبًا" data-en="Coming soon">قريبًا</a>
-          </article>
-          <article class="card platform-card" data-reveal>
-            <div class="platform-icon" aria-hidden="true">🍎</div>
-            <span class="platform-status soon" data-ar="قريبًا" data-en="Coming soon">قريبًا</span>
-            <h3 data-ar="iPhone و iPad" data-en="iPhone & iPad">iPhone و iPad</h3>
-            <p data-ar="نسخة iOS قيد التجهيز بنفس التجربة الفاخرة." data-en="An iOS version is on the way with the same premium experience.">نسخة iOS قيد التجهيز بنفس التجربة الفاخرة.</p>
-            <a class="button" href="./" data-ar="قريبًا" data-en="Coming soon">قريبًا</a>
-          </article>
-          <article class="card platform-card" data-reveal>
-            <div class="platform-icon" aria-hidden="true">🖥️</div>
-            <span class="platform-status live" data-ar="متاح للمعاينة" data-en="Preview available">متاح للمعاينة</span>
-            <h3 data-ar="الويب وسطح المكتب" data-en="Web & Desktop">الويب وسطح المكتب</h3>
-            <p data-ar="جرّب معاينة الويب الآن واستكشف الواجهة." data-en="Try the web preview now and explore the interface.">جرّب معاينة الويب الآن واستكشف الواجهة.</p>
-            <a class="button primary" href="./demo/" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="latest" class="landing-section" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow" data-ar="التحديثات" data-en="Updates">التحديثات</div>
-          <h2 data-ar="آخر أخبار التطبيق." data-en="Latest app news.">آخر أخبار التطبيق.</h2>
-          <p data-ar="تابع الجديد من CoFFe House." data-en="Follow what's new in CoFFe House.">تابع الجديد من CoFFe House.</p>
-        </div>
-        <div class="release-list" data-releases data-reveal></div>
-      </div>
-    </section>
-
-    <section class="landing-section" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</div>
-          <h2 data-ar="أسئلة سريعة." data-en="Quick answers.">أسئلة سريعة.</h2>
-        </div>
-        <div class="faq-list">
-          <details data-reveal>
-            <summary data-ar="هل التطبيق مجاني؟" data-en="Is the app free?">هل التطبيق مجاني؟</summary>
-            <p data-ar="نعم، CoFFe House مجاني ولا يحتاج إنشاء حساب." data-en="Yes, CoFFe House is free and doesn't require an account.">نعم، CoFFe House مجاني ولا يحتاج إنشاء حساب.</p>
-          </details>
-          <details data-reveal>
-            <summary data-ar="ما الذي تتضمنه معاينة الويب؟" data-en="What's included in the web preview?">ما الذي تتضمنه معاينة الويب؟</summary>
-            <p data-ar="معاينة لتصفح الواجهة واكتشاف المحتوى. بعض ميزات التطبيق الكاملة تتوفر في إصدارات التطبيق." data-en="A preview to browse the interface and discover content. Some full app features are available in the app releases.">معاينة لتصفح الواجهة واكتشاف المحتوى. بعض ميزات التطبيق الكاملة تتوفر في إصدارات التطبيق.</p>
-          </details>
-          <details data-reveal>
-            <summary data-ar="متى تتوفر روابط التحميل؟" data-en="When will download links be available?">متى تتوفر روابط التحميل؟</summary>
-            <p data-ar="سيتم الإعلان عن روابط التحميل الرسمية قريبًا عبر الصفحة الرسمية." data-en="Official download links will be announced soon on the official page.">سيتم الإعلان عن روابط التحميل الرسمية قريبًا عبر الصفحة الرسمية.</p>
-          </details>
-          <details data-reveal>
-            <summary data-ar="هل يعمل على التلفاز؟" data-en="Does it work on TV?">هل يعمل على التلفاز؟</summary>
-            <p data-ar="التطبيق مصمم ليدعم تجربة التلفاز مع التحكم بالريموت (D-pad)." data-en="The app is designed to support TV experiences with remote (D-pad) control.">التطبيق مصمم ليدعم تجربة التلفاز مع التحكم بالريموت (D-pad).</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="landing-section" style="padding-top: 0;">
+    <section class="section section-tight-top" aria-label="دعوة للتجربة" data-ar-label="دعوة للتجربة" data-en-label="Call to action">
       <div class="wrap">
         <div class="cta-banner" data-reveal>
           <div>
-            <div class="eyebrow" data-ar="CoFFe House" data-en="CoFFe House">CoFFe House</div>
-            <h2 data-ar="جاهز لتجربة مشاهدة أجمل؟" data-en="Ready for a better watching experience?">جاهز لتجربة مشاهدة أجمل؟</h2>
-            <p data-ar="استكشف الواجهة الآن، وانتظر الإصدارات الرسمية قريبًا." data-en="Explore the interface now, and stay tuned for the official releases.">استكشف الواجهة الآن، وانتظر الإصدارات الرسمية قريبًا.</p>
+            <p class="eyebrow" data-ar="ابدأ الآن" data-en="Get started">ابدأ الآن</p>
+            <h2 data-ar="جاهز لتجربة مشاهدة أفضل؟" data-en="Ready for a better way to watch?">جاهز لتجربة مشاهدة أفضل؟</h2>
+            <p data-ar="استكشف واجهة CoFFe House الآن، وتابع الإصدارات الرسمية القادمة على المنصات المختلفة." data-en="Explore the CoFFe House interface now and stay tuned for upcoming official releases across platforms.">استكشف واجهة CoFFe House الآن، وتابع الإصدارات الرسمية القادمة على المنصات المختلفة.</p>
           </div>
           <div class="cta-actions">
-            <a class="button primary" href="./" data-ar="قريبًا" data-en="Coming soon">قريبًا</a>
-            <a class="button" href="./demo/" data-ar="معاينة الويب" data-en="Web preview">معاينة الويب</a>
+            <a class="btn btn-primary" href="./demo/" data-ar="استكشف معاينة الويب" data-en="Explore Web Preview">استكشف معاينة الويب</a>
+            <a class="btn btn-secondary" href="#features" data-ar="اكتشف المميزات" data-en="Discover Features">اكتشف المميزات</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="./assets/applogo/coffe-house-icon-192.png" alt="">
-        <span>© 2026 CoFFe House · Powered by Hamad <span style="color:#f13e5a" aria-label="love">❤</span></span>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/applogo/coffe-house-icon-192.png" alt="" width="38" height="38">
+            <span>CoFFe <span style="color:var(--crimson)">House</span></span>
+          </div>
+          <p class="footer-desc" data-ar="منصة ترفيه سينمائية تجمع الأفلام والمسلسلات والبث المباشر في تجربة واحدة أنيقة." data-en="A cinematic entertainment platform bringing movies, series, and live TV together in one elegant experience.">منصة ترفيه سينمائية تجمع الأفلام والمسلسلات والبث المباشر في تجربة واحدة أنيقة.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-ar="التنقل" data-en="Navigation">التنقل</h4>
+            <ul>
+              <li><a href="#features" data-ar="المميزات" data-en="Features">المميزات</a></li>
+              <li><a href="#showcase" data-ar="معاينة التطبيق" data-en="App Preview">معاينة التطبيق</a></li>
+              <li><a href="#platforms" data-ar="المنصات" data-en="Platforms">المنصات</a></li>
+              <li><a href="#updates" data-ar="التحديثات" data-en="Updates">التحديثات</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-ar="المنصة" data-en="Platform">المنصة</h4>
+            <ul>
+              <li><a href="./demo/" data-ar="معاينة الويب" data-en="Web Preview">معاينة الويب</a></li>
+              <li><a href="./download/" data-ar="التحميل" data-en="Download">التحميل</a></li>
+              <li><a href="./changelog/" data-ar="سجل التحديثات" data-en="Changelog">سجل التحديثات</a></li>
+              <li><a href="./privacy/" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="./privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
-        <a href="./changelog/" data-ar="التحديثات" data-en="Changelog">التحديثات</a>
-        <a class="social-link social-link--instagram" href="https://instagram.com/3vyz" target="_blank" rel="noopener" aria-label="Instagram: 3vyz">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.25"></rect><circle cx="12" cy="12" r="4.1"></circle><circle class="social-icon-dot" cx="17.7" cy="6.5" r="1"></circle></svg>
-          <span>Instagram</span>
-        </a>
-        <a class="social-link social-link--snapchat" href="https://www.snapchat.com/add/hamandiiii" target="_blank" rel="noopener" aria-label="Snapchat: hamandiiii">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1c-2.5 0-4 1.8-4 4.5 0 .7.1 1.4.2 2.1-.5.3-1 .4-1.6.4-.3 0-.6-.1-.9-.2-.3-.1-.6.1-.6.4 0 .7.4 1.3 1.1 1.6.5.3 1 .4 1.5.4-.6.8-1.3 1.3-2.1 1.6-.4.2-.5.6-.2.9.4.4 1 .5 1.6.5.2 0 .3 0 .5-.1-.2.4-.6.7-1 .9-.3.2-.4.5-.2.8.3.4.9.6 1.5.6.4 0 .8-.1 1.2-.3.5.8 1.3 1.2 2.1 1.2s1.6-.4 2.1-1.2c.4.2.8.3 1.2.3.6 0 1.2-.2 1.5-.6.2-.3.1-.6-.2-.8-.4-.2-.8-.5-1-.9.2 0 .3.1.5.1.6 0 1.2-.1 1.6-.5.3-.3.2-.7-.2-.9-.8-.3-1.5-.8-2.1-1.6.5 0 1-.1 1.5-.4.7-.3 1.1-.9 1.1-1.6 0-.3-.3-.5-.6-.4-.3.1-.6.2-.9.2-.6 0-1.1-.1-1.6-.4.1-.7.2-1.4.2-2.1 0-2.7-1.5-4.5-4-4.5Z"></path></svg>
-          <span>Snapchat</span>
-        </a>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <span>© 2026 CoFFe House</span>
+          <span aria-hidden="true">·</span>
+          <span><span data-ar="صنع بواسطة" data-en="Powered by">صنع بواسطة</span> Hamad <span class="heart" aria-label="love">❤</span></span>
+        </div>
+        <div class="socials">
+          <a class="social-link" href="https://instagram.com/3vyz" target="_blank" rel="noopener noreferrer" aria-label="Instagram: 3vyz">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.25"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.6" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-link snapchat" href="https://www.snapchat.com/add/hamandiiii" target="_blank" rel="noopener noreferrer" aria-label="Snapchat: hamandiiii">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.1c-2.5 0-4 1.8-4 4.5 0 .7.1 1.4.2 2.1-.5.3-1 .4-1.6.4-.3 0-.6-.1-.9-.2-.3-.1-.6.1-.6.4 0 .7.4 1.3 1.1 1.6.5.3 1 .4 1.5.4-.6.8-1.3 1.3-2.1 1.6-.4.2-.5.6-.2.9.4.4 1 .5 1.6.5.2 0 .3 0 .5-.1-.2.4-.6.7-1 .9-.3.2-.4.5-.2.8.3.4.9.6 1.5.6.4 0 .8-.1 1.2-.3.5.8 1.3 1.2 2.1 1.2s1.6-.4 2.1-1.2c.4.2.8.3 1.2.3.6 0 1.2-.2 1.5-.6.2-.3.1-.6-.2-.8-.4-.2-.8-.5-1-.9.2 0 .3.1.5.1.6 0 1.2-.1 1.6-.5.3-.3.2-.7-.2-.9-.8-.3-1.5-.8-2.1-1.6.5 0 1-.1 1.5-.4.7-.3 1.1-.9 1.1-1.6 0-.3-.3-.5-.6-.4-.3.1-.6.2-.9.2-.6 0-1.1-.1-1.6-.4.1-.7.2-1.4.2-2.1 0-2.7-1.5-4.5-4-4.5Z"/></svg>
+            <span>Snapchat</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
+
   <script src="./app.js" defer></script>
 </body>
 </html>

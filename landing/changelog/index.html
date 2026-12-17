@@ -1,17 +1,77 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>التغييرات والإصدارات | CoFFe House</title><meta name="description" content="آخر إصدارات CoFFe House من GitHub Releases.">
-  <link rel="icon" type="image/png" href="/assets/applogo/coffe-house-icon-192.png"><link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سجل التحديثات | CoFFe House</title>
+  <meta name="description" content="آخر تحديثات وإصدارات CoFFe House.">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="canonical" href="https://coffe-house-stream.pages.dev/changelog/">
+  <link rel="icon" type="image/png" href="/assets/applogo/coffe-house-icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <nav class="nav"><div class="wrap nav-inner"><a class="brand" href="/"><img src="/assets/applogo/coffe-house-icon-192.png" alt=""><span>CoFFe House</span></a><div class="nav-links"><a class="button" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a><button class="language-toggle" type="button" data-language-toggle>EN</button></div></div></nav>
-  <main class="page"><div class="wrap prose">
-    <div class="eyebrow" data-ar="سجل الإصدارات" data-en="Release notes">سجل الإصدارات</div><h1 data-ar="وش تغيّر؟" data-en="What’s changed?">وش تغيّر؟</h1>
-    <div data-releases></div>
-  </div></main>
-  <footer><div class="wrap footer-inner"><div>© 2026 CoFFe House</div><div><a href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a> · <a href="/privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a></div></div></footer>
+  <a class="skip-link" href="#main" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header" data-header>
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="CoFFe House">
+        <img src="/assets/applogo/coffe-house-icon-192.png" alt="" width="40" height="40">
+        <span class="brand-wordmark">CoFFe <span>House</span></span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة" data-ar-label="فتح القائمة" data-en-label="Open menu"><span></span><span></span><span></span></button>
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي" data-ar-label="التنقل الرئيسي" data-en-label="Main navigation">
+        <a class="nav-link" href="/#features" data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="/#platforms" data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <a class="nav-link" href="/demo/" data-ar="معاينة الويب" data-en="Web Preview">معاينة الويب</a>
+        <div class="nav-actions">
+          <button class="lang-toggle" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary btn-sm" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-panel" id="mobile-nav" data-mobile-panel>
+      <div class="wrap mobile-panel-inner">
+        <a class="nav-link" href="/#features" data-mobile-link data-ar="المميزات" data-en="Features">المميزات</a>
+        <a class="nav-link" href="/#platforms" data-mobile-link data-ar="المنصات" data-en="Platforms">المنصات</a>
+        <a class="nav-link" href="/demo/" data-mobile-link data-ar="معاينة الويب" data-en="Web Preview">معاينة الويب</a>
+        <div class="mobile-actions">
+          <button class="btn btn-secondary" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+          <a class="btn btn-primary" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <div class="page-hero" data-reveal>
+        <p class="eyebrow" data-ar="سجل التحديثات" data-en="Changelog">سجل التحديثات</p>
+        <h1 data-ar="ما الجديد في CoFFe House؟" data-en="What's new in CoFFe House?">ما الجديد في CoFFe House؟</h1>
+        <p data-ar="آخر الإصدارات والملاحظات من المصدر الرسمي." data-en="Latest releases and notes from the official source.">آخر الإصدارات والملاحظات من المصدر الرسمي.</p>
+      </div>
+      <div class="release-list" data-releases data-reveal aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          <span>© 2026 CoFFe House</span>
+          <span aria-hidden="true">·</span>
+          <span><span data-ar="صنع بواسطة" data-en="Powered by">صنع بواسطة</span> Hamad <span class="heart" aria-label="love">❤</span></span>
+        </div>
+        <div class="socials">
+          <a class="social-link" href="/" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+          <a class="social-link" href="/privacy/" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+        </div>
+      </div>
+    </div>
+  </footer>
   <script src="/app.js" defer></script>
 </body>
 </html>
