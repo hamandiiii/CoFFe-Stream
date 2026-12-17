@@ -1,10 +1,13 @@
 import {
   NavigationContainer,
   DarkTheme,
+  DefaultTheme,
   createNavigationContainerRef,
 } from '@react-navigation/native';
+import { useMemo, useState } from 'react';
+import { View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { SplashScreen } from '@/src/screens/SplashScreen';
+import { IntroOverlay } from '@/src/components/intro/IntroOverlay';
 import { DetailScreen } from '@/src/screens/DetailScreen';
 import { PersonScreen } from '@/src/screens/PersonScreen';
 import { PlayerScreen } from '@/src/screens/PlayerScreen';
@@ -27,6 +30,7 @@ import { FinishedMoviesScreen } from '@/src/screens/FinishedMoviesScreen';
 import { TabNavigator } from './TabNavigator';
 import { TVNavigator } from './TVNavigator';
 import { useWelcomeSettings } from '@/src/hooks/useWelcomeSettings';
+import { usePalette } from '@/src/hooks/usePalette';
 import { isTVLayout } from '@/src/utils/tv';
 import { isTablet } from '@/src/utils/responsive';
 import type { RootStackParamList } from './types';
@@ -42,95 +46,109 @@ const appOrientation = flexibleDevice ? 'default' : 'portrait';
 // The player is always landscape, on every form factor.
 const playerOrientation = 'landscape';
 
-const navTheme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    background: '#040814',
-    card: '#040814',
-    primary: '#F1263C',
-    text: '#FFFFFF',
-    border: '#27334A',
-  },
-};
-
 export const AppNavigator = () => {
   const { mode: welcomeMode, ready: welcomeReady } = useWelcomeSettings();
+  const { colors, mode } = usePalette();
+  const [introDone, setIntroDone] = useState(false);
 
-  // Wait for the persisted choice before mounting the navigator so "No
-  // welcome" never flashes the splash for one frame on a cold start.
-  if (!welcomeReady) return null;
+  // Screens paint their own background; the navigator theme keeps transition
+  // backdrops and the status bar in step with the active palette.
+  const navTheme = useMemo(() => {
+    const base = mode === 'dark' ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      dark: mode === 'dark',
+      colors: {
+        ...base.colors,
+        background: colors.bg,
+        card: colors.bg,
+        primary: colors.brand,
+        text: colors.text,
+        border: colors.hairline,
+        notification: colors.brand,
+      },
+    };
+  }, [colors, mode]);
+
+  // One AsyncStorage read gates the first frame so "No intro" never flashes
+  // the overlay for a moment on a cold start.
+  if (!welcomeReady) {
+    return <View style={{ flex: 1, backgroundColor: '#04060C' }} />;
+  }
 
   return (
-    <NavigationContainer ref={navigationRef} theme={navTheme}>
-      <Stack.Navigator
-        initialRouteName={welcomeMode === 'off' ? 'Main' : 'Splash'}
-        screenOptions={{
-          headerShown: false,
-          animation: 'slide_from_right',
-          orientation: appOrientation,
-        }}
-      >
-        <Stack.Screen
-          name="Splash"
-          component={SplashScreen}
-          options={{ animation: 'fade' }}
-        />
-        <Stack.Screen
-          name="Main"
-          component={isTVLayout ? TVNavigator : TabNavigator}
-          options={{ animation: 'fade' }}
-        />
-        <Stack.Screen
-          name="Detail"
-          component={DetailScreen}
-          options={{ animation: 'slide_from_bottom' }}
-        />
-        <Stack.Screen name="Person" component={PersonScreen} />
-        <Stack.Screen name="ViewMore" component={ViewMoreScreen} />
-        <Stack.Screen name="Category" component={CategoryScreen} />
-        <Stack.Screen
-          name="SubtitleSettings"
-          component={SubtitleSettingsScreen}
-        />
-        <Stack.Screen name="ServerSettings" component={ServerSettingsScreen} />
-        <Stack.Screen
-          name="VideoQualitySettings"
-          component={VideoQualitySettingsScreen}
-        />
-        <Stack.Screen
-          name="VideoAspectSettings"
-          component={VideoAspectSettingsScreen}
-        />
-        <Stack.Screen name="RegionSettings" component={RegionSettingsScreen} />
-        <Stack.Screen name="DnsSettings" component={DnsSettingsScreen} />
-        <Stack.Screen name="ThemeSettings" component={ThemeSettingsScreen} />
-        <Stack.Screen
-          name="WelcomeSettings"
-          component={WelcomeSettingsScreen}
-        />
-        <Stack.Screen
-          name="StorageSettings"
-          component={StorageSettingsScreen}
-        />
-        <Stack.Screen
-          name="PlaybackPerformance"
-          component={PlaybackPerformanceScreen}
-        />
-        <Stack.Screen name="Disclaimer" component={DisclaimerScreen} />
-        <Stack.Screen name="Credits" component={CreditsScreen} />
-        <Stack.Screen name="FinishedMovies" component={FinishedMoviesScreen} />
-        <Stack.Screen
-          name="Player"
-          component={PlayerScreen}
-          options={{ animation: 'fade', orientation: playerOrientation }}
-        />
-        <Stack.Screen
-          name="LivePlayer"
-          component={LivePlayerScreen}
-          options={{ animation: 'fade', orientation: playerOrientation }}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <>
+      <NavigationContainer ref={navigationRef} theme={navTheme}>
+        <Stack.Navigator
+          initialRouteName="Main"
+          screenOptions={{
+            headerShown: false,
+            animation: 'slide_from_right',
+            orientation: appOrientation,
+          }}
+        >
+          <Stack.Screen
+            name="Main"
+            component={isTVLayout ? TVNavigator : TabNavigator}
+            options={{ animation: 'fade' }}
+          />
+          <Stack.Screen
+            name="Detail"
+            component={DetailScreen}
+            options={{ animation: 'slide_from_bottom' }}
+          />
+          <Stack.Screen name="Person" component={PersonScreen} />
+          <Stack.Screen name="ViewMore" component={ViewMoreScreen} />
+          <Stack.Screen name="Category" component={CategoryScreen} />
+          <Stack.Screen
+            name="SubtitleSettings"
+            component={SubtitleSettingsScreen}
+          />
+          <Stack.Screen name="ServerSettings" component={ServerSettingsScreen} />
+          <Stack.Screen
+            name="VideoQualitySettings"
+            component={VideoQualitySettingsScreen}
+          />
+          <Stack.Screen
+            name="VideoAspectSettings"
+            component={VideoAspectSettingsScreen}
+          />
+          <Stack.Screen name="RegionSettings" component={RegionSettingsScreen} />
+          <Stack.Screen name="DnsSettings" component={DnsSettingsScreen} />
+          <Stack.Screen name="ThemeSettings" component={ThemeSettingsScreen} />
+          <Stack.Screen
+            name="WelcomeSettings"
+            component={WelcomeSettingsScreen}
+          />
+          <Stack.Screen
+            name="StorageSettings"
+            component={StorageSettingsScreen}
+          />
+          <Stack.Screen
+            name="PlaybackPerformance"
+            component={PlaybackPerformanceScreen}
+          />
+          <Stack.Screen name="Disclaimer" component={DisclaimerScreen} />
+          <Stack.Screen name="Credits" component={CreditsScreen} />
+          <Stack.Screen name="FinishedMovies" component={FinishedMoviesScreen} />
+          <Stack.Screen
+            name="Player"
+            component={PlayerScreen}
+            options={{ animation: 'fade', orientation: playerOrientation }}
+          />
+          <Stack.Screen
+            name="LivePlayer"
+            component={LivePlayerScreen}
+            options={{ animation: 'fade', orientation: playerOrientation }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+
+      {/* Overlay, not a route: the app is already mounted underneath, so the
+          reveal is a single crossfade instead of a navigation transition. */}
+      {welcomeMode === 'quick' && !introDone ? (
+        <IntroOverlay onFinish={() => setIntroDone(true)} />
+      ) : null}
+    </>
   );
 };

@@ -1,12 +1,13 @@
+import { StyleSheet } from 'react-native';
 import { Globe } from 'lucide-react-native';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Box } from '@/components/ui/box';
-import { HStack } from '@/components/ui/hstack';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { Focusable } from '@/src/components/Focusable';
 import { buildBrowseChips } from '@/src/config/homeFeed';
 import { getRegionName, useCatalogRegion } from '@/src/hooks/useCatalogRegion';
+import { usePalette } from '@/src/hooks/usePalette';
 import type { CategoryQuery } from '@/src/services/categories';
 import type { DeviceKind } from '@/src/utils/responsive';
 import { getHorizontalPadding } from '@/src/utils/responsive';
@@ -23,12 +24,13 @@ export const BrowseChips = ({
   onSelect,
   onRegionPress,
 }: BrowseChipsProps) => {
+  const { colors } = usePalette();
   const padding = getHorizontalPadding(deviceKind);
   const { region } = useCatalogRegion();
   const chips = buildBrowseChips(region);
 
   return (
-    <Box className="mb-4">
+    <Box style={{ marginBottom: 18 }}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -41,24 +43,33 @@ export const BrowseChips = ({
       >
         <Focusable
           onPress={onRegionPress}
-          className="rounded-full border border-white/40 bg-black/35 px-4 py-2 backdrop-blur-sm"
+          accessibilityLabel={`Change region — currently ${getRegionName(region)}`}
+          style={[
+            styles.chip,
+            styles.regionChip,
+            {
+              borderColor: colors.hairlineStrong,
+              backgroundColor: colors.surfaceAlt,
+            },
+          ]}
           focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
         >
-          <HStack space="xs" className="items-center">
-            <Icon as={Globe} size="sm" className="text-primary" />
-            <Text size="sm" className="font-semibold text-foreground">
-              {getRegionName(region)}
-            </Text>
-          </HStack>
+          <Icon as={Globe} size="xs" color={colors.brand} />
+          <Text style={[styles.label, { color: colors.text }]}>
+            {getRegionName(region)}
+          </Text>
         </Focusable>
         {chips.map((chip) => (
           <Focusable
             key={chip.label}
             onPress={() => onSelect(chip.label, chip.query)}
-            className="rounded-full border border-white/20 bg-white/10 px-4 py-2"
+            style={[
+              styles.chip,
+              { borderColor: colors.hairline, backgroundColor: 'transparent' },
+            ]}
             focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
           >
-            <Text size="sm" className="text-foreground">
+            <Text style={[styles.label, { color: colors.textMuted }]}>
               {chip.label}
             </Text>
           </Focusable>
@@ -67,3 +78,24 @@ export const BrowseChips = ({
     </Box>
   );
 };
+
+const styles = StyleSheet.create({
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 999,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+  },
+  regionChip: {
+    paddingLeft: 11,
+  },
+  label: {
+    fontSize: 12.5,
+    lineHeight: 16,
+    letterSpacing: 0.1,
+    fontWeight: '600',
+  },
+});

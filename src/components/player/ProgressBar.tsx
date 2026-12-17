@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
@@ -9,23 +9,33 @@ import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import { formatTime } from '@/src/components/player/useTVRemote';
 
+export interface ProgressChapter {
+  start: number; // seconds
+  title?: string;
+}
+
 interface ProgressBarProps {
   progress: number; // 0..1
   duration: number;
   /** Buffered fraction 0..1 shown behind the played fill. */
   buffered?: number;
+  chapters?: ProgressChapter[];
+  /** Optional thumbnail/preview element shown above the scrub bubble. */
+  renderPreview?: (time: number) => ReactNode;
   onScrub: (value: number) => void;
   onScrubEnd: (value: number) => void;
 }
 
 /**
- * Netflix-style scrubber. Uses absolute pageX + measured bar geometry so
- * seeks land accurately even when the finger is over the filled track/knob.
+ * Scrubber with time preview, buffered range, optional chapter markers and
+ * optional thumbnail preview renderer.
  */
 export const ProgressBar = ({
   progress,
   duration,
   buffered = 0,
+  chapters = [],
+  renderPreview,
   onScrub,
   onScrubEnd,
 }: ProgressBarProps) => {
@@ -113,6 +123,7 @@ export const ProgressBar = ({
     Math.max(0, value * width - 36),
     Math.max(0, width - 72),
   );
+  const previewTime = value * duration;
 
   return (
     <View
@@ -126,16 +137,22 @@ export const ProgressBar = ({
       {dragging && duration > 0 ? (
         <Box
           pointerEvents="none"
-          className="absolute -top-3 z-10 rounded-md bg-card px-2 py-1"
-          style={{ left: previewLeft }}
+          className="absolute -top-16 z-10 items-center"
+          style={{ left: previewLeft, width: 72 }}
         >
-          <Text size="xs" className="text-foreground">
-            {formatTime(value * duration)}
-          </Text>
+          {renderPreview ? (
+            <Box className="mb-1 overflow-hidden rounded-md border border-outline-700 bg-background/95">
+              {renderPreview(previewTime)}
+            </Box>
+          ) : null}
+          <Box className="rounded-md bg-card px-2 py-1">
+            <Text size="xs" className="text-foreground">
+              {formatTime(previewTime)}
+            </Text>
+          </Box>
         </Box>
       ) : null}
       <Box className="h-1 w-full rounded-full bg-muted-foreground/40">
-        {/* Netflix-style layering: base track (above) -> buffered -> played -> knob. */}
         <Box
           className="absolute h-1 rounded-full bg-muted-foreground/60"
           style={{ width: bufferedValue * width }}
@@ -146,6 +163,18 @@ export const ProgressBar = ({
           style={{ width: value * width }}
           pointerEvents="none"
         />
+        {chapters.map((c, idx) => {
+          if (!duration || c.start <= 0 || c.start >= duration) return null;
+          const left = (c.start / duration) * width;
+          return (
+            <Box
+              key={`${c.start}-${idx}`}
+              pointerEvents="none"
+              className="absolute top-0 h-1 w-[2px] bg-background/80"
+              style={{ left: Math.max(0, left - 1) }}
+            />
+          );
+        })}
         <Box
           className="absolute h-3.5 w-3.5 rounded-full bg-primary"
           style={{ left: Math.max(0, value * width - 7), top: -5 }}

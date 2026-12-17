@@ -23,8 +23,10 @@ import {
 } from '@/src/config/categoriesCatalog';
 import { useCatalogRegion } from '@/src/hooks/useCatalogRegion';
 import { useDeviceKind } from '@/src/hooks/useDeviceKind';
+import { usePalette } from '@/src/hooks/usePalette';
 import type { RootStackParamList, RootStackScreenProps } from '@/src/navigation/types';
 import { fetchCategoryPage } from '@/src/services/categories';
+import { withAlpha } from '@/src/theme/tokens';
 import { getReleaseDate, type MediaItem } from '@/src/types';
 import { getHorizontalPadding } from '@/src/utils/responsive';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
@@ -49,6 +51,7 @@ export const CategoryScreen = ({
   const { width } = useWindowDimensions();
   const deviceKind = useDeviceKind();
   const { region } = useCatalogRegion();
+  const { colors } = usePalette();
 
   const category = useMemo(() => getCategoryById(categoryId), [categoryId]);
   const rows = useMemo(() => {
@@ -100,7 +103,11 @@ export const CategoryScreen = ({
   return (
     <Box className="flex-1 bg-background">
       <LinearGradient
-        colors={['#2A1A12', '#120C08', '#0C0907']}
+        colors={[
+          withAlpha(colors.brand, 0.16),
+          colors.surface,
+          colors.bg,
+        ]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ paddingTop: insets.top }}
@@ -115,7 +122,7 @@ export const CategoryScreen = ({
             <Icon as={ArrowLeft} size="lg" className="text-foreground" />
           </Focusable>
           <LinearGradient
-            colors={['#D32F2F', '#7A1414']}
+            colors={[colors.brand, colors.brandPress]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{
@@ -126,7 +133,7 @@ export const CategoryScreen = ({
               borderRadius: 16,
             }}
           >
-            <Icon as={Coffee} size="sm" className="text-primary-foreground" />
+            <Icon as={Coffee} size="sm" color={colors.brandContrast} />
           </LinearGradient>
           <VStack className="flex-1">
             <Text size="2xs" bold className="text-primary">

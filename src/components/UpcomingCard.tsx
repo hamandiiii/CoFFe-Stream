@@ -10,6 +10,7 @@ import { Image } from '@/components/ui/image';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { Focusable } from '@/src/components/Focusable';
+import { usePalette } from '@/src/hooks/usePalette';
 import {
   isReleaseReminderEnabled,
   reminderKeyFor,
@@ -85,6 +86,7 @@ const UpcomingCardBase = ({
   onPress,
   showReminder = true,
 }: UpcomingCardProps) => {
+  const { colors } = usePalette();
   const iso = getReleaseDate(item);
   const date = dateParts(iso);
   const key = reminderKeyFor(item);
@@ -140,7 +142,7 @@ const UpcomingCardBase = ({
     >
       <HStack className="items-stretch">
         <LinearGradient
-          colors={['#D32F2F', '#7A1414']}
+          colors={[colors.brand, colors.brandPress]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={{

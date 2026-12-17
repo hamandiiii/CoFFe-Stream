@@ -8,7 +8,6 @@ import type {
 import type { MediaItem } from '@/src/types';
 
 export type RootStackParamList = {
-  Splash: undefined;
   Main: undefined;
   Detail: { item: MediaItem };
   Person: {

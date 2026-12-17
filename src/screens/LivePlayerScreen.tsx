@@ -22,6 +22,7 @@ import { LivePlayerChannelDrawer } from '@/src/components/player/LivePlayerChann
 import { useControlsVisibility } from '@/src/components/player/useControlsVisibility';
 import { useTVRemote } from '@/src/components/player/useTVRemote';
 import { useDevicePlaybackLevels } from '@/src/hooks/useDevicePlaybackLevels';
+import { usePalette } from '@/src/hooks/usePalette';
 import {
   DaddyLiveService,
   friendlyLiveTvError,
@@ -42,6 +43,7 @@ export const LivePlayerScreen = ({
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
   useKeepAwake('flick-live-player');
+  const { colors } = usePalette();
 
   const [channel, setChannel] = useState<LiveChannel>(initialChannel);
   const [stream, setStream] = useState<LiveStream | null>(null);
@@ -182,7 +184,7 @@ export const LivePlayerScreen = ({
 
       {loading ? (
         <Center style={StyleSheet.absoluteFill} className="bg-black">
-          <Spinner size="large" color="#D32F2F" />
+          <Spinner size="large" color={colors.brand} />
           <Text className="mt-4 text-muted-foreground">
             Tuning {channel.name}…
           </Text>

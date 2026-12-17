@@ -213,6 +213,9 @@ export const PlayerCore = ({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [episodesOpen, setEpisodesOpen] = useState(false);
   const [pipActive, setPipActive] = useState(false);
+  const [locked, setLocked] = useState(false);
+  const [tempSpeedActive, setTempSpeedActive] = useState(false);
+  const longPressRateRef = useRef<PlaybackSpeed | null>(null);
   // Starting speed comes from this title's saved preference. Changes made
   // during playback update both this state and the persisted per-title store.
   const [playbackRate, setPlaybackRate] = useState<PlaybackSpeed>(1);
@@ -269,6 +272,21 @@ export const PlayerCore = ({
     },
     [preferences, preferenceSubject],
   );
+
+  const handleLongPressSpeedStart = useCallback(() => {
+    if (longPressRateRef.current == null) {
+      longPressRateRef.current = playbackRate;
+    }
+    setPlaybackRate(2 as PlaybackSpeed);
+    setTempSpeedActive(true);
+  }, [playbackRate]);
+
+  const handleLongPressSpeedEnd = useCallback(() => {
+    const restore = longPressRateRef.current;
+    longPressRateRef.current = null;
+    if (restore != null) setPlaybackRate(restore);
+    setTempSpeedActive(false);
+  }, []);
 
   const [audioTracks, setAudioTracks] = useState<AudioTrack[]>([]);
   const [selectedAudioIndex, setSelectedAudioIndex] = useState<number | null>(
@@ -1264,10 +1282,15 @@ export const PlayerCore = ({
               brightness != null ? handleBrightnessChange : undefined
             }
             onEnterPip={pipSupported ? enterPip : undefined}
+            locked={locked}
+            onToggleLock={() => {
+              setLocked((v) => !v);
+              show();
+            }}
           />
         ) : overlayOpen ? null : (
           <PlayerGestureLayer
-            enabled={!isTVLayout}
+            enabled={!isTVLayout && !locked}
             volume={volume}
             brightness={brightness}
             currentTime={currentTime}
@@ -1277,9 +1300,20 @@ export const PlayerCore = ({
               brightness != null ? handleBrightnessChange : undefined
             }
             onSeekTo={seekToPosition}
+            onSeekBy={seekBy}
             onTap={show}
+            onLongPressStart={handleLongPressSpeedStart}
+            onLongPressEnd={handleLongPressSpeedEnd}
           />
         ))}
+
+      {tempSpeedActive ? (
+        <Box pointerEvents="none" className="absolute left-0 right-0 top-10 items-center">
+          <Box className="rounded-full bg-background/85 px-4 py-2">
+            <Text className="text-foreground" bold>2x speed</Text>
+          </Box>
+        </Box>
+      ) : null}
 
       <PlayerSettingsDrawer
         visible={settingsOpen}

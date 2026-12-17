@@ -82,6 +82,7 @@ import { Focusable } from '@/src/components/Focusable';
 import { useDetailData, useSeasonEpisodes } from '@/src/hooks/useDetailData';
 import { useMyList } from '@/src/hooks/useMyList';
 import { useDeviceKind } from '@/src/hooks/useDeviceKind';
+import { usePalette } from '@/src/hooks/usePalette';
 import { TMDBService } from '@/src/services/TMDBService';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 import { DetailScreenTV } from '@/src/components/tv/DetailScreenTV';
@@ -107,6 +108,7 @@ export const DetailScreen = ({
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const deviceKind = useDeviceKind();
+  const { colors } = usePalette();
   const movie = isMovie(item);
 
   const {
@@ -1132,7 +1134,7 @@ export const DetailScreen = ({
               )}
               {similarLoadingMore && (
                 <Center className="py-4">
-                  <Spinner color="#D32F2F" />
+                  <Spinner color={colors.brand} />
                 </Center>
               )}
             </VStack>
@@ -1270,6 +1272,7 @@ export const MovieDownloadButton = ({
   onPlayLocal: () => void;
   onDelete: () => void;
 }) => {
+  const { colors } = usePalette();
   // Idle — no job at all.
   if (!status) {
     return (
@@ -1280,7 +1283,7 @@ export const MovieDownloadButton = ({
         onPress={onDownload}
       >
         {resolving ? (
-          <ButtonSpinner color="#D32F2F" />
+          <ButtonSpinner color={colors.brand} />
         ) : (
           <ButtonIcon as={Download} className="text-secondary-foreground" />
         )}
@@ -1294,7 +1297,7 @@ export const MovieDownloadButton = ({
   if (status === 'resolving' || status === 'queued') {
     return (
       <Button size="lg" className="w-full bg-secondary" isDisabled>
-        <ButtonSpinner color="#D32F2F" />
+        <ButtonSpinner color={colors.brand} />
         <ButtonText className="text-secondary-foreground">
           Preparing download…
         </ButtonText>
@@ -1356,7 +1359,7 @@ export const MovieDownloadButton = ({
       />
       <HStack space="sm" className="w-full items-center justify-center px-8">
         {isDownloading ? (
-          <ButtonSpinner color="#D32F2F" />
+          <ButtonSpinner color={colors.brand} />
         ) : (
           <ButtonIcon as={RefreshCw} className="text-secondary-foreground" />
         )}

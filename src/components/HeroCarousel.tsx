@@ -8,6 +8,7 @@ import {
 import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { HeroBanner } from '@/src/components/HeroBanner';
+import { usePalette } from '@/src/hooks/usePalette';
 import type { MediaItem } from '@/src/types';
 import type { DeviceKind } from '@/src/utils/responsive';
 
@@ -59,6 +60,7 @@ export const HeroCarousel = ({
   getComingSoonLabel,
   renderBanner,
 }: HeroCarouselProps) => {
+  const { colors } = usePalette();
   const listRef = useRef<FlatList<MediaItem>>(null);
   const [index, setIndex] = useState(0);
   const indexRef = useRef(0);
@@ -139,19 +141,32 @@ export const HeroCarousel = ({
       {items.length > 1 && (
         <HStack
           space="sm"
-          className="absolute bottom-3 left-0 right-0 items-center justify-center"
+          style={{
+            position: 'absolute',
+            bottom: 14,
+            left: 0,
+            right: 0,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
           pointerEvents="none"
         >
-          {items.map((item, i) => (
-            <Box
-              key={`dot-${item.id}-${i}`}
-              className={
-                i === index
-                  ? 'h-1.5 w-4 rounded-full bg-primary'
-                  : 'h-1.5 w-1.5 rounded-full bg-muted-foreground/60'
-              }
-            />
-          ))}
+          {items.map((item, i) => {
+            const active = i === index;
+            return (
+              <Box
+                key={`dot-${item.id}-${i}`}
+                style={{
+                  height: 4,
+                  width: active ? 22 : 6,
+                  borderRadius: 2,
+                  backgroundColor: active
+                    ? colors.brand
+                    : 'rgba(255,255,255,0.42)',
+                }}
+              />
+            );
+          })}
         </HStack>
       )}
     </Box>

@@ -19,6 +19,7 @@ import {
   useDnsSettings,
   type DnsPreset,
 } from '@/src/hooks/useDnsSettings';
+import { usePalette } from '@/src/hooks/usePalette';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 
 interface ProbeResult {
@@ -29,6 +30,7 @@ interface ProbeResult {
 export const DnsSettingsScreen = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
+  const { colors } = usePalette();
   const { preset, setPreset, fallbackEnabled, setFallbackEnabled } =
     useDnsSettings();
 
@@ -140,8 +142,8 @@ export const DnsSettingsScreen = () => {
             <Switch
               value={fallbackEnabled}
               onValueChange={setFallbackEnabled}
-              trackColor={{ true: '#D32F2F', false: '#2E2E2E' }}
-              thumbColor="#FFFFFF"
+              trackColor={{ true: colors.brand, false: colors.surfaceHigh }}
+              thumbColor={colors.brandContrast}
             />
           </HStack>
 

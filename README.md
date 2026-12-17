@@ -31,6 +31,8 @@ CoFFe House is a warm, simple way to discover movies and series, keep favorites 
 - Live TV guide, favorites, and history with alphabetized channels and per-channel hide/restore controls.
 - Subtitles, playback quality, aspect ratio, themes, RTL, PiP, and resume support.
 - Touch-player swipe controls for volume, brightness (Android/iOS), and seeking, with a timestamp preview while scrubbing. TV remotes keep D-pad controls.
+- Player controls: lock screen, double-tap left/right seek, long-press 2x temporary speed, playback speed/subtitles/quality/audio/aspect settings, PiP, and episode drawer.
+- Player stack: Android/iOS use the native `react-native-video` player; Windows desktop (Electron/web bundle) uses the built-in HLS.js web player with the same in-app controls/overlay. Progress bar supports chapter markers and thumbnail-preview hooks when metadata is available.
 - Windows desktop playback with compatibility recovery and selectable storage.
 
 ## Screenshots

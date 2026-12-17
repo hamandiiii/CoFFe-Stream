@@ -29,6 +29,7 @@ import {
 } from '@/src/components/player/WebViewScraper';
 import { useServers } from '@/src/hooks/useServers';
 import { useDownloads } from '@/src/hooks/useDownloads';
+import { usePalette } from '@/src/hooks/usePalette';
 import { usePlayerDebugSettings } from '@/src/hooks/usePlayerDebugSettings';
 import { TMDBService } from '@/src/services/TMDBService';
 import { forceLandscape, restoreOrientation } from '@/src/utils/orientation';
@@ -78,6 +79,7 @@ export const PlayerScreen = ({
   useKeepAwake('flick-player');
 
   const { servers, activeServer, setActive } = useServers();
+  const { colors } = usePalette();
   const {
     jobs,
     getJob,
@@ -714,7 +716,7 @@ export const PlayerScreen = ({
         </Center>
       ) : (
         <Center style={StyleSheet.absoluteFill} className="bg-black">
-          <Spinner size="large" color="#D32F2F" />
+          <Spinner size="large" color={colors.brand} />
           <Text className="mt-4 text-muted-foreground">
             {tryingStreamflixSource
               ? `Trying ${tryingStreamflixSource.name}…`

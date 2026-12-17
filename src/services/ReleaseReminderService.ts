@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { getReleaseDate, getTitle, type MediaItem } from '@/src/types';
+import { getThemeTokens } from '@/src/theme/tokens';
 
 /**
  * Device-local release calendar.
@@ -141,7 +142,7 @@ export const bootstrapReleaseReminders = async (): Promise<boolean> => {
             name: 'Release reminders',
             description: 'Local alerts for movie and series release dates.',
             importance: Notifications.AndroidImportance.HIGH,
-            lightColor: '#D32F2F',
+            lightColor: getThemeTokens('dark', 'classic').colors.brand,
             enableVibrate: true,
             sound: 'default',
           },

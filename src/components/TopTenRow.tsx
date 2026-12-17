@@ -1,14 +1,9 @@
 import { memo } from 'react';
 import { FlatList } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronRight } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
-import { HStack } from '@/components/ui/hstack';
-import { Heading } from '@/components/ui/heading';
-import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { ContentCard } from '@/src/components/ContentCard';
-import { Focusable } from '@/src/components/Focusable';
+import { SectionHeader } from '@/src/components/SectionHeader';
 import type { MediaItem } from '@/src/types';
 import type { DeviceKind } from '@/src/utils/responsive';
 import {
@@ -16,10 +11,10 @@ import {
   getTopTenCardWidth,
   POSTER_ASPECT_RATIO,
 } from '@/src/utils/responsive';
-import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 
 interface TopTenRowProps {
   title: string;
+  subtitle?: string;
   data: MediaItem[];
   deviceKind: DeviceKind;
   screenWidth: number;
@@ -152,6 +147,7 @@ const RankedPoster = ({
 
 export const TopTenRow = memo(function TopTenRow({
   title,
+  subtitle,
   data,
   deviceKind,
   screenWidth,
@@ -166,37 +162,14 @@ export const TopTenRow = memo(function TopTenRow({
   const ranked = data.slice(0, 10);
 
   return (
-    <Box className={isTv ? 'mb-10' : 'mb-6'}>
-      <HStack
-        className="mb-3 items-center justify-between"
-        style={{ paddingHorizontal: padding }}
-      >
-        <HStack space="sm" className="items-center">
-          <LinearGradient
-            colors={['#D32F2F', '#7A1414']}
-            style={{ width: 4, height: 24, borderRadius: 999 }}
-          />
-          <Heading size={isTv ? '2xl' : 'lg'} className="text-foreground">
-            {title}
-          </Heading>
-        </HStack>
-        {onViewMore ? (
-          <Focusable
-            onPress={onViewMore}
-            className="flex-row items-center gap-1 rounded-md"
-            focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
-          >
-            <Text size="sm" className="text-muted-foreground">
-              View More
-            </Text>
-            <Icon
-              as={ChevronRight}
-              size="sm"
-              className="text-muted-foreground"
-            />
-          </Focusable>
-        ) : null}
-      </HStack>
+    <Box className={isTv ? 'mb-10' : 'mb-7'}>
+      <SectionHeader
+        title={title}
+        subtitle={subtitle}
+        deviceKind={deviceKind}
+        paddingHorizontal={padding}
+        onAction={onViewMore}
+      />
       <FlatList
         horizontal
         data={ranked}

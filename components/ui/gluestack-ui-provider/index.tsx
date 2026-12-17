@@ -20,12 +20,18 @@ export function GluestackUIProvider({
     Appearance.setColorScheme(mode as ColorSchemeName);
   }, [mode]);
 
-  // NativeWind web uses the `.coffee` class on :root to switch palettes.
-  // On native we approximate by overriding the View's className via the
-  // style prop is not enough; instead we rely on the provider's mode and
-  // keep palette as a passthrough for consumers that read it. The CSS
-  // variables above are the source of truth on web.
-  const className = palette === 'coffee' ? 'coffee' : undefined;
+  // NativeWind/`react-native-css` resolves CSS variables per element, and
+  // only `:root` lives on <html> — which native doesn't have and which the
+  // provider div doesn't own. Emitting the palette + forced-mode classes here
+  // means the token overrides in global.css (`.coffee`, `.dark`, `.light`)
+  // actually reach every descendant on native AND web.
+  const className =
+    [
+      palette === 'coffee' ? 'coffee' : '',
+      mode === 'system' ? '' : mode,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
 
   return (
     <View

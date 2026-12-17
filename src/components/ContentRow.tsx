@@ -1,15 +1,11 @@
 import { useState } from 'react';
 import { FlatList } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronRight } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
-import { HStack } from '@/components/ui/hstack';
-import { Heading } from '@/components/ui/heading';
-import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { ContentCard } from '@/src/components/ContentCard';
 import { ConfirmDialog } from '@/src/components/ConfirmDialog';
 import { Focusable } from '@/src/components/Focusable';
+import { SectionHeader } from '@/src/components/SectionHeader';
 import { getTitle, type MediaItem } from '@/src/types';
 import type { DeviceKind } from '@/src/utils/responsive';
 import { getCardWidth, getHorizontalPadding } from '@/src/utils/responsive';
@@ -17,6 +13,8 @@ import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 
 interface ContentRowProps {
   title: string;
+  /** Optional whisper under the title, e.g. "Pick up where you left off". */
+  subtitle?: string;
   data: MediaItem[];
   deviceKind: DeviceKind;
   screenWidth: number;
@@ -44,6 +42,7 @@ interface ContentRowProps {
 
 export const ContentRow = ({
   title,
+  subtitle,
   data,
   deviceKind,
   screenWidth,
@@ -66,23 +65,16 @@ export const ContentRow = ({
   const isTv = deviceKind === 'tv';
 
   return (
-    <Box className={isTv ? 'mb-10' : 'mb-6'}>
+    <Box className={isTv ? 'mb-10' : 'mb-7'}>
       {title ? (
-        <HStack
-          className="mb-3 items-center justify-between"
-          style={{ paddingHorizontal: padding }}
-        >
-          <HStack space="sm" className="items-center">
-            <LinearGradient
-              colors={['#D32F2F', '#7A1414']}
-              style={{ width: 4, height: 24, borderRadius: 999 }}
-            />
-            <Heading size={isTv ? '2xl' : 'lg'} className="text-foreground">
-              {title}
-            </Heading>
-          </HStack>
-          <HStack space="sm" className="items-center">
-            {selectionEnabled ? (
+        <SectionHeader
+          title={title}
+          subtitle={subtitle}
+          deviceKind={deviceKind}
+          paddingHorizontal={padding}
+          onAction={onViewMore}
+          right={
+            selectionEnabled ? (
               <Focusable
                 onPress={onExitSelection}
                 className="rounded-full bg-primary/20 px-3 py-1"
@@ -92,25 +84,9 @@ export const ContentRow = ({
                   Done
                 </Text>
               </Focusable>
-            ) : null}
-            {onViewMore && !selectionEnabled ? (
-              <Focusable
-                onPress={onViewMore}
-                className="flex-row items-center gap-1 rounded-md"
-                focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
-              >
-                <Text size="sm" className="text-muted-foreground">
-                  View More
-                </Text>
-                <Icon
-                  as={ChevronRight}
-                  size="sm"
-                  className="text-muted-foreground"
-                />
-              </Focusable>
-            ) : null}
-          </HStack>
-        </HStack>
+            ) : undefined
+          }
+        />
       ) : null}
       <FlatList
         horizontal
@@ -139,7 +115,6 @@ export const ContentRow = ({
           />
         )}
       />
-
       <ConfirmDialog
         visible={pendingDelete != null}
         title={confirmTitle}

@@ -20,6 +20,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Pressable } from '@/components/ui/pressable';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Focusable } from '@/src/components/Focusable';
+import { usePalette } from '@/src/hooks/usePalette';
 import { TMDBService } from '@/src/services/TMDBService';
 import { getComingSoon } from '@/src/utils/comingSoon';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
@@ -55,6 +56,7 @@ export const SeasonEpisodePicker = ({
   downloadStatusFor,
 }: SeasonEpisodePickerProps) => {
   const [open, setOpen] = useState(false);
+  const { colors } = usePalette();
 
   const selected = useMemo(
     () => seasons.find((s) => s.season_number === selectedSeason),
@@ -142,7 +144,7 @@ export const SeasonEpisodePicker = ({
 
       {loadingEpisodes ? (
         <Center className="py-10">
-          <Spinner color="#D32F2F" />
+          <Spinner color={colors.brand} />
         </Center>
       ) : (
         <VStack space="lg">
@@ -233,6 +235,7 @@ const EpisodeDownloadButton = ({
   onPress: () => void;
 }) => {
   const status = state?.status ?? 'idle';
+  const { colors } = usePalette();
   const pct =
     state?.progress != null ? Math.round(state.progress * 100) : undefined;
 
@@ -241,9 +244,9 @@ const EpisodeDownloadButton = ({
   if (status === 'idle') {
     iconEl = <Icon as={Download} className="text-foreground" />;
   } else if (status === 'queued' || status === 'resolving') {
-    iconEl = <Spinner size="small" color="#D32F2F" />;
+    iconEl = <Spinner size="small" color={colors.brand} />;
   } else if (status === 'downloading') {
-    iconEl = <Spinner size="small" color="#D32F2F" />;
+    iconEl = <Spinner size="small" color={colors.brand} />;
   } else if (status === 'paused') {
     iconEl = <Icon as={Pause} className="text-muted-foreground" />;
     tint = 'text-muted-foreground';

@@ -31,6 +31,7 @@ import {
   type PlaybackServer,
 } from '@/src/hooks/useServers';
 import { previewEmbedUrl } from '@/src/utils/streamUrl';
+import { usePalette } from '@/src/hooks/usePalette';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 
 // A well-known, always-available TMDB movie used purely as a probe when
@@ -82,6 +83,7 @@ export const ServerFormModal = ({
   const toast = useToast();
   const isEditing = server != null;
 
+  const { colors } = usePalette();
   const [name, setName] = useState('');
   const [url, setUrl] = useState('');
   const [movieUrlPattern, setMovieUrlPattern] = useState('');
@@ -431,7 +433,7 @@ export const ServerFormModal = ({
                   >
                     {testing ? (
                       <>
-                        <Spinner size="small" color="#D32F2F" />
+                        <Spinner size="small" color={colors.brand} />
                         <ButtonText className="text-foreground">
                           Cancel
                         </ButtonText>

@@ -22,6 +22,7 @@ import { Focusable } from '@/src/components/Focusable';
 import { ConfirmDialog } from '@/src/components/ConfirmDialog';
 import { EmptyState } from '@/src/components/EmptyState';
 import { useDesktopStorage } from '@/src/hooks/useDesktopStorage';
+import { usePalette } from '@/src/hooks/usePalette';
 import { formatBytes } from '@/src/services/DownloadService';
 import type { DesktopCompatCleanupResult } from '@/src/types/desktop';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
@@ -33,6 +34,7 @@ import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 export const StorageSettingsScreen = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
+  const { colors } = usePalette();
   const {
     isDesktop,
     info,
@@ -248,8 +250,8 @@ export const StorageSettingsScreen = () => {
                 <Switch
                   value={closeToTray}
                   onValueChange={(value) => void setCloseToTray(value)}
-                  trackColor={{ true: '#D32F2F', false: '#2E2E2E' }}
-                  thumbColor="#FFFFFF"
+                  trackColor={{ true: colors.brand, false: colors.surfaceHigh }}
+                  thumbColor={colors.brandContrast}
                 />
               </HStack>
             </VStack>

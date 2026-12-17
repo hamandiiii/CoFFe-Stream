@@ -27,6 +27,7 @@ import { Focusable } from '@/src/components/Focusable';
 import { ConfirmDialog } from '@/src/components/ConfirmDialog';
 import { EmptyState } from '@/src/components/EmptyState';
 import { useDownloads } from '@/src/hooks/useDownloads';
+import { usePalette } from '@/src/hooks/usePalette';
 import { formatBytes, type DownloadJob } from '@/src/services/DownloadService';
 import { TMDBService } from '@/src/services/TMDBService';
 import { getTitle, type MediaItem } from '@/src/types';
@@ -309,6 +310,7 @@ const DownloadGroupCard = ({
   onPlay: (job: DownloadJob) => void;
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const { colors } = usePalette();
   const poster = TMDBService.getImageUrl(entry.item.poster_path, 'w300');
   const totalBytes = entry.episodes.reduce(
     (sum, ep) => sum + (ep.bytesWritten || 0),
@@ -389,6 +391,7 @@ const EpisodeRow = ({
   onDelete: () => void;
   onPlay: () => void;
 }) => {
+  const { colors } = usePalette();
   const progress =
     job.totalSegments > 0
       ? (job.completedSegments / job.totalSegments) * 100
@@ -441,7 +444,7 @@ const EpisodeRow = ({
             <Icon as={Play} className="text-primary-foreground" />
           </Focusable>
         ) : job.status === 'downloading' || job.status === 'resolving' || job.status === 'queued' ? (
-          <Spinner size="small" color="#D32F2F" />
+          <Spinner size="small" color={colors.brand} />
         ) : job.status === 'failed' ? (
           <Icon as={AlertCircle} className="text-primary" />
         ) : (
@@ -483,6 +486,7 @@ const DownloadRow = ({
   onDelete: () => void;
   onPlay: () => void;
 }) => {
+  const { colors } = usePalette();
   const poster = TMDBService.getImageUrl(job.item.poster_path, 'w300');
   const progress =
     job.totalSegments > 0
@@ -543,7 +547,7 @@ const DownloadRow = ({
               <Icon as={Play} className="text-primary-foreground" />
             </Focusable>
           ) : job.status === 'downloading' || job.status === 'resolving' || job.status === 'queued' ? (
-            <Spinner size="small" color="#D32F2F" />
+            <Spinner size="small" color={colors.brand} />
           ) : job.status === 'failed' ? (
             <Icon as={AlertCircle} className="text-primary" />
           ) : (

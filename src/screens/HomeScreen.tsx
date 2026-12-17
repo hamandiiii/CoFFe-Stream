@@ -24,6 +24,7 @@ import { useHomeData } from '@/src/hooks/useHomeData';
 import { useMyList } from '@/src/hooks/useMyList';
 import { useContinueWatching } from '@/src/hooks/useContinueWatching';
 import { useDeviceKind } from '@/src/hooks/useDeviceKind';
+import { usePalette } from '@/src/hooks/usePalette';
 import type {
   BrowseScope,
   CategoryDefinition,
@@ -54,6 +55,7 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const deviceKind = useDeviceKind();
+  const { colors } = usePalette();
   const { hero, rows, loading, error, refreshing, refresh, prefetch } =
     useHomeData();
   const { items: myList, isInList, toggle } = useMyList();
@@ -66,9 +68,10 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
   const [cwSelecting, setCwSelecting] = useState(false);
   const [myListSelecting, setMyListSelecting] = useState(false);
 
-  // Normally Splash warms the first home wave. When the welcome image is
-  // disabled the app starts on Main instead, so Home must warm it itself.
-  // `prefetch` is idempotent and no-ops when Splash already did the work.
+  // Normally the boot intro warms the first home wave. When the welcome
+  // intro is disabled the app starts on Main directly, so Home must warm it
+  // itself. `prefetch` is idempotent and no-ops when the intro already did
+  // the work.
   useEffect(() => {
     void prefetch();
   }, [prefetch]);
@@ -138,9 +141,15 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
   const isLandscape = width > height;
   // Portrait keeps the original tall cinematic hero; landscape (tablets, and
   // free-rotating devices) caps it against width so the hero can't swallow
-  // the whole viewport and push every row below the fold.
+  // the whole viewport and push every row below the fold. Desktop windows are
+  // wide enough that even 0.52×width is taller than a screen, so it gets a
+  // hard cap that keeps the first shelf visible without scrolling.
+  const isDesktop = deviceKind === 'desktop';
+  const landscapeHero = Math.min(height * 0.78, width * 0.52);
   const heroHeight = isLandscape
-    ? Math.min(height * 0.78, width * 0.52)
+    ? isDesktop
+      ? Math.min(landscapeHero, 620)
+      : landscapeHero
     : height * 0.6;
   const continueItems = continueWatching.map((e) => e.item);
   const findContinueEntry = (item: MediaItem) =>
@@ -222,7 +231,9 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor="#D32F2F"
+            tintColor={colors.brand}
+            colors={[colors.brand]}
+            progressBackgroundColor={colors.surface}
           />
         }
       >
@@ -240,20 +251,13 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
           />
         </Box>
 
-        <Box className="mt-4">
-          <BrowseChips
-            deviceKind={deviceKind}
-            onSelect={(title, query) =>
-              navigation.navigate('ViewMore', { title, query })
-            }
-            onRegionPress={() => navigation.navigate('RegionSettings')}
-          />
-
-          <GenreGrid deviceKind={deviceKind} onSelect={openCategory} />
-
+        {/* Order matters: what the viewer was already watching comes before
+            anything that is merely browsable. */}
+        <Box style={{ marginTop: 20 }}>
           {continueItems.length > 0 && (
             <ContentRow
               title="Continue Watching"
+              subtitle="Pick up where you left off"
               data={continueItems}
               deviceKind={deviceKind}
               screenWidth={width}
@@ -271,6 +275,7 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
           {myList.length > 0 && (
             <ContentRow
               title="My List"
+              subtitle="Saved for later"
               data={myList}
               deviceKind={deviceKind}
               screenWidth={width}
@@ -282,6 +287,16 @@ export const HomeScreen = ({ sidebarRef }: HomeScreenProps = {}) => {
               confirmTitle="Remove from My List?"
             />
           )}
+
+          <BrowseChips
+            deviceKind={deviceKind}
+            onSelect={(title, query) =>
+              navigation.navigate('ViewMore', { title, query })
+            }
+            onRegionPress={() => navigation.navigate('RegionSettings')}
+          />
+
+          <GenreGrid deviceKind={deviceKind} onSelect={openCategory} />
 
           {visibleRows.map((row) => (
             <CatalogRow

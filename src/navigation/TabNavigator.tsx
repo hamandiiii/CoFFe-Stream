@@ -1,9 +1,5 @@
-import { StyleSheet } from 'react-native';
-import { BlurView } from 'expo-blur';
 import {
-  BottomTabBar,
   createBottomTabNavigator,
-  type BottomTabBarProps,
 } from '@react-navigation/bottom-tabs';
 import {
   Download as DownloadIcon,
@@ -19,6 +15,7 @@ import { NewScreen } from '@/src/screens/NewScreen';
 import { SettingsScreen } from '@/src/screens/SettingsScreen';
 import { DownloadsScreen } from '@/src/screens/DownloadsScreen';
 import { LiveTvScreen } from '@/src/screens/LiveTvScreen';
+import { GlassTabBar } from '@/src/components/nav/GlassTabBar';
 import { LIVE_TV_CONFIG } from '@/src/config/env';
 
 export type MainTabParamList = {
@@ -32,46 +29,21 @@ export type MainTabParamList = {
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-/** Translucent glass bar: the blur layer sits behind React Navigation's bar. */
-const GlassTabBar = (props: BottomTabBarProps) => (
-  <BlurView intensity={85} tint="dark" style={styles.blurBar}>
-    <BottomTabBar
-      {...props}
-      style={{
-        backgroundColor: 'transparent',
-        borderTopWidth: 0,
-      }}
-    />
-  </BlurView>
-);
-
-const styles = StyleSheet.create({
-  blurBar: {
-    borderTopColor: 'rgba(255,255,255,0.10)',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    overflow: 'hidden',
-  },
-});
-
 export const TabNavigator = () => {
   return (
     <Tab.Navigator
       tabBar={(props) => <GlassTabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#F1263C',
-        tabBarInactiveTintColor: '#8c8c8c',
-        tabBarStyle: {
-          backgroundColor: 'transparent',
-          borderTopColor: 'transparent',
-          borderTopWidth: 0,
-        },
+        // Colours and layout live in GlassTabBar (token-driven).
+        sceneStyle: { backgroundColor: 'transparent' },
       }}
     >
       <Tab.Screen
         name="Home"
         component={HomeScreen}
         options={{
+          title: 'Home',
           tabBarIcon: ({ color, size }) => <HomeIcon color={color} size={size} />,
         }}
       />
@@ -79,6 +51,7 @@ export const TabNavigator = () => {
         name="Search"
         component={SearchScreen}
         options={{
+          title: 'Search',
           tabBarIcon: ({ color, size }) => (
             <SearchIcon color={color} size={size} />
           ),
@@ -88,6 +61,7 @@ export const TabNavigator = () => {
         name="New"
         component={NewScreen}
         options={{
+          title: 'New',
           tabBarIcon: ({ color, size }) => (
             <NewIcon color={color} size={size} />
           ),
@@ -98,6 +72,7 @@ export const TabNavigator = () => {
           name="Live"
           component={LiveTvScreen}
           options={{
+            title: 'Live',
             tabBarIcon: ({ color, size }) => (
               <LiveIcon color={color} size={size} />
             ),
@@ -108,6 +83,7 @@ export const TabNavigator = () => {
         name="Downloads"
         component={DownloadsScreen}
         options={{
+          title: 'Downloads',
           tabBarIcon: ({ color, size }) => (
             <DownloadIcon color={color} size={size} />
           ),
@@ -117,6 +93,7 @@ export const TabNavigator = () => {
         name="Settings"
         component={SettingsScreen}
         options={{
+          title: 'Settings',
           tabBarIcon: ({ color, size }) => (
             <SettingsIcon color={color} size={size} />
           ),

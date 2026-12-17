@@ -24,6 +24,7 @@ import { ErrorState } from '@/src/components/ErrorState';
 import { Focusable } from '@/src/components/Focusable';
 import { SkeletonBox, SkeletonLine, SkeletonPill } from '@/src/components/Skeleton';
 import { useDeviceKind } from '@/src/hooks/useDeviceKind';
+import { usePalette } from '@/src/hooks/usePalette';
 import { getHorizontalPadding } from '@/src/utils/responsive';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 import {
@@ -70,6 +71,7 @@ export const LiveTvScreen = () => {
   const navigation = useNavigation<Nav>();
   const insets = useSafeAreaInsets();
   const deviceKind = useDeviceKind();
+  const { colors } = usePalette();
   const padding = getHorizontalPadding(deviceKind);
 
   const [mode, setMode] = useState<Mode>('channels');
@@ -268,7 +270,7 @@ export const LiveTvScreen = () => {
               ) : null}
             </VStack>
             <HStack space="sm" className="items-center">
-              {resolving ? <Spinner size="small" color="#D32F2F" /> : null}
+              {resolving ? <Spinner size="small" color={colors.brand} /> : null}
               <Focusable
                 onPress={() => void onToggleVisibility(item.id, hidden)}
                 accessibilityRole="button"
@@ -541,7 +543,7 @@ export const LiveTvScreen = () => {
                 setRefreshing(true);
                 void load(true);
               }}
-              tintColor="#D32F2F"
+              tintColor={colors.brand}
             />
           }
           ListEmptyComponent={
@@ -590,7 +592,7 @@ export const LiveTvScreen = () => {
                 setRefreshing(true);
                 void load(true);
               }}
-              tintColor="#D32F2F"
+              tintColor={colors.brand}
             />
           }
           ListEmptyComponent={

@@ -13,6 +13,7 @@ import { Focusable } from '@/src/components/Focusable';
 import type { PlaybackServer } from '@/src/hooks/useServers';
 import type { Variant } from '@/src/utils/hlsVariants';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
+import { usePalette } from '@/src/hooks/usePalette';
 
 export interface DownloadQualityChoice {
   height: number;
@@ -68,6 +69,7 @@ export const DownloadQualitySheet = ({
   onSelect,
   onClose,
 }: DownloadQualitySheetProps) => {
+  const { colors } = usePalette();
   const [picking, setPicking] = useState<PickingPane>(null);
 
   useEffect(() => {
@@ -242,7 +244,7 @@ export const DownloadQualitySheet = ({
                 </Text>
                 {resolving ? (
                   <HStack className="items-center px-3 py-3" space="sm">
-                    <Spinner color="#D32F2F" />
+                    <Spinner color={colors.brand} />
                     <Text className="text-muted-foreground">
                       Finding stream…
                     </Text>

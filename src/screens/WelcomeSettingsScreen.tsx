@@ -84,8 +84,10 @@ export const WelcomeSettingsScreen = () => {
           })}
 
           <Text size="xs" className="text-muted-foreground">
-            The animated intro lasts about 3 seconds. Choosing no intro opens
-            the home screen immediately on the next launch.
+            The animated intro plays while the home screen loads behind it, so
+            it never delays the catalog. Tap anywhere on the intro to skip it;
+            later launches in the same session use a shorter version. Choosing
+            no intro opens the home screen immediately on the next launch.
           </Text>
         </VStack>
       </ScrollView>

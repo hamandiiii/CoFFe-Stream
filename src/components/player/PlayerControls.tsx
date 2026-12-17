@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import {
   ArrowLeft,
   ListVideo,
+  Lock,
   Pause,
   PictureInPicture2,
   Play,
@@ -11,6 +12,7 @@ import {
   RotateCw,
   Settings2,
   Sun,
+  Unlock,
   Volume2,
 } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
@@ -21,7 +23,7 @@ import { Heading } from '@/components/ui/heading';
 import { Icon } from '@/components/ui/icon';
 import { Center } from '@/components/ui/center';
 import { Focusable } from '@/src/components/Focusable';
-import { ProgressBar } from '@/src/components/player/ProgressBar';
+import { ProgressBar, type ProgressChapter } from '@/src/components/player/ProgressBar';
 import { VerticalSlider } from '@/src/components/player/VerticalSlider';
 import { isTV, TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
 import { formatTime } from '@/src/components/player/useTVRemote';
@@ -61,6 +63,8 @@ interface PlayerControlsProps {
    */
   brightness?: number;
   onBrightnessChange?: (value: number) => void;
+  locked?: boolean;
+  onToggleLock?: () => void;
 }
 
 const ControlButton = ({
@@ -106,6 +110,8 @@ export const PlayerControls = ({
   onVolumeChange,
   brightness,
   onBrightnessChange,
+  locked = false,
+  onToggleLock,
 }: PlayerControlsProps) => {
   const progress = duration > 0 ? currentTime / duration : 0;
   const showBrightness =
@@ -114,6 +120,31 @@ export const PlayerControls = ({
   // a small convenience that avoids mental arithmetic on long movies.
   const [showRemaining, setShowRemaining] = useState(false);
   const remaining = Math.max(0, duration - currentTime);
+
+  if (locked) {
+    return (
+      <Box className="absolute inset-0">
+        <Pressable style={StyleSheet.absoluteFill} onPress={onOverlayPress} />
+        <Center className="absolute inset-0" pointerEvents="box-none">
+          {onToggleLock ? (
+            <Focusable
+              onPress={onToggleLock}
+              className="rounded-full bg-background/70 p-4"
+              focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
+              accessibilityRole="button"
+              accessibilityLabel="Unlock controls"
+            >
+              <HStack space="sm" className="items-center">
+                <Icon as={Lock} size="lg" className="text-foreground" />
+                <Text className="text-foreground" bold>Locked</Text>
+                <Icon as={Unlock} size="md" className="text-muted-foreground" />
+              </HStack>
+            </Focusable>
+          ) : null}
+        </Center>
+      </Box>
+    );
+  }
 
   return (
     <Box className="absolute inset-0">
@@ -173,6 +204,17 @@ export const PlayerControls = ({
               size="lg"
               className="text-foreground"
             />
+          </Focusable>
+        )}
+        {onToggleLock && (
+          <Focusable
+            onPress={onToggleLock}
+            className="rounded-full bg-background/40 p-2"
+            focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
+            accessibilityRole="button"
+            accessibilityLabel="Lock controls"
+          >
+            <Icon as={Lock} size="lg" className="text-foreground" />
           </Focusable>
         )}
       </HStack>

@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ScrollView,
   View,
@@ -39,11 +33,13 @@ import { Text } from '@/components/ui/text';
 import { ContentRow } from '@/src/components/ContentRow';
 import { ErrorState } from '@/src/components/ErrorState';
 import { Focusable } from '@/src/components/Focusable';
+import { SectionHeader } from '@/src/components/SectionHeader';
 import { TopTenRow } from '@/src/components/TopTenRow';
 import { UpcomingCard } from '@/src/components/UpcomingCard';
 import { buildRecentlyAddedQuery } from '@/src/config/categoriesCatalog';
 import { useCatalogRegion } from '@/src/hooks/useCatalogRegion';
 import { useDeviceKind } from '@/src/hooks/useDeviceKind';
+import { usePalette } from '@/src/hooks/usePalette';
 import { useReleaseReminders } from '@/src/hooks/useReleaseReminders';
 import type { RootStackParamList } from '@/src/navigation/types';
 import {
@@ -52,6 +48,7 @@ import {
 } from '@/src/services/ReleaseReminderService';
 import { TMDBService } from '@/src/services/TMDBService';
 import { sortByReleaseDateDesc, tagMedia } from '@/src/services/categories';
+import { withAlpha } from '@/src/theme/tokens';
 import { getReleaseDate, type MediaItem } from '@/src/types';
 import { dedupeMedia, mediaKey } from '@/src/utils/mediaKey';
 import { getHorizontalPadding } from '@/src/utils/responsive';
@@ -122,49 +119,31 @@ const reminderDateLabel = (reminder: ReleaseReminder): string => {
   return `${Number(match[3])} ${months[Number(match[2]) - 1] ?? ''} ${match[1]}`;
 };
 
-interface SectionHeadingProps {
+interface IconChipProps {
   icon: LucideIcon;
-  title: string;
-  subtitle?: string;
-  action?: ReactNode;
+  size?: number;
 }
 
-const SectionHeading = ({
-  icon: SectionIcon,
-  title,
-  subtitle,
-  action,
-}: SectionHeadingProps) => (
-  <HStack className="mb-3 items-center justify-between">
-    <HStack space="sm" className="items-center">
-      <LinearGradient
-        colors={['#D32F2F', '#7A1414']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{
-          width: 32,
-          height: 32,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: 12,
-        }}
-      >
-        <Icon as={SectionIcon} size="sm" className="text-primary-foreground" />
-      </LinearGradient>
-      <VStack>
-        <Heading size="lg" bold className="text-foreground">
-          {title}
-        </Heading>
-        {subtitle ? (
-          <Text size="2xs" className="text-muted-foreground">
-            {subtitle}
-          </Text>
-        ) : null}
-      </VStack>
-    </HStack>
-    {action}
-  </HStack>
-);
+/** Small gradient icon chip used as a section's leading mark. */
+const IconChip = ({ icon: ChipIcon, size = 30 }: IconChipProps) => {
+  const { colors } = usePalette();
+  return (
+    <LinearGradient
+      colors={[colors.brand, colors.brandPress]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={{
+        width: size,
+        height: size,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: Math.round(size * 0.36),
+      }}
+    >
+      <Icon as={ChipIcon} size="sm" color={colors.brandContrast} />
+    </LinearGradient>
+  );
+};
 
 export const NewScreen = () => {
   const navigation = useNavigation<Nav>();
@@ -173,6 +152,7 @@ export const NewScreen = () => {
   const deviceKind = useDeviceKind();
   const { region } = useCatalogRegion();
   const { reminders } = useReleaseReminders();
+  const { colors } = usePalette();
 
   const [feed, setFeed] = useState<NewFeed>(EMPTY_FEED);
   const [loading, setLoading] = useState(true);
@@ -307,14 +287,14 @@ export const NewScreen = () => {
   return (
     <Box className="flex-1 bg-background">
       <LinearGradient
-        colors={['#2A1A12', '#120C08', '#0C0907']}
+        colors={[withAlpha(colors.brand, 0.16), colors.surface, colors.bg]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ paddingTop: insets.top }}
       >
         <HStack className="items-center px-4 py-4">
           <LinearGradient
-            colors={['#D32F2F', '#7A1414']}
+            colors={[colors.brand, colors.brandPress]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{
@@ -325,7 +305,7 @@ export const NewScreen = () => {
               borderRadius: 16,
             }}
           >
-            <Icon as={Coffee} size="lg" className="text-primary-foreground" />
+            <Icon as={Coffee} size="lg" color={colors.brandContrast} />
           </LinearGradient>
           <VStack className="ml-3 flex-1">
             <Text size="2xs" bold className="text-primary">
@@ -407,10 +387,12 @@ export const NewScreen = () => {
               className="mb-8"
               style={{ paddingHorizontal: padding }}
             >
-              <SectionHeading
-                icon={Clock3}
+              <SectionHeader
                 title="Recently Added"
                 subtitle="Fresh movies and series, newest first"
+                leading={<IconChip icon={Clock3} />}
+                deviceKind={deviceKind}
+                paddingHorizontal={0}
               />
               <ContentRow
                 title=""
@@ -442,10 +424,12 @@ export const NewScreen = () => {
               className="mb-8"
               style={{ paddingHorizontal: padding }}
             >
-              <SectionHeading
-                icon={CalendarDays}
+              <SectionHeader
                 title="Coming Soon"
                 subtitle="Set a local reminder for release day"
+                leading={<IconChip icon={CalendarDays} />}
+                deviceKind={deviceKind}
+                paddingHorizontal={0}
               />
               {feed.comingSoon.slice(0, 12).map((item) => (
                 <UpcomingCard
@@ -469,10 +453,12 @@ export const NewScreen = () => {
               className="mb-8"
               style={{ paddingHorizontal: padding }}
             >
-              <SectionHeading
-                icon={BellRing}
+              <SectionHeader
                 title="My Release Calendar"
                 subtitle={`${reminders.length} local reminder${reminders.length === 1 ? '' : 's'} on this device`}
+                leading={<IconChip icon={BellRing} />}
+                deviceKind={deviceKind}
+                paddingHorizontal={0}
               />
               {reminders.length ? (
                 reminders.map((reminder) => (
@@ -485,7 +471,7 @@ export const NewScreen = () => {
                     <HStack className="items-center justify-between">
                       <HStack space="sm" className="flex-1 items-center">
                         <LinearGradient
-                          colors={['#D32F2F', '#7A1414']}
+                          colors={[colors.brand, colors.brandPress]}
                           style={{
                             width: 6,
                             height: 36,

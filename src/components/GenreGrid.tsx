@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   Baby,
@@ -22,12 +22,10 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import { Box } from '@/components/ui/box';
-import { HStack } from '@/components/ui/hstack';
-import { VStack } from '@/components/ui/vstack';
-import { Heading } from '@/components/ui/heading';
-import { Text } from '@/components/ui/text';
 import { Icon } from '@/components/ui/icon';
+import { Text } from '@/components/ui/text';
 import { Focusable } from '@/src/components/Focusable';
+import { SectionHeader } from '@/src/components/SectionHeader';
 import {
   CategoriesOverlay,
   type CategoriesOverlayEntry,
@@ -38,6 +36,7 @@ import {
   type BrowseScope,
   type CategoryDefinition,
 } from '@/src/config/categoriesCatalog';
+import { usePalette } from '@/src/hooks/usePalette';
 import type { DeviceKind } from '@/src/utils/responsive';
 import { getHorizontalPadding } from '@/src/utils/responsive';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
@@ -89,6 +88,7 @@ const scopeName = (scope: BrowseScope): string =>
   scope === 'series' ? 'All Series' : scope === 'films' ? 'All Films' : 'Everything';
 
 export const GenreGrid = ({ deviceKind, onSelect }: GenreGridProps) => {
+  const { colors } = usePalette();
   const padding = getHorizontalPadding(deviceKind);
   const [scope, setScope] = useState<BrowseScope>('all');
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -117,34 +117,23 @@ export const GenreGrid = ({ deviceKind, onSelect }: GenreGridProps) => {
   };
 
   return (
-    <Box className="mb-6">
-      <HStack
-        className="mb-3 items-center justify-between"
-        style={{ paddingHorizontal: padding }}
-      >
-        <HStack space="sm" className="items-center">
+    <Box className="mb-7">
+      <SectionHeader
+        title="Categories"
+        subtitle="Pick your mood, brewed your way"
+        deviceKind={deviceKind}
+        paddingHorizontal={padding}
+        leading={
           <LinearGradient
-            colors={['#D32F2F', '#7A1414']}
-            style={{
-              width: 32,
-              height: 32,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 12,
-            }}
+            colors={[colors.brand, colors.brandPress]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.iconChip}
           >
-            <Icon as={Coffee} size="sm" className="text-primary-foreground" />
+            <Icon as={Coffee} size="sm" color={colors.brandContrast} />
           </LinearGradient>
-          <VStack>
-            <Heading size="md" bold className="text-foreground">
-              Categories
-            </Heading>
-            <Text size="2xs" className="text-muted-foreground">
-              Pick your mood, brewed your way
-            </Text>
-          </VStack>
-        </HStack>
-      </HStack>
+        }
+      />
 
       <ScrollView
         horizontal
@@ -162,17 +151,23 @@ export const GenreGrid = ({ deviceKind, onSelect }: GenreGridProps) => {
             <Focusable
               key={option.key}
               onPress={() => setScope(option.key)}
-              className={`rounded-full border px-4 py-2 ${
-                active
-                  ? 'border-white/70 bg-white/15'
-                  : 'border-white/35 bg-black/30'
-              }`}
+              style={[
+                styles.chip,
+                {
+                  borderColor: active ? colors.brand : colors.hairline,
+                  backgroundColor: active ? colors.brandSoft : colors.surfaceAlt,
+                },
+              ]}
               focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
             >
               <Text
-                size="sm"
-                bold={active}
-                className={active ? 'text-foreground' : 'text-muted-foreground'}
+                style={[
+                  styles.chipLabel,
+                  {
+                    color: active ? colors.brand : colors.textMuted,
+                    fontWeight: active ? '700' : '500',
+                  },
+                ]}
               >
                 {option.label}
               </Text>
@@ -182,11 +177,19 @@ export const GenreGrid = ({ deviceKind, onSelect }: GenreGridProps) => {
         <Focusable
           onPress={() => setCategoriesOpen(true)}
           accessibilityLabel="Open all categories"
-          className="rounded-full border border-white/70 bg-white/15 px-4 py-2"
+          style={[
+            styles.chip,
+            styles.chipIconRow,
+            {
+              borderColor: colors.hairlineStrong,
+              backgroundColor: colors.surfaceAlt,
+            },
+          ]}
           focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
         >
-          <Text size="sm" bold className="text-foreground">
-            Categories
+          <Icon as={Sparkles} size="xs" color={colors.brand} />
+          <Text style={[styles.chipLabel, { color: colors.text }]}>
+            All categories
           </Text>
         </Focusable>
       </ScrollView>
@@ -203,3 +206,29 @@ export const GenreGrid = ({ deviceKind, onSelect }: GenreGridProps) => {
     </Box>
   );
 };
+
+const styles = StyleSheet.create({
+  iconChip: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  chip: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+  },
+  chipIconRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  chipLabel: {
+    fontSize: 13,
+    lineHeight: 17,
+    letterSpacing: 0.1,
+  },
+});

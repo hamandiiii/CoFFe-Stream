@@ -26,7 +26,10 @@ interface PlayerGestureLayerProps {
   onVolumeChange: (value: number) => void;
   onBrightnessChange?: (value: number) => void;
   onSeekTo?: (seconds: number) => void;
+  onSeekBy?: (seconds: number) => void;
   onTap: () => void;
+  onLongPressStart?: () => void;
+  onLongPressEnd?: () => void;
 }
 
 interface GestureFeedback {
@@ -37,6 +40,7 @@ interface GestureFeedback {
 
 const MIN_SWIPE_DISTANCE = 12;
 const SEEK_SECONDS_PER_PIXEL = 0.08;
+const DOUBLE_TAP_MS = 280;
 
 const clamp01 = (value: number): number =>
   Math.min(1, Math.max(0, Number.isFinite(value) ? value : 0));
@@ -51,7 +55,10 @@ export const PlayerGestureLayer = ({
   onVolumeChange,
   onBrightnessChange,
   onSeekTo,
+  onSeekBy,
   onTap,
+  onLongPressStart,
+  onLongPressEnd,
 }: PlayerGestureLayerProps) => {
   const [feedback, setFeedback] = useState<GestureFeedback | null>(null);
   const viewRef = useRef<View>(null);
@@ -66,7 +73,10 @@ export const PlayerGestureLayer = ({
     onVolumeChange,
     onBrightnessChange,
     onSeekTo,
+    onSeekBy,
     onTap,
+    onLongPressStart,
+    onLongPressEnd,
   });
   const gestureRef = useRef<{
     kind: GestureKind | null;
@@ -74,6 +84,9 @@ export const PlayerGestureLayer = ({
     startTime: number;
   }>({ kind: null, startValue: 0, startTime: 0 });
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastTapRef = useRef<{ t: number; x: number } | null>(null);
+  const longPressActiveRef = useRef(false);
 
   propsRef.current = {
     enabled,
@@ -85,7 +98,10 @@ export const PlayerGestureLayer = ({
     onVolumeChange,
     onBrightnessChange,
     onSeekTo,
+    onSeekBy,
     onTap,
+    onLongPressStart,
+    onLongPressEnd,
   };
 
   const onLayout = (_event: LayoutChangeEvent) => {
@@ -197,9 +213,65 @@ export const PlayerGestureLayer = ({
   useEffect(
     () => () => {
       if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
     },
     [],
   );
+
+  const handlePress = (event: any) => {
+    const current = propsRef.current;
+    if (!current.enabled) {
+      current.onTap();
+      return;
+    }
+    const now = Date.now();
+    const x = event?.nativeEvent?.locationX ?? event?.nativeEvent?.pageX ?? 0;
+    const width = dimensionsRef.current.width || 1;
+    const last = lastTapRef.current;
+    const isDouble = !!last && now - last.t < DOUBLE_TAP_MS && Math.abs(last.x - x) < 80;
+
+    if (isDouble) {
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      lastTapRef.current = null;
+      if (!current.isLive && current.onSeekBy) {
+        const side = x < width * 0.35 ? 'left' : x > width * 0.65 ? 'right' : 'center';
+        if (side === 'left') {
+          current.onSeekBy(-10);
+          showFeedback({ kind: 'seek', value: Math.max(0, current.currentTime - 10), seekDelta: -10 });
+          return;
+        }
+        if (side === 'right') {
+          current.onSeekBy(10);
+          showFeedback({ kind: 'seek', value: Math.min(current.duration, current.currentTime + 10), seekDelta: 10 });
+          return;
+        }
+      }
+      current.onTap();
+      return;
+    }
+
+    lastTapRef.current = { t: now, x };
+    if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+    tapTimerRef.current = setTimeout(() => {
+      lastTapRef.current = null;
+      propsRef.current.onTap();
+    }, DOUBLE_TAP_MS);
+  };
+
+  const handleLongPress = () => {
+    const current = propsRef.current;
+    if (!current.enabled || current.isLive || !current.onLongPressStart) return;
+    longPressActiveRef.current = true;
+    current.onLongPressStart();
+    setFeedback({ kind: 'seek', value: current.currentTime, seekDelta: 0 });
+  };
+
+  const handlePressOut = () => {
+    if (longPressActiveRef.current) {
+      longPressActiveRef.current = false;
+      propsRef.current.onLongPressEnd?.();
+    }
+  };
 
   const feedbackIcon =
     feedback?.kind === 'brightness'
@@ -211,9 +283,11 @@ export const PlayerGestureLayer = ({
         : Volume2;
   const feedbackLabel =
     feedback?.kind === 'seek'
-      ? `${(feedback.seekDelta ?? 0) > 0 ? '+' : ''}${Math.round(
-          feedback.seekDelta ?? 0,
-        )}s  ·  ${formatTime(feedback.value)}`
+      ? feedback.seekDelta === 0 && longPressActiveRef.current
+        ? '2x speed · hold'
+        : `${(feedback.seekDelta ?? 0) > 0 ? '+' : ''}${Math.round(
+            feedback.seekDelta ?? 0,
+          )}s  ·  ${formatTime(feedback.value)}`
       : feedback
         ? `${Math.round(feedback.value * 100)}%`
         : '';
@@ -231,7 +305,10 @@ export const PlayerGestureLayer = ({
     >
       <Pressable
         style={StyleSheet.absoluteFill}
-        onPress={onTap}
+        onPress={handlePress}
+        onLongPress={handleLongPress}
+        onPressOut={handlePressOut}
+        delayLongPress={350}
         focusable
         hasTVPreferredFocus
         accessibilityRole="button"

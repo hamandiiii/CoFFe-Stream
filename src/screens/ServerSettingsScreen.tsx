@@ -38,6 +38,7 @@ import {
   useServers,
   type PlaybackServer,
 } from '@/src/hooks/useServers';
+import { usePalette } from '@/src/hooks/usePalette';
 import {
   StreamflixService,
   isStreamflixServer,
@@ -65,6 +66,7 @@ const formatScraperTimeout = (seconds: number): string =>
 
 export const ServerSettingsScreen = () => {
   const navigation = useNavigation();
+  const { colors } = usePalette();
   const { servers, activeId, addServer, updateServer, removeServer, setActive } =
     useServers();
   const toast = useToast();
@@ -375,7 +377,9 @@ const ServerRow = ({
   onCancelTest: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
-}) => (
+}) => {
+  const { colors } = usePalette();
+  return (
   <HStack className="items-center rounded-lg bg-card px-4 py-3">
     <Focusable
       onPress={onSelect}
@@ -409,7 +413,7 @@ const ServerRow = ({
         className="ml-3 flex-row items-center gap-1 rounded-full"
         focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
       >
-        <Spinner size="small" color="#D32F2F" />
+        <Spinner size="small" color={colors.brand} />
         <Icon as={X} size="xs" className="text-muted-foreground" />
       </Focusable>
     ) : (
@@ -443,7 +447,8 @@ const ServerRow = ({
       </Focusable>
     ) : null}
   </HStack>
-);
+  );
+};
 
 const styles = StyleSheet.create({
   flex1: { flex: 1 },

@@ -24,7 +24,7 @@ export const WELCOME_OPTIONS: WelcomeOption[] = [
   {
     value: 'quick',
     label: 'Animated intro',
-    hint: 'Show the CoFFe House icon and animated name for about 3 seconds, then open the app.',
+    hint: 'Show the CoFFe House icon and animated name for a few seconds, then open the app. Tap anywhere to skip.',
   },
   {
     value: 'off',
