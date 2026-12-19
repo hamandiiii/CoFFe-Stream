@@ -8,7 +8,7 @@ workflows:
         XCODE_WORKSPACE: "ios/Flick.xcworkspace"
         XCODE_SCHEME: "Flick"
       node: 20
-      xcode: latest
+      xcode: 16.2
       cocoapods: default
     scripts:
       - name: Install npm dependencies
