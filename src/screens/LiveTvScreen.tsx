@@ -150,44 +150,48 @@ export const LiveTvScreen = () => {
   const resetFilters = () => { setQuery(''); setCountry(null); setScope('all'); };
   const hasActiveFilters = query.trim().length > 0 || country != null || scope !== 'all';
 
+  const numColumns = deviceKind === 'desktop' ? 2 : 1;
+
   const renderChannel = useCallback(({ item }: { item: LiveChannel }) => {
     const resolving = item.id === resolvingId;
     const starred = favorites.has(item.id);
     const hidden = hiddenIds.has(item.id);
     return (
-      <Focusable
-        onPress={hidden ? undefined : () => void playChannel(item)}
-        className="mb-2 rounded-xl border border-border bg-card px-4 py-3"
-        focusedClassName={`bg-primary/10 ${TV_FOCUS_BORDER_CLASSNAME}`}
-      >
-        <HStack className="items-center justify-between">
-          <HStack className="mr-3 flex-1 items-center" space="md">
-            <Box style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.hairlineStrong, alignItems: 'center', justifyContent: 'center' }}>
-              <Text size="xs" bold className="text-foreground">{item.country || 'TV'}</Text>
-            </Box>
-            <VStack className="flex-1">
-              <HStack className="items-center" space="sm">
-                <Text size="md" bold className="text-foreground" numberOfLines={1} style={{ flexShrink: 1 }}>{item.name}</Text>
-                {item.online ? <Box style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.brandSoft, borderWidth: 1, borderColor: colors.hairlineStrong }}><Text size="xs" className="text-primary">LIVE</Text></Box> : null}
-              </HStack>
-              <Text size="sm" className="text-muted-foreground" numberOfLines={1}>
-                {countryLabel(item.country)}{item.quality ? ` • ${item.quality}` : ''}{item.categories.length ? ` • ${item.categories.slice(0,2).join(', ')}` : ''}
-              </Text>
-            </VStack>
+      <Box style={{ flex: 1, paddingHorizontal: numColumns > 1 ? 6 : 0 }}>
+        <Focusable
+          onPress={hidden ? undefined : () => void playChannel(item)}
+          className="mb-3 rounded-xl border border-border bg-card px-4 py-3"
+          focusedClassName={`bg-primary/10 ${TV_FOCUS_BORDER_CLASSNAME}`}
+        >
+          <HStack className="items-center justify-between" style={{ minWidth: 0 }}>
+            <HStack className="mr-3 items-center" space="md" style={{ flex: 1, minWidth: 0 }}>
+              <Box style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.hairlineStrong, alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Text size="xs" bold className="text-foreground">{item.country || 'TV'}</Text>
+              </Box>
+              <VStack style={{ flex: 1, minWidth: 0 }}>
+                <HStack className="items-center" space="sm" style={{ minWidth: 0 }}>
+                  <Text size="md" bold className="text-foreground" numberOfLines={1} style={{ flexShrink: 1 }}>{item.name}</Text>
+                  {item.online ? <Box style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.brandSoft, borderWidth: 1, borderColor: colors.hairlineStrong, flexShrink: 0 }}><Text size="xs" className="text-primary">LIVE</Text></Box> : null}
+                </HStack>
+                <Text size="sm" className="text-muted-foreground" numberOfLines={1}>
+                  {countryLabel(item.country)}{item.quality ? ` • ${item.quality}` : ''}{item.categories.length ? ` • ${item.categories.slice(0,2).join(', ')}` : ''}
+                </Text>
+              </VStack>
+            </HStack>
+            <HStack space="sm" className="items-center" style={{ flexShrink: 0 }}>
+              {resolving ? <Spinner size="small" color={colors.brand} /> : null}
+              <Focusable onPress={() => void onToggleVisibility(item.id, hidden)} accessibilityRole="button" accessibilityLabel={hidden ? `Show ${item.name}` : `Hide ${item.name}`} className="rounded-full p-2" focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}>
+                <Icon as={hidden ? Eye : EyeOff} size="md" className={hidden ? 'text-primary' : 'text-muted-foreground'} />
+              </Focusable>
+              <Focusable onPress={() => void onToggleFavorite(item.id)} accessibilityRole="button" accessibilityLabel={starred ? `Remove ${item.name} from favorites` : `Add ${item.name} to favorites`} className="rounded-full p-2" focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}>
+                <Icon as={Star} size="md" className={starred ? 'text-primary' : 'text-muted-foreground'} />
+              </Focusable>
+            </HStack>
           </HStack>
-          <HStack space="sm" className="items-center">
-            {resolving ? <Spinner size="small" color={colors.brand} /> : null}
-            <Focusable onPress={() => void onToggleVisibility(item.id, hidden)} accessibilityRole="button" accessibilityLabel={hidden ? `Show ${item.name}` : `Hide ${item.name}`} className="rounded-full p-2" focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}>
-              <Icon as={hidden ? Eye : EyeOff} size="md" className={hidden ? 'text-primary' : 'text-muted-foreground'} />
-            </Focusable>
-            <Focusable onPress={() => void onToggleFavorite(item.id)} accessibilityRole="button" accessibilityLabel={starred ? `Remove ${item.name} from favorites` : `Add ${item.name} to favorites`} className="rounded-full p-2" focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}>
-              <Icon as={Star} size="md" className={starred ? 'text-primary' : 'text-muted-foreground'} />
-            </Focusable>
-          </HStack>
-        </HStack>
-      </Focusable>
+        </Focusable>
+      </Box>
     );
-  }, [colors, favorites, hiddenIds, onToggleFavorite, onToggleVisibility, playChannel, resolvingId]);
+  }, [colors, favorites, hiddenIds, numColumns, onToggleFavorite, onToggleVisibility, playChannel, resolvingId]);
 
   if (loading) {
     return (
@@ -221,7 +225,8 @@ export const LiveTvScreen = () => {
           <Chip label="English Movies" active={section === 'english_movies'} onPress={() => setSection('english_movies')} />
         </HStack>
 
-        <Box className="mt-3">
+        <Box className="mt-4">
+          <Text size="xs" className="mb-2 text-muted-foreground">بحث القنوات / Search channels</Text>
           <Input>
             <InputSlot className="pl-3"><InputIcon as={SearchIcon} className="text-muted-foreground" /></InputSlot>
             <InputField placeholder={section === 'arabic' ? 'ابحث عن قناة عربية...' : 'Search English movie channels...'} value={query} onChangeText={setQuery} />
@@ -261,9 +266,13 @@ export const LiveTvScreen = () => {
       {error ? <Text size="sm" className="px-4 pb-2 text-muted-foreground">{error}</Text> : null}
 
       <FlatList
+        key={`live-cols-${numColumns}`}
         data={orderedChannels}
         keyExtractor={(item) => item.id}
         renderItem={renderChannel}
+        numColumns={numColumns}
+        columnWrapperStyle={numColumns > 1 ? { paddingHorizontal: 0 } : undefined}
+        style={{ flex: 1 }}
         contentContainerStyle={{ paddingHorizontal: padding, paddingBottom: insets.bottom + 24 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(true); }} tintColor={colors.brand} />}
         ListEmptyComponent={
