@@ -67,7 +67,10 @@ export const Focusable = forwardRef<
       focusable
       hasTVPreferredFocus={hasTVPreferredFocus}
       hitSlop={hitSlop}
-      style={style}
+      style={[
+        style,
+        isTV && focused ? { transform: [{ scale: 1.02 }] } : null,
+      ]}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={accessibilityRole}
       accessibilityHint={accessibilityHint}

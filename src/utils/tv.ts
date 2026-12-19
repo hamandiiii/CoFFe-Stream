@@ -27,10 +27,10 @@ export const isMacCatalyst: boolean = (() => {
 export const isTVLayout = isTV || isMacCatalyst;
 
 /**
- * Canonical TV D-pad focus ring: a 2px primary-colored border, used by every
+ * Canonical TV D-pad focus ring: a 3px primary-colored border, used by every
  * focusable control so highlighting is visually consistent app-wide.
  */
-export const TV_FOCUS_BORDER_CLASSNAME = 'border-2 border-primary';
+export const TV_FOCUS_BORDER_CLASSNAME = 'border-[3px] border-primary';
 
 /**
  * TV remote event types surfaced by RN's TVEventHandler / useTVEventHandler.

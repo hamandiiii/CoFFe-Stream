@@ -73,7 +73,7 @@ export const AppNavigator = () => {
   // One AsyncStorage read gates the first frame so "No intro" never flashes
   // the overlay for a moment on a cold start.
   if (!welcomeReady) {
-    return <View style={{ flex: 1, backgroundColor: '#04060C' }} />;
+    return <View style={{ flex: 1, backgroundColor: '#07090C' }} />;
   }
 
   return (

@@ -3,14 +3,14 @@
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 
-/* ─── Theme: design tokens (light / dark) ─────────────────────────
-   Mirrors `src/theme/tokens.ts` — change both together.
+/* ��� Theme: design tokens (light / dark) �������������������������
+   Mirrors `src/theme/tokens.ts` - change both together.
 
-   1. :root              — light defaults (all platforms)
-   2. @media dark :root  — dark defaults; nativewind maps this to
+   1. :root              - light defaults (all platforms)
+   2. @media dark :root  - dark defaults; nativewind maps this to
                            Appearance.getColorScheme() on native.
-   3. :root.dark / :root.light — higher specificity for web class toggle.
-   4. .coffee            — palette override on ANY element. The
+   3. :root.dark / :root.light - higher specificity for web class toggle.
+   4. .coffee            - palette override on ANY element. The
                            GluestackUIProvider puts this class on its root
                            View, which is what makes the palette work on
                            native (there is no `:root` element there) and on
@@ -18,199 +18,193 @@
    `:root.coffee` is kept for shells that toggle the class on <html>. */
 @layer theme {
   :root {
-    --primary: 225 29 46;
+    --primary: 200 30 58;
     --primary-foreground: 255 255 255;
     --card: 255 255 255;
-    --secondary: 239 242 247;
-    --secondary-foreground: 14 20 32;
-    --background: 247 248 251;
+    --secondary: 236 239 243;
+    --secondary-foreground: 20 24 29;
+    --background: 245 246 248;
     --popover: 255 255 255;
-    --popover-foreground: 14 20 32;
-    --muted: 239 242 247;
-    --muted-foreground: 91 100 116;
+    --popover-foreground: 20 24 29;
+    --muted: 236 239 243;
+    --muted-foreground: 93 103 115;
     --destructive: 211 34 50;
-    --foreground: 14 20 32;
-    --border: 224 228 236;
-    --input: 224 228 236;
-    --ring: 225 29 46;
-    --accent: 228 233 241;
-    --accent-foreground: 14 20 32;
+    --foreground: 20 24 29;
+    --border: 216 221 229;
+    --input: 216 221 229;
+    --ring: 200 30 58;
+    --accent: 226 231 238;
+    --accent-foreground: 20 24 29;
     --success: 31 157 98;
     --warning: 184 117 3;
-    --info: 59 111 212;
+    --info: 47 127 224;
   }
 
-  /* Cinematic blue-black dark palette, bound to the CoFFe House red #F1263C */
+  /* Premium charcoal dark palette - cinematic crimson primary, cool blue info */
   @media (prefers-color-scheme: dark) {
     :root {
-      --primary: 241 38 60;
+      --primary: 215 38 61;
       --primary-foreground: 255 255 255;
-      --card: 14 20 32;
-      --secondary: 21 28 43;
-      --secondary-foreground: 247 248 251;
-      --background: 7 10 18;
-      --popover: 14 20 32;
-      --popover-foreground: 247 248 251;
-      --muted: 21 28 43;
-      --muted-foreground: 154 163 181;
-      --destructive: 241 38 60;
-      --foreground: 247 248 251;
-      --border: 39 50 69;
-      --input: 39 50 69;
-      --accent: 28 37 55;
-      --accent-foreground: 247 248 251;
-      --ring: 241 38 60;
-      --success: 63 191 127;
-      --warning: 245 165 36;
-      --info: 91 141 239;
+      --card: 22 26 32;
+      --secondary: 29 35 43;
+      --secondary-foreground: 245 247 250;
+      --background: 11 13 16;
+      --popover: 22 26 32;
+      --popover-foreground: 245 247 250;
+      --muted: 29 35 43;
+      --muted-foreground: 167 176 186;
+      --destructive: 224 90 90;
+      --foreground: 245 247 250;
+      --border: 43 50 59;
+      --input: 43 50 59;
+      --accent: 37 44 54;
+      --accent-foreground: 245 247 250;
+      --ring: 215 38 61;
+      --success: 69 196 134;
+      --warning: 226 168 74;
+      --info: 77 163 255;
     }
   }
 
   :root.dark {
-    --primary: 241 38 60;
+    --primary: 215 38 61;
     --primary-foreground: 255 255 255;
-    --card: 14 20 32;
-    --secondary: 21 28 43;
-    --secondary-foreground: 247 248 251;
-    --background: 7 10 18;
-    --popover: 14 20 32;
-    --popover-foreground: 247 248 251;
-    --muted: 21 28 43;
-    --muted-foreground: 154 163 181;
-    --destructive: 241 38 60;
-    --foreground: 247 248 251;
-    --border: 39 50 69;
-    --input: 39 50 69;
-    --accent: 28 37 55;
-    --accent-foreground: 247 248 251;
-    --ring: 241 38 60;
-    --success: 63 191 127;
-    --warning: 245 165 36;
-    --info: 91 141 239;
+    --card: 22 26 32;
+    --secondary: 29 35 43;
+    --secondary-foreground: 245 247 250;
+    --background: 11 13 16;
+    --popover: 22 26 32;
+    --popover-foreground: 245 247 250;
+    --muted: 29 35 43;
+    --muted-foreground: 167 176 186;
+    --destructive: 224 90 90;
+    --foreground: 245 247 250;
+    --border: 43 50 59;
+    --input: 43 50 59;
+    --accent: 37 44 54;
+    --accent-foreground: 245 247 250;
+    --ring: 215 38 61;
+    --success: 69 196 134;
+    --warning: 226 168 74;
+    --info: 77 163 255;
+  }
+
+  .dark {
+    --primary: 215 38 61;
+    --primary-foreground: 255 255 255;
+    --card: 22 26 32;
+    --secondary: 29 35 43;
+    --secondary-foreground: 245 247 250;
+    --background: 11 13 16;
+    --popover: 22 26 32;
+    --popover-foreground: 245 247 250;
+    --muted: 29 35 43;
+    --muted-foreground: 167 176 186;
+    --destructive: 224 90 90;
+    --foreground: 245 247 250;
+    --border: 43 50 59;
+    --input: 43 50 59;
+    --accent: 37 44 54;
+    --accent-foreground: 245 247 250;
+    --ring: 215 38 61;
+    --success: 69 196 134;
+    --warning: 226 168 74;
+    --info: 77 163 255;
   }
 
   :root.light {
-    --primary: 225 29 46;
+    --primary: 200 30 58;
     --primary-foreground: 255 255 255;
     --card: 255 255 255;
-    --secondary: 239 242 247;
-    --secondary-foreground: 14 20 32;
-    --background: 247 248 251;
+    --secondary: 236 239 243;
+    --secondary-foreground: 20 24 29;
+    --background: 245 246 248;
     --popover: 255 255 255;
-    --popover-foreground: 14 20 32;
-    --muted: 239 242 247;
-    --muted-foreground: 91 100 116;
+    --popover-foreground: 20 24 29;
+    --muted: 236 239 243;
+    --muted-foreground: 93 103 115;
     --destructive: 211 34 50;
-    --foreground: 14 20 32;
-    --border: 224 228 236;
-    --input: 224 228 236;
-    --ring: 225 29 46;
-    --accent: 228 233 241;
-    --accent-foreground: 14 20 32;
+    --foreground: 20 24 29;
+    --border: 216 221 229;
+    --input: 216 221 229;
+    --ring: 200 30 58;
+    --accent: 226 231 238;
+    --accent-foreground: 20 24 29;
     --success: 31 157 98;
     --warning: 184 117 3;
-    --info: 59 111 212;
-  }
-
-  /* Explicit mode classes. `:root.dark` only matches <html>; the
-     GluestackUIProvider renders a View/div, so these bare class rules are
-     what make a forced light/dark choice deterministic on web (where the
-     `prefers-color-scheme` query can't be overridden from JS). */
-  .dark {
-    --primary: 241 38 60;
-    --primary-foreground: 255 255 255;
-    --card: 14 20 32;
-    --secondary: 21 28 43;
-    --secondary-foreground: 247 248 251;
-    --background: 7 10 18;
-    --popover: 14 20 32;
-    --popover-foreground: 247 248 251;
-    --muted: 21 28 43;
-    --muted-foreground: 154 163 181;
-    --destructive: 241 38 60;
-    --foreground: 247 248 251;
-    --border: 39 50 69;
-    --input: 39 50 69;
-    --accent: 28 37 55;
-    --accent-foreground: 247 248 251;
-    --ring: 241 38 60;
-    --success: 63 191 127;
-    --warning: 245 165 36;
-    --info: 91 141 239;
+    --info: 47 127 224;
   }
 
   .light {
-    --primary: 225 29 46;
+    --primary: 200 30 58;
     --primary-foreground: 255 255 255;
     --card: 255 255 255;
-    --secondary: 239 242 247;
-    --secondary-foreground: 14 20 32;
-    --background: 247 248 251;
+    --secondary: 236 239 243;
+    --secondary-foreground: 20 24 29;
+    --background: 245 246 248;
     --popover: 255 255 255;
-    --popover-foreground: 14 20 32;
-    --muted: 239 242 247;
-    --muted-foreground: 91 100 116;
+    --popover-foreground: 20 24 29;
+    --muted: 236 239 243;
+    --muted-foreground: 93 103 115;
     --destructive: 211 34 50;
-    --foreground: 14 20 32;
-    --border: 224 228 236;
-    --input: 224 228 236;
-    --ring: 225 29 46;
-    --accent: 228 233 241;
-    --accent-foreground: 14 20 32;
+    --foreground: 20 24 29;
+    --border: 216 221 229;
+    --input: 216 221 229;
+    --ring: 200 30 58;
+    --accent: 226 231 238;
+    --accent-foreground: 20 24 29;
     --success: 31 157 98;
     --warning: 184 117 3;
-    --info: 59 111 212;
+    --info: 47 127 224;
   }
 
-  /* Coffee palette: espresso & latte over the dark base. Declared without
-     `:root` so it applies to the provider's root View on native/web. */
+  /* Coffee palette: warmer charcoal variant. */
   .coffee,
   :root.coffee {
-    --primary: 241 38 60;
+    --primary: 215 38 61;
     --primary-foreground: 255 255 255;
-    --card: 22 16 12;
-    --secondary: 32 24 18;
-    --secondary-foreground: 246 239 230;
-    --background: 12 9 7;
-    --popover: 22 16 12;
-    --popover-foreground: 246 239 230;
-    --muted: 32 24 18;
-    --muted-foreground: 185 164 147;
-    --destructive: 241 38 60;
-    --foreground: 246 239 230;
-    --border: 58 44 33;
-    --input: 58 44 33;
-    --accent: 42 32 24;
-    --accent-foreground: 246 239 230;
-    --ring: 241 38 60;
-    --success: 79 191 135;
-    --warning: 242 178 76;
-    --info: 143 168 224;
+    --card: 26 23 22;
+    --secondary: 35 32 30;
+    --secondary-foreground: 246 242 238;
+    --background: 16 14 13;
+    --popover: 26 23 22;
+    --popover-foreground: 246 242 238;
+    --muted: 35 32 30;
+    --muted-foreground: 178 167 157;
+    --destructive: 224 90 90;
+    --foreground: 246 242 238;
+    --border: 58 53 51;
+    --input: 58 53 51;
+    --accent: 45 41 39;
+    --accent-foreground: 246 242 238;
+    --ring: 215 38 61;
+    --success: 69 196 134;
+    --warning: 226 168 74;
+    --info: 107 167 232;
   }
 
-  /* Warm paper variant for light + coffee. */
   .coffee.light,
   :root.coffee.light {
-    --primary: 208 28 44;
+    --primary: 200 30 58;
     --primary-foreground: 255 255 255;
     --card: 255 255 255;
-    --secondary: 242 233 222;
-    --secondary-foreground: 32 24 18;
-    --background: 250 246 241;
+    --secondary: 241 236 232;
+    --secondary-foreground: 30 24 22;
+    --background: 248 246 244;
     --popover: 255 255 255;
-    --popover-foreground: 32 24 18;
-    --muted: 242 233 222;
-    --muted-foreground: 110 91 74;
-    --destructive: 193 31 46;
-    --foreground: 32 24 18;
-    --border: 233 220 204;
-    --input: 233 220 204;
-    --accent: 233 220 204;
-    --accent-foreground: 32 24 18;
-    --ring: 208 28 44;
-    --success: 31 138 87;
-    --warning: 156 98 5;
-    --info: 59 111 212;
+    --popover-foreground: 30 24 22;
+    --muted: 241 236 232;
+    --muted-foreground: 106 95 88;
+    --destructive: 211 34 50;
+    --foreground: 30 24 22;
+    --border: 232 224 217;
+    --input: 232 224 217;
+    --accent: 232 224 217;
+    --accent-foreground: 30 24 22;
+    --ring: 200 30 58;
+    --success: 31 157 98;
+    --warning: 184 117 3;
+    --info: 61 127 207;
   }
 }
 

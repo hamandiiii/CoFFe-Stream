@@ -83,8 +83,9 @@ const ContentCardBase = ({
             width,
             height,
             borderRadius: RADIUS,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: colors.hairline,
+            borderWidth: 1,
+            borderColor: colors.hairlineStrong,
+            backgroundColor: colors.surface,
           }}
         >
           {posterUrl ? (

@@ -179,12 +179,12 @@ export const HeroBanner = ({
             <Focusable
               onPress={() => onPlay(item)}
               hasTVPreferredFocus
-              style={styles.playButton}
+              style={[styles.playButton, { backgroundColor: colors.brand }]}
               focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
             >
               <HStack space="sm" className="items-center justify-center">
-                <Icon as={Play} size="sm" color="#08090C" />
-                <Text style={styles.playText}>Play</Text>
+                <Icon as={Play} size="sm" color={colors.brandContrast} />
+                <Text style={[styles.playText, { color: colors.brandContrast }]}>Play</Text>
               </HStack>
             </Focusable>
           )}
@@ -193,7 +193,7 @@ export const HeroBanner = ({
             accessibilityLabel={
               inMyList ? 'Remove from My List' : 'Add to My List'
             }
-            style={styles.listButton}
+            style={[styles.listButton, { borderColor: 'rgba(255,255,255,0.28)', backgroundColor: 'rgba(20,24,29,0.28)' }]}
             focusedClassName={TV_FOCUS_BORDER_CLASSNAME}
           >
             <Icon as={inMyList ? Check : Plus} size="sm" color={ON_MEDIA} />
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     letterSpacing: 0.2,
     fontWeight: '700',
-    color: '#08090C',
+    color: '#FFFFFF',
   },
   listButton: {
     width: 46,

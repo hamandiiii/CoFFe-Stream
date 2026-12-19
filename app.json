@@ -6,8 +6,8 @@
     "orientation": "default",
     "icon": "./assets/applogo/coffe-house-icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#040814",
-    "primaryColor": "#F1263C",
+    "backgroundColor": "#0B0D10",
+    "primaryColor": "#D7263D",
     "scheme": "coffehouse",
     "ios": {
       "supportsTablet": true,
@@ -22,7 +22,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#040814",
+        "backgroundColor": "#0B0D10",
         "foregroundImage": "./assets/applogo/ic_launcher_adaptive.png",
         "backgroundImage": "./assets/applogo/ic_launcher_background.png",
         "monochromeImage": "./assets/applogo/ic_launcher_monochrome.png"
@@ -36,7 +36,12 @@
       ],
       "predictiveBackGestureEnabled": true,
       "package": "com.coffehouse.app",
-      "versionCode": 20308
+      "versionCode": 20308,
+      "splash": {
+        "image": "./assets/applogo/coffe-house-icon.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#0B0D10"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -52,7 +57,7 @@
       [
         "expo-notifications",
         {
-          "color": "#F1263C"
+          "color": "#D7263D"
         }
       ],
       "@kesha-antonov/react-native-background-downloader",
@@ -60,6 +65,11 @@
       "./plugins/withLeanbackTv",
       "./plugins/withNotifeeAndroidMaven",
       "./plugins/withMacCatalyst"
-    ]
+    ],
+    "splash": {
+      "image": "./assets/applogo/coffe-house-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B0D10"
+    }
   }
 }

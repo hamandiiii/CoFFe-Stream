@@ -14,7 +14,7 @@ export const FlickLogo = ({ width, height }: FlickLogoProps) =>
       viewBox="0 0 240 64"
       accessibilityLabel="CoFFe House"
     >
-      <SvgText x="0" y="46" fill="#F1263C" fontSize="40" fontWeight="700">
+      <SvgText x="0" y="46" fill="#D7263D" fontSize="40" fontWeight="700">
         CoFFe
       </SvgText>
       <SvgText x="118" y="46" fill="#FFFFFF" fontSize="40" fontWeight="700">

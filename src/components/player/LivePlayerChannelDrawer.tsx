@@ -6,8 +6,9 @@ import { Heading } from '@/components/ui/heading';
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { Focusable } from '@/src/components/Focusable';
-import type { LiveChannel } from '@/src/services/DaddyLiveService';
+import { countryLabel, type LiveChannel } from '@/src/services/DaddyLiveService';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
+import { usePalette } from '@/src/hooks/usePalette';
 
 interface LivePlayerChannelDrawerProps {
   visible: boolean;
@@ -26,6 +27,7 @@ export const LivePlayerChannelDrawer = ({
   onSelect,
   onClose,
 }: LivePlayerChannelDrawerProps) => {
+  const { colors } = usePalette();
   if (!visible) return null;
 
   return (
@@ -33,16 +35,10 @@ export const LivePlayerChannelDrawer = ({
       <Pressable style={StyleSheet.absoluteFill} onPress={onClose}>
         <Box className="h-full w-full bg-background/70" />
       </Pressable>
-      <Box className="absolute bottom-0 right-0 top-0 w-[45%] bg-card">
+      <Box className="absolute bottom-0 right-0 top-0 w-[45%] bg-card" style={{ borderLeftWidth: 1, borderLeftColor: colors.hairlineStrong }}>
         <HStack className="items-center justify-between px-4 py-3">
-          <Heading size="md" className="text-foreground">
-            Channels
-          </Heading>
-          <Focusable
-            onPress={onClose}
-            className="rounded-full p-1"
-            focusedClassName={`bg-primary ${TV_FOCUS_BORDER_CLASSNAME}`}
-          >
+          <Heading size="md" className="text-foreground">Channels</Heading>
+          <Focusable onPress={onClose} className="rounded-full p-1" focusedClassName={`bg-primary ${TV_FOCUS_BORDER_CLASSNAME}`}>
             <Icon as={X} className="text-foreground" />
           </Focusable>
         </HStack>
@@ -54,30 +50,18 @@ export const LivePlayerChannelDrawer = ({
               <Focusable
                 key={channel.id}
                 onPress={() => onSelect(channel)}
-                className={`mb-1 rounded-lg px-3 py-3 ${active ? 'bg-primary/20' : ''}`}
+                className={`mb-1 rounded-lg px-3 py-3 ${active ? 'bg-primary/15 border border-primary/30' : 'border border-transparent'}`}
                 focusedClassName={`bg-primary/20 ${TV_FOCUS_BORDER_CLASSNAME}`}
               >
-                <Text
-                  size="sm"
-                  className={
-                    active
-                      ? 'font-semibold text-foreground'
-                      : 'text-muted-foreground'
-                  }
-                  numberOfLines={1}
-                >
-                  {channel.name}
-                  {resolving ? '…' : ''}
-                </Text>
-                {channel.nowPlaying ? (
-                  <Text
-                    size="xs"
-                    className="text-muted-foreground"
-                    numberOfLines={1}
-                  >
-                    {channel.nowPlaying}
+                <HStack className="items-center justify-between">
+                  <Text size="sm" className={active ? 'font-semibold text-foreground' : 'text-muted-foreground'} numberOfLines={1} style={{ flex: 1, marginRight: 8 }}>
+                    {channel.name}{resolving ? '…' : ''}
                   </Text>
-                ) : null}
+                  {active ? <Box style={{ width: 6, height: 6, borderRadius: 99, backgroundColor: colors.brand }} /> : null}
+                </HStack>
+                <Text size="xs" className="text-muted-foreground" numberOfLines={1}>
+                  {(channel as any).country ? countryLabel((channel as any).country) : ''}{(channel as any).quality ? ` • ${(channel as any).quality}` : ''}
+                </Text>
               </Focusable>
             );
           })}

@@ -66,28 +66,28 @@ const ERROR_CODES: Record<PlaybackErrorKind, number> = {
 
 const ERROR_TEXT: Record<PlaybackErrorKind, { title: string; detail: string }> = {
   network: {
-    title: 'تعذّر تحميل المصدر',
-    detail: 'تعذر الوصول إلى بث الفيديو. سيتم تجربة مصدر بديل تلقائيًا.',
+    title: 'مشكلة في الشبكة',
+    detail: 'تعذر تحميل البث. تحقق من الاتصال ثم أعد المحاولة.',
   },
   headers: {
-    title: 'المصدر يطلب تصاريح خاصة',
-    detail: 'تمت محاولة تمرير بيانات الطلب عبر خادم التوافق داخل التطبيق.',
+    title: 'المصدر رفض الطلب',
+    detail: 'هذا المصدر يتطلب ترويسات/صلاحيات غير متاحة حاليًا.',
   },
   decode: {
-    title: 'الجهاز لا يستطيع فك ترميز هذا الفيديو',
-    detail: 'سيتم تحويل البث داخل التطبيق إلى صيغة متوافقة.',
+    title: 'تعذر تشغيل هذا الفيديو',
+    detail: 'قد يكون الترميز غير مدعوم في هذا المتصفح. جرّب مصدرًا آخر.',
   },
   ffmpeg: {
-    title: 'محرك التوافق غير متاح',
-    detail: 'تأكد من اكتمال تثبيت التطبيق، ثم أعد المحاولة.',
+    title: 'تعذر تجهيز التشغيل',
+    detail: 'فشل محرك التوافق المحلي لهذا المصدر.',
   },
   unsupported: {
-    title: 'صيغة الفيديو غير مدعومة',
-    detail: 'جرّب مصدرًا آخر من قائمة السيرفرات.',
+    title: 'المصدر غير مدعوم',
+    detail: 'هذا المصدر لا يعمل على هذه المنصة.',
   },
   unknown: {
-    title: 'تعذّر تشغيل الفيديو',
-    detail: 'حدث خطأ غير متوقع أثناء تشغيل المصدر.',
+    title: 'حدث خطأ أثناء التشغيل',
+    detail: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 };
 
@@ -526,6 +526,7 @@ const HlsVideo = forwardRef<VideoRef, ReactVideoProps>((props, ref) => {
       });
 
       instance.on(Hls.Events.MANIFEST_PARSED, () => {
+        try { instance.startLoad(-1); } catch { /* noop */ }
         if (!propsRef.current.paused) {
           element.play().catch(() => {
             /* autoplay can be denied; the user can press play */

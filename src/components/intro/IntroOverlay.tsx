@@ -39,7 +39,7 @@ import { usePalette } from '@/src/hooks/usePalette';
  * the wordmark builds, so the reveal lands on a warm screen.
  */
 
-const ACCENT_FALLBACK = '#F1263C';
+const ACCENT_FALLBACK = '#D7263D';
 
 /** Full timeline for a cold start. */
 const COLD = {

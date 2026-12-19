@@ -7,5 +7,6 @@
         "./*"
       ]
     }
-  }
+  },
+  "exclude": ["node_modules", "dist-web", "landing/dist", "desktop/release"]
 }
