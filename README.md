@@ -25,15 +25,18 @@ CoFFe House is a warm, simple way to discover movies and series, keep favorites 
 
 ## Features
 
-- Recently Added, Coming Soon, Top 10, and personalized watch rows.
-- Direct or streamed downloads with progress, pause, resume, and episode grouping.
-- Release-day notifications on mobile.
-- Live TV guide, favorites, and history with alphabetized channels and per-channel hide/restore controls.
-- Subtitles, playback quality, aspect ratio, themes, RTL, PiP, and resume support.
-- Touch-player swipe controls for volume, brightness (Android/iOS), and seeking, with a timestamp preview while scrubbing. TV remotes keep D-pad controls.
-- Player controls: lock screen, double-tap left/right seek, long-press 2x temporary speed, playback speed/subtitles/quality/audio/aspect settings, PiP, and episode drawer.
-- Player stack: Android/iOS use the native `react-native-video` player; Windows desktop (Electron/web bundle) uses the built-in HLS.js web player with the same in-app controls/overlay. Progress bar supports chapter markers and thumbnail-preview hooks when metadata is available.
-- Windows desktop playback with compatibility recovery and selectable storage.
+✨ App Features
+🎬 Rich Content Library — Thousands of movies and TV shows in one place.
+🆕 Recently Added — Discover the latest releases and upcoming titles.
+🔥 Trending Now — Explore what's popular and most watched.
+🔔 Smart Reminders — Never miss the release of your favorite shows.
+⬇️ Download & Watch — Download content and enjoy it offline.
+📺 Live TV Channels — Arabic and English entertainment channels.
+🔍 Quick Search — Find your favorite movies, shows, and actors easily.
+⭐ My Favorites — Save your favorite titles and keep track of what you've watched.
+🌐 Multi-Device Support — Enjoy streaming on mobile, desktop, and TV.
+⚙️ Full Playback Control — Customize subtitles, video quality, playback speed, and screen ratio.
+🎨 Modern Design — A clean, stylish, and user-friendly interface for a smooth viewing experience.
 
 ## Screenshots
 
