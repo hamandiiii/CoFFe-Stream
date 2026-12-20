@@ -23,8 +23,6 @@ import {
   Minimize2,
   LayoutDashboard,
 } from 'lucide-react-native';
-import { BlurView } from 'expo-blur';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Box } from '@/components/ui/box';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
@@ -203,44 +201,43 @@ export const SettingsScreen = () => {
             onPress={() => navigation.navigate('Credits')}
           />
 
-          <GlassSection title="Personalization" subtitle="Liquid glass quick settings">
-            <GlassSwitchRow
-              icon={Play}
-              label="Autoplay next episode"
-              hint="Automatically play the next episode when one finishes"
-              value={autoplayNextEpisode}
-              onToggle={setAutoplayNextEpisode}
-            />
-            <GlassSwitchRow
-              icon={Star}
-              label="Show ratings"
-              hint="Display movie and show ratings on cards"
-              value={showRatings}
-              onToggle={setShowRatings}
-            />
-            <GlassSwitchRow
-              icon={Sparkles}
-              label="Reduce motion"
-              hint="Use calmer transitions and less animation"
-              value={reduceMotion}
-              onToggle={setReduceMotion}
-            />
-            <GlassSwitchRow
-              icon={Minimize2}
-              label="Compact mode"
-              hint="Tighter spacing for a denser layout"
-              value={compactMode}
-              onToggle={setCompactMode}
-            />
-            <GlassValueRow
-              icon={LayoutDashboard}
-              label="Default tab"
-              hint="Choose where the app opens"
-              value={TAB_LABELS[defaultTab]}
-              onPress={() => setDefaultTab(nextTab(defaultTab))}
-            />
-          </GlassSection>
+          <SectionHeader title="Personalization" />
+          <SwitchRow
+            icon={Play}
+            label="Autoplay next episode"
+            hint="Automatically play the next episode when one finishes"
+            value={autoplayNextEpisode}
+            onToggle={setAutoplayNextEpisode}
+          />
+          <SwitchRow
+            icon={Star}
+            label="Show ratings"
+            hint="Display movie and show ratings on cards"
+            value={showRatings}
+            onToggle={setShowRatings}
+          />
+          <SwitchRow
+            icon={Sparkles}
+            label="Reduce motion"
+            hint="Use calmer transitions and less animation"
+            value={reduceMotion}
+            onToggle={setReduceMotion}
+          />
+          <SwitchRow
+            icon={Minimize2}
+            label="Compact mode"
+            hint="Tighter spacing for a denser layout"
+            value={compactMode}
+            onToggle={setCompactMode}
+          />
+          <MenuRow
+            icon={LayoutDashboard}
+            label="Default tab"
+            value={TAB_LABELS[defaultTab]}
+            onPress={() => setDefaultTab(nextTab(defaultTab))}
+          />
 
+          <SectionHeader title="Advanced" />
           <SwitchRow
             icon={Bug}
             label="Debug video player"
@@ -253,6 +250,14 @@ export const SettingsScreen = () => {
     </Box>
   );
 };
+
+const SectionHeader = ({ title }: { title: string }) => (
+  <Box style={{ paddingHorizontal: 4, paddingTop: 10, paddingBottom: 2 }}>
+    <Text size="xs" className="text-muted-foreground" style={{ fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' }}>
+      {title}
+    </Text>
+  </Box>
+);
 
 const MenuRow = ({
   icon,
@@ -324,129 +329,6 @@ const SwitchRow = ({
           }`}
         />
       </Box>
-    </HStack>
-  </Focusable>
-);
-
-const GlassSection = ({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) => (
-  <Box className="overflow-hidden rounded-2xl border border-outline-100/30" style={{ marginTop: 8 }}>
-    <BlurView intensity={28} tint="dark" style={{ overflow: 'hidden', borderRadius: 16 }}>
-      <LinearGradient
-        colors={['rgba(255,255,255,0.14)', 'rgba(255,255,255,0.04)', 'rgba(120,180,255,0.08)']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{ padding: 14 }}
-      >
-        <VStack space="xs">
-          <HStack className="items-center justify-between px-1 pb-1">
-            <VStack>
-              <Text className="text-foreground" style={{ fontSize: 16, fontWeight: '800' }}>{title}</Text>
-              {subtitle ? (
-                <Text size="xs" className="text-muted-foreground">{subtitle}</Text>
-              ) : null}
-            </VStack>
-            <Box style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }}>
-              <Text size="xs" style={{ color: 'rgba(255,255,255,0.85)', fontWeight: '700' }}>GLASS</Text>
-            </Box>
-          </HStack>
-          <VStack space="sm">{children}</VStack>
-        </VStack>
-      </LinearGradient>
-    </BlurView>
-  </Box>
-);
-
-const GlassSwitchRow = ({
-  icon,
-  label,
-  hint,
-  value,
-  onToggle,
-}: {
-  icon: typeof ServerIcon;
-  label: string;
-  hint?: string;
-  value: boolean;
-  onToggle: (next: boolean) => void;
-}) => (
-  <Focusable onPress={() => onToggle(!value)} className="rounded-xl" focusedClassName={TV_FOCUS_BORDER_CLASSNAME}>
-    <HStack
-      className="items-center rounded-xl px-4 py-4"
-      style={{ backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)' }}
-    >
-      <Box style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.10)' }}>
-        <Icon as={icon} className="text-foreground" size="sm" />
-      </Box>
-      <VStack className="ml-3 flex-1">
-        <Text className="text-foreground" style={{ fontWeight: '600' }}>{label}</Text>
-        {hint ? <Text size="xs" className="text-muted-foreground">{hint}</Text> : null}
-      </VStack>
-      <Box
-        style={{
-          height: 30,
-          width: 52,
-          borderRadius: 999,
-          padding: 3,
-          backgroundColor: value ? 'rgba(215,38,61,0.85)' : 'rgba(255,255,255,0.14)',
-          borderWidth: 1,
-          borderColor: value ? 'rgba(255,120,140,0.45)' : 'rgba(255,255,255,0.16)',
-        }}
-      >
-        <Box
-          style={{
-            height: 22,
-            width: 22,
-            borderRadius: 999,
-            backgroundColor: '#fff',
-            marginLeft: value ? 22 : 0,
-            shadowColor: '#000',
-            shadowOpacity: 0.25,
-            shadowRadius: 4,
-            shadowOffset: { width: 0, height: 2 },
-          }}
-        />
-      </Box>
-    </HStack>
-  </Focusable>
-);
-
-const GlassValueRow = ({
-  icon,
-  label,
-  hint,
-  value,
-  onPress,
-}: {
-  icon: typeof ServerIcon;
-  label: string;
-  hint?: string;
-  value: string;
-  onPress: () => void;
-}) => (
-  <Focusable onPress={onPress} className="rounded-xl" focusedClassName={TV_FOCUS_BORDER_CLASSNAME}>
-    <HStack
-      className="items-center rounded-xl px-4 py-4"
-      style={{ backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)' }}
-    >
-      <Box style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.10)' }}>
-        <Icon as={icon} className="text-foreground" size="sm" />
-      </Box>
-      <VStack className="ml-3 flex-1">
-        <Text className="text-foreground" style={{ fontWeight: '600' }}>{label}</Text>
-        {hint ? <Text size="xs" className="text-muted-foreground">{hint}</Text> : null}
-      </VStack>
-      <HStack className="items-center" space="xs">
-        <Text className="text-foreground" style={{ fontWeight: '700' }}>{value}</Text>
-        <Icon as={ChevronRight} className="text-muted-foreground" />
-      </HStack>
     </HStack>
   </Focusable>
 );

@@ -11,6 +11,20 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
+      - name: Create .env from Codemagic env vars
+        script: |
+          cat > .env << EOF
+          EXPO_PUBLIC_TMDB_BASE_URL=$EXPO_PUBLIC_TMDB_BASE_URL
+          EXPO_PUBLIC_TMDB_IMAGE_BASE_URL=$EXPO_PUBLIC_TMDB_IMAGE_BASE_URL
+          EXPO_PUBLIC_TMDB_API_KEY=$EXPO_PUBLIC_TMDB_API_KEY
+          EXPO_PUBLIC_WYZIE_BASE_URL=$EXPO_PUBLIC_WYZIE_BASE_URL
+          EXPO_PUBLIC_WYZIE_API_KEY=$EXPO_PUBLIC_WYZIE_API_KEY
+          EXPO_PUBLIC_SAMPLE_VIDEO_URL=$EXPO_PUBLIC_SAMPLE_VIDEO_URL
+          EXPO_PUBLIC_FLIXQUEST_API_URL=$EXPO_PUBLIC_FLIXQUEST_API_URL
+          EOF
+          if [ -z "$EXPO_PUBLIC_TMDB_API_KEY" ]; then
+            echo "WARNING: EXPO_PUBLIC_TMDB_API_KEY is missing. Movies/series/trending will not load."
+          fi
       - name: Install npm dependencies
         script: |
           npm install
