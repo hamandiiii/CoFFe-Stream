@@ -17,6 +17,7 @@ import { DownloadsScreen } from '@/src/screens/DownloadsScreen';
 import { LiveTvScreen } from '@/src/screens/LiveTvScreen';
 import { GlassTabBar } from '@/src/components/nav/GlassTabBar';
 import { LIVE_TV_CONFIG } from '@/src/config/env';
+import { useAppPreferences } from '@/src/hooks/useAppPreferences';
 
 export type MainTabParamList = {
   Home: undefined;
@@ -30,8 +31,13 @@ export type MainTabParamList = {
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export const TabNavigator = () => {
+  const { defaultTab } = useAppPreferences();
+  const initialRouteName =
+    defaultTab === 'New' ? 'New' : defaultTab === 'LiveTV' && LIVE_TV_CONFIG.enabled ? 'Live' : 'Home';
+
   return (
     <Tab.Navigator
+      initialRouteName={initialRouteName}
       tabBar={(props) => <GlassTabBar {...props} />}
       screenOptions={{
         headerShown: false,

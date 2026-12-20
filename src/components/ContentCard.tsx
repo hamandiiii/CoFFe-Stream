@@ -15,6 +15,7 @@ import { usePalette } from '@/src/hooks/usePalette';
 import { getReleaseDate, getTitle, type MediaItem } from '@/src/types';
 import { POSTER_ASPECT_RATIO } from '@/src/utils/responsive';
 import { TV_FOCUS_BORDER_CLASSNAME } from '@/src/utils/tv';
+import { useAppPreferences } from '@/src/hooks/useAppPreferences';
 
 interface ContentCardProps {
   item: MediaItem;
@@ -51,6 +52,7 @@ const ContentCardBase = ({
   onRequestDelete,
 }: ContentCardProps) => {
   const { colors } = usePalette();
+  const { showRatings } = useAppPreferences();
   const posterUrl = TMDBService.getImageUrl(item.poster_path, 'w300');
   const height = width * POSTER_ASPECT_RATIO;
   // TMDB scores are 0..10; the poster badge shows the familiar 0..100%.
@@ -113,7 +115,7 @@ const ContentCardBase = ({
             </View>
           ) : null}
 
-          {!selectable ? (
+          {!selectable && showRatings ? (
             <HStack
               style={[styles.badge, styles.topRight]}
               accessibilityLabel={`Rating ${ratingPercent}%`}

@@ -23,25 +23,45 @@ export const skipUpdate = async (version: string): Promise<void> => {
 };
 
 export const installUpdate = async (release: UpdateCandidate): Promise<void> => {
-  if (Platform.OS === 'web') {
-    const registration = 'serviceWorker' in navigator
-      ? await navigator.serviceWorker.getRegistration()
-      : undefined;
-    if (registration?.waiting) {
-      registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-      await setUpdateStorage({ lastVersion: release.version });
-      await AsyncStorage.removeItem('update:cache');
-      setTimeout(() => window.location.reload(), 100);
-      return;
+  try {
+    if (Platform.OS === 'web') {
+      const registration = 'serviceWorker' in navigator
+        ? await navigator.serviceWorker.getRegistration()
+        : undefined;
+      if (registration?.waiting) {
+        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+        await setUpdateStorage({ lastVersion: release.version });
+        await AsyncStorage.removeItem('update:cache');
+        setTimeout(() => window.location.reload(), 100);
+        return;
+      }
     }
-  }
 
-  const { Linking } = await import('react-native');
-  const ipa = release.assets?.find((asset) => /\.ipa$/i.test(asset.name));
-  const url = Platform.OS === 'ios' && ipa
-    ? ipa.browser_download_url
-    : release.html_url || 'https://github.com/hamandiiii/CoFFe-Stream/releases/latest';
-  await Linking.openURL(url);
+    const { Linking } = await import('react-native');
+    const htmlUrl = release.html_url || 'https://github.com/hamandiiii/CoFFe-Stream/releases/latest';
+    const landingUrl = 'https://coffe-house-stream.pages.dev/#download';
+    const iosUrl = htmlUrl || landingUrl;
+    const androidApk = release.assets?.find((asset) => /\.apk$/i.test(asset.name));
+    const windowsExe = release.assets?.find((asset) => /\.exe$/i.test(asset.name));
+
+    let url = htmlUrl;
+    if (Platform.OS === 'ios') {
+      url = iosUrl;
+    } else if (Platform.OS === 'android' && androidApk?.browser_download_url) {
+      url = androidApk.browser_download_url;
+    } else if (Platform.OS === 'windows' && windowsExe?.browser_download_url) {
+      url = windowsExe.browser_download_url;
+    } else {
+      url = htmlUrl || landingUrl;
+    }
+
+    if (!url || typeof url !== 'string') return;
+    const canOpen = await Linking.canOpenURL(url).catch(() => true);
+    if (!canOpen) return;
+    await Linking.openURL(url);
+  } catch (error) {
+    console.warn('[update] failed to open update url', error);
+  }
 };
 
 export const registerUpdateChecks = (
@@ -53,8 +73,12 @@ export const registerUpdateChecks = (
   const check = async (force = false) => {
     if (disposed || (!force && Date.now() - lastCheck < 6 * 60 * 60 * 1000)) return;
     lastCheck = Date.now();
-    const candidate = await getUpdateCandidate();
-    if (candidate) onUpdate(candidate);
+    try {
+      const candidate = await getUpdateCandidate();
+      if (candidate) onUpdate(candidate);
+    } catch {
+      // ignore update check failures
+    }
   };
 
   void check(true);

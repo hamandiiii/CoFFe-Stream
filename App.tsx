@@ -20,6 +20,7 @@ import { PlayerDebugSettingsProvider } from '@/src/hooks/usePlayerDebugSettings'
 import { PlaybackSettingsProvider } from '@/src/hooks/usePlaybackSettings';
 import { WelcomeSettingsProvider } from '@/src/hooks/useWelcomeSettings';
 import { PlayerPreferencesProvider } from '@/src/hooks/usePlayerPreferences';
+import { AppPreferencesProvider } from '@/src/hooks/useAppPreferences';
 import { DownloadsProvider } from '@/src/hooks/useDownloads';
 import { DownloadResolverHost } from '@/src/components/DownloadResolverHost';
 import { lockPortrait } from '@/src/utils/orientation';
@@ -59,36 +60,38 @@ function AppInner() {
                   <HomeDataProvider>
                     <SubtitleSettingsProvider>
                       <PlayerPreferencesProvider>
-                        <VideoQualityProvider>
-                          <VideoAspectProvider>
-                            <PlayerDebugSettingsProvider>
-                              <PlaybackSettingsProvider>
-                                <FinishedMoviesProvider>
-                                  <ContinueWatchingProvider>
-                                    <DownloadsProvider>
-                                      <WelcomeSettingsProvider>
-                                        <StatusBar style="light" />
-                                        <AppNavigator />
-                                        <DownloadResolverHost />
-                                        <UpdateModal
-                                          release={updateRelease}
-                                          onSkip={(release) => {
-                                            setUpdateRelease(null);
-                                            void skipUpdate(release.version);
-                                          }}
-                                          onUpdate={(release) => {
-                                            setUpdateRelease(null);
-                                            void installUpdate(release);
-                                          }}
-                                        />
-                                      </WelcomeSettingsProvider>
-                                    </DownloadsProvider>
-                                  </ContinueWatchingProvider>
-                                </FinishedMoviesProvider>
-                              </PlaybackSettingsProvider>
-                            </PlayerDebugSettingsProvider>
-                          </VideoAspectProvider>
-                        </VideoQualityProvider>
+                        <AppPreferencesProvider>
+                          <VideoQualityProvider>
+                            <VideoAspectProvider>
+                              <PlayerDebugSettingsProvider>
+                                <PlaybackSettingsProvider>
+                                  <FinishedMoviesProvider>
+                                    <ContinueWatchingProvider>
+                                      <DownloadsProvider>
+                                        <WelcomeSettingsProvider>
+                                          <StatusBar style="light" />
+                                          <AppNavigator />
+                                          <DownloadResolverHost />
+                                          <UpdateModal
+                                            release={updateRelease}
+                                            onSkip={(release) => {
+                                              setUpdateRelease(null);
+                                              void skipUpdate(release.version);
+                                            }}
+                                            onUpdate={(release) => {
+                                              setUpdateRelease(null);
+                                              void installUpdate(release);
+                                            }}
+                                          />
+                                        </WelcomeSettingsProvider>
+                                      </DownloadsProvider>
+                                    </ContinueWatchingProvider>
+                                  </FinishedMoviesProvider>
+                                </PlaybackSettingsProvider>
+                              </PlayerDebugSettingsProvider>
+                            </VideoAspectProvider>
+                          </VideoQualityProvider>
+                        </AppPreferencesProvider>
                       </PlayerPreferencesProvider>
                     </SubtitleSettingsProvider>
                   </HomeDataProvider>
